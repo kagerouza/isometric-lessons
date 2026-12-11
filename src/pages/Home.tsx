@@ -17,6 +17,13 @@ const hero = {
     scene: ui.reactSceneLabel,
     blocks: ['<App/>', 'render', 'commit', 'effect', 'setState'],
   },
+  typescript: {
+    kicker: ui.tsKicker,
+    title: ui.tsTitle,
+    body: ui.tsBody,
+    scene: ui.tsSceneLabel,
+    blocks: ['string', 'T', 'never', 'keyof', 'infer'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

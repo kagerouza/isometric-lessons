@@ -8,8 +8,8 @@ export const ui = {
   navCourses: { en: 'Courses', az: 'Kurslar' },
   navMain: { en: 'Main', az: 'Əsas menyu' },
   footerTagline: {
-    en: 'isometric · JavaScript and React, one moving part at a time',
-    az: 'isometric · JavaScript və React, hər dəfə bir hərəkətli hissə',
+    en: 'isometric · JavaScript, React and TypeScript, one moving part at a time',
+    az: 'isometric · JavaScript, React və TypeScript, hər dəfə bir hərəkətli hissə',
   },
   footerFonts: {
     en: 'Fonts: Space Grotesk, IBM Plex Sans, JetBrains Mono (OFL)',
@@ -29,6 +29,13 @@ export const ui = {
     az: 'Hər dərs component ağacının addım-addım keçdiyin izometrik səhnəsidir: render olan component-lər işıqlanır, effect-lər növbəyə düzülür, console isə React-in həqiqətən icra etdiyi ardıcıllıqla çap edir.',
   },
   reactSceneLabel: { en: 'Isometric component blocks circling a render loop', az: 'Render dövrü boyunca hərəkət edən izometrik component blokları' },
+  tsKicker: { en: 'TypeScript, visualised', az: 'TypeScript, vizual şəkildə' },
+  tsTitle: { en: 'See what the type checker sees in your code.', az: 'Type checker-in kodunda nə gördüyünü öz gözünlə gör.' },
+  tsBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: types shrink and grow as sets, generics fill their slots, and the panel shows exactly what tsc infers and reports.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: type-lar set kimi daralır və genişlənir, generic-lər öz slot-larını doldurur, panel isə tsc-nin nə infer etdiyini və hansı error-ları verdiyini dəqiq göstərir.',
+  },
+  tsSceneLabel: { en: 'Isometric type blocks circling a checker loop', az: 'Checker dövrü boyunca hərəkət edən izometrik type blokları' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

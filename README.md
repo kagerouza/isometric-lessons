@@ -1,7 +1,7 @@
 # isometric.js
 
-Advanced JavaScript and React, taught with animated isometric scenes you step through one line at a time.
-Two courses (switch in the navbar), each in English and Azerbaijani (`/#/az`).
+Advanced JavaScript, React and TypeScript, taught with animated isometric scenes you step through one line at a time.
+Three courses (switch in the navbar), each in English and Azerbaijani (`/#/az`).
 
 ```bash
 npm install
@@ -11,7 +11,9 @@ npm run build
 
 JavaScript lessons live in `src/lessons/<slug>/` (`/#/lessons/<slug>`), React lessons in
 `src/lessons/react/<slug>/` (`/#/react/lessons/<slug>`); both are listed via `src/lessons/registry.ts`.
-React samples are checked with `node scripts/run-react.mjs sample.jsx` (React 19 + jsdom).
+TypeScript lessons live in `src/lessons/typescript/<slug>/` (`/#/typescript/lessons/<slug>`).
+React samples are checked with `node scripts/run-react.mjs sample.jsx` (React 19 + jsdom), TypeScript
+samples with `node scripts/check-ts.mjs sample.ts` (the real compiler: types at `^?` queries and errors).
 
 ## Claude Code setup
 

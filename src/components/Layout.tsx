@@ -42,7 +42,8 @@ export function Layout() {
                       c === course ? 'bg-stack/15 text-ink shadow-[inset_0_-2px_0_var(--color-stack)]' : 'text-muted hover:text-ink'
                     }`}
                   >
-                    {courseInfo[c].label}
+                    <span className="sm:hidden">{courseInfo[c].short}</span>
+                    <span className="hidden sm:inline">{courseInfo[c].label}</span>
                   </LangLink>
                 </li>
               ))}

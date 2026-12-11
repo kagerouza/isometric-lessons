@@ -30,6 +30,8 @@ interface LessonPlayerProps<S extends BaseStep> {
   filename: string
   steps: S[]
   legend?: LegendItem[]
+  /** Heading of the output panel: "console" by default, "tsc" for TypeScript lessons. */
+  outputTitle?: string
   /** Azerbaijani step text (and optional legend labels). Missing pieces fall back to English. */
   az?: { steps?: StepCopy; legend?: string[] }
   renderScene: (step: S, index: number) => ReactNode
@@ -39,7 +41,7 @@ interface LessonPlayerProps<S extends BaseStep> {
  * The interactive half of a lesson: isometric scene, step caption, transport controls,
  * highlighted code and console. Layout: scene left, code right (stacked on mobile).
  */
-export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend, az, renderScene }: LessonPlayerProps<S>) {
+export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend, outputTitle, az, renderScene }: LessonPlayerProps<S>) {
   const stepper = useStepper(steps.length)
   const step = steps[stepper.index]
   const lang = useLang()
@@ -83,7 +85,7 @@ export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend
 
       <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
         <CodePanel code={code} activeLine={step.line} title={filename} />
-        <ConsolePanel lines={step.out} />
+        <ConsolePanel lines={step.out} title={outputTitle} />
       </div>
     </section>
   )

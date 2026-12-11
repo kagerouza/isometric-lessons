@@ -3,15 +3,17 @@
  * links never break; every other course lives under its own prefix (/react, /react/lessons/x).
  * The language prefix (/az) always comes first: /az/react/lessons/x.
  */
-export type CourseId = 'js' | 'react'
-export const COURSES: CourseId[] = ['js', 'react']
+export type CourseId = 'js' | 'react' | 'typescript'
+export const COURSES: CourseId[] = ['js', 'react', 'typescript']
 
-export const courseInfo: Record<CourseId, { label: string; suffix: string; docTitle: string }> = {
-  js: { label: 'JavaScript', suffix: '.js', docTitle: 'Isometric JS: advanced JavaScript, visualised' },
-  react: { label: 'React', suffix: '.jsx', docTitle: 'Isometric React: how React really renders, visualised' },
+/** `short` is the navbar label on phones, where three full names don't fit. */
+export const courseInfo: Record<CourseId, { label: string; short: string; suffix: string; docTitle: string }> = {
+  js: { label: 'JavaScript', short: 'JS', suffix: '.js', docTitle: 'Isometric JS: advanced JavaScript, visualised' },
+  react: { label: 'React', short: 'React', suffix: '.jsx', docTitle: 'Isometric React: how React really renders, visualised' },
+  typescript: { label: 'TypeScript', short: 'TS', suffix: '.ts', docTitle: 'Isometric TS: the TypeScript type checker, visualised' },
 }
 
-const base: Record<CourseId, string> = { js: '', react: '/react' }
+const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript' }
 
 /** App path inside a course ("/" = the course home). Pass the result to LangLink. */
 export function coursePath(course: CourseId, path = '/') {
@@ -23,5 +25,7 @@ export function coursePath(course: CourseId, path = '/') {
 /** Which course a pathname belongs to (language prefix allowed). */
 export function courseFromPath(pathname: string): CourseId {
   const bare = pathname.replace(/^\/az(?=\/|$)/, '')
-  return /^\/react(\/|$)/.test(bare) ? 'react' : 'js'
+  if (/^\/react(\/|$)/.test(bare)) return 'react'
+  if (/^\/typescript(\/|$)/.test(bare)) return 'typescript'
+  return 'js'
 }

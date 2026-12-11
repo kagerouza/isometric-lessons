@@ -2,6 +2,7 @@ import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import type { CourseId } from '../courses'
 import type { ShadeName } from '../iso'
 import { reactLessons, reactTracks } from './react/registry'
+import { tsLessons, tsTracks } from './typescript/registry'
 
 /** Azerbaijani text. Technical terms (closure, event loop, promise…) stay in English. */
 export interface AzCopy {
@@ -251,8 +252,8 @@ const jsLessons: LessonMeta[] = [
   },
 ]
 
-export const tracks: Track[] = [...jsTracks, ...reactTracks]
-export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons]
+export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks]
+export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons]
 
 export const tracksFor = (course: CourseId) => tracks.filter((t) => t.course === course)
 

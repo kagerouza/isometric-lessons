@@ -114,3 +114,17 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - **Component trees in scenes:** put siblings on the floor's anti-diagonal (x + k, y − k) so they sit level
   on screen, and each deeper level further forward (larger x + y); join them with `IsoLink`. Colours:
   amber = rendering now, sky = rendered this pass, green = skipped/reused, coral = update queued, slate = idle.
+
+## TypeScript course
+
+- Lessons: `src/lessons/typescript/<slug>/`, registered in `src/lessons/typescript/registry.ts`, served at
+  `/typescript/lessons/<slug>`. Reference lesson: `src/lessons/typescript/narrowing/`.
+- **Verify with the real compiler:** `node scripts/check-ts.mjs sample.ts [--run]` prints diagnostics and the
+  type at every `//   ^?` query (line numbers match the code with the query lines removed). Strict by
+  default; `// @flag: value` header lines change options; `// @filename: x.ts` splits files; `--run` strips
+  types and runs the JS.
+- The output panel is titled `tsc` (`outputTitle="tsc"` on LessonPlayer). Its lines are compiler facts
+  copied from check-ts output: `line 6 · x: string`, `line 14 · error TS2339: …`. Runtime output, if any,
+  is prefixed `run · `.
+- Scenes show types as things on the floor: members of a union as blocks on the anti-diagonal, a variable's
+  current type on a plate behind them, generic parameters as slots that get filled.

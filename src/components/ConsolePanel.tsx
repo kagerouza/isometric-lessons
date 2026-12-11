@@ -3,7 +3,7 @@ import { useT } from '../i18n'
 import { ui } from '../i18n/ui'
 
 /** A fake devtools console that prints lines as the lesson steps forward. */
-export function ConsolePanel({ lines }: { lines: string[] }) {
+export function ConsolePanel({ lines, title = 'console' }: { lines: string[]; title?: string }) {
   const reduce = useReducedMotion()
   const t = useT()
   return (
@@ -11,7 +11,7 @@ export function ConsolePanel({ lines }: { lines: string[] }) {
       aria-label={t(ui.consoleLabel)}
       className="rounded-[var(--radius-lg)] border border-line bg-surface font-mono text-sm"
     >
-      <header className="border-b border-line px-4 py-2.5 text-xs text-muted">console</header>
+      <header className="border-b border-line px-4 py-2.5 text-xs text-muted">{title}</header>
       <ol className="min-h-[7.5rem] px-4 py-3" aria-live="polite">
         <AnimatePresence initial={false}>
           {lines.map((l, i) => (
