@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { useLang, useT } from '../i18n'
+import { ui } from '../i18n/ui'
 import { useStepper } from '../iso'
 import { CodePanel } from './CodePanel'
 import { ConsolePanel } from './ConsolePanel'
@@ -20,11 +22,16 @@ export interface LegendItem {
   label: string
 }
 
+/** Translated title + caption per step, same order and length as `steps`. */
+export type StepCopy = { title: string; caption: string }[]
+
 interface LessonPlayerProps<S extends BaseStep> {
   code: string
   filename: string
   steps: S[]
   legend?: LegendItem[]
+  /** Azerbaijani step text (and optional legend labels). Missing pieces fall back to English. */
+  az?: { steps?: StepCopy; legend?: string[] }
   renderScene: (step: S, index: number) => ReactNode
 }
 
@@ -32,13 +39,23 @@ interface LessonPlayerProps<S extends BaseStep> {
  * The interactive half of a lesson: isometric scene, step caption, transport controls,
  * highlighted code and console. Layout: scene left, code right (stacked on mobile).
  */
-export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend, renderScene }: LessonPlayerProps<S>) {
+export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend, az, renderScene }: LessonPlayerProps<S>) {
   const stepper = useStepper(steps.length)
   const step = steps[stepper.index]
+  const lang = useLang()
+  const t = useT()
+
+  if (import.meta.env.DEV && az?.steps && az.steps.length !== steps.length) {
+    console.warn(`[i18n] ${filename}: az.steps has ${az.steps.length} entries, steps has ${steps.length}`)
+  }
+  const copy = lang === 'az' ? az?.steps : undefined
+  const titles = steps.map((s, i) => copy?.[i]?.title ?? s.title)
+  const caption = copy?.[stepper.index]?.caption ?? step.caption
+  const legendLabel = (i: number, en: string) => (lang === 'az' ? (az?.legend?.[i] ?? en) : en)
 
   return (
     <section
-      aria-label="Interactive walkthrough"
+      aria-label={t(ui.walkthrough)}
       className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8"
     >
       <div className="flex min-w-0 flex-col gap-5">
@@ -46,10 +63,10 @@ export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend
           {renderScene(step, stepper.index)}
           {legend && (
             <ul className="pointer-events-none absolute left-4 top-4 hidden gap-4 font-mono text-[11px] text-muted sm:flex">
-              {legend.map(({ swatch, label }) => (
+              {legend.map(({ swatch, label }, i) => (
                 <li key={label} className="flex items-center gap-1.5">
                   <span className={`h-2 w-2 rounded-[2px] ${swatch}`} aria-hidden="true" />
-                  {label}
+                  {legendLabel(i, label)}
                 </li>
               ))}
             </ul>
@@ -57,11 +74,11 @@ export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend
         </div>
         <div aria-live="polite" className="min-h-[7.5rem]">
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-stack">
-            {String(stepper.index + 1).padStart(2, '0')} · {step.title}
+            {String(stepper.index + 1).padStart(2, '0')} · {titles[stepper.index]}
           </p>
-          <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-ink/90">{step.caption}</p>
+          <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-ink/90">{caption}</p>
         </div>
-        <StepControls stepper={stepper} titles={steps.map((s) => s.title)} />
+        <StepControls stepper={stepper} titles={titles} />
       </div>
 
       <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:self-start">

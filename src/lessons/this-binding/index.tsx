@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function ThisBindingLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -16,9 +20,13 @@ export default function ThisBindingLesson() {
           { swatch: 'bg-macro', label: 'object' },
           { swatch: 'bg-webapi', label: 'undefined' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step, i) => <Scene step={step} stepIndex={i} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -87,37 +95,26 @@ export default function ThisBindingLesson() {
           <div className="space-y-8">
             <Quiz
               question="Inner callbacks (strict mode): what is printed?"
-              code={`'use strict';
-const timer = {
-  label: 'timer',
-  plain() { return [1].map(function () { return this; }); },
-  arrow() { return [1].map(() => this.label); },
-};
-console.log(timer.plain(), timer.arrow());`}
-              answer="[ undefined ] [ 'timer' ]"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="map calls the plain function with no this, so it gets undefined. The arrow has no this of its own and uses arrow()'s this, which is timer."
             />
             <Quiz
               question="Run as a classic script (not a module): what is printed?"
-              code={`function sloppy() { return this === globalThis; }
-function strict() { 'use strict'; return this; }
-console.log(sloppy(), strict());`}
-              answer="true undefined"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="Both are plain calls, so the default rule applies. Sloppy code replaces an undefined this with globalThis; strict code leaves it undefined. In an ES module both are strict, and the line prints false undefined."
             />
             <Quiz
               question="new vs bind: what is printed?"
-              code={`'use strict';
-function Tag(name) { this.name = name; }
-const Bound = Tag.bind({ name: 'bound' });
-const t = new Bound('fresh');
-console.log(t.name, t instanceof Tag);`}
-              answer="fresh true"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="new outranks bind. The bound this is ignored, a fresh object linked to Tag.prototype is created, and Tag writes name onto it."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

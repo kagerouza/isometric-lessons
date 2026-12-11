@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function EventLoopLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function EventLoopLesson() {
           { swatch: 'bg-micro', label: 'microtask' },
           { swatch: 'bg-macro', label: 'macrotask' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step, i) => <Scene step={step} stepIndex={i} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -76,46 +84,26 @@ export default function EventLoopLesson() {
           <div className="space-y-8">
           <Quiz
             question="What does this print?"
-            code={`setTimeout(() => console.log(1), 0);
-
-Promise.resolve().then(() => {
-  console.log(2);
-  setTimeout(() => console.log(3), 0);
-  Promise.resolve().then(() => console.log(4));
-});
-
-console.log(5);`}
-            answer="5 · 2 · 4 · 1 · 3"
+            code={quizzes[0].code}
+            answer={quizzes[0].answer}
             explanation="5 is synchronous. The drain runs 2, which queues 4 as a microtask (run in the same drain) and 3 as a macrotask behind 1. Then the macrotasks run in order: 1, 3."
           />
           <Quiz
             question="await inside a call chain: what order?"
-            code={`async function a() {
-  console.log(1);
-  await b();
-  console.log(2);
-}
-async function b() { console.log(3); }
-
-a();
-console.log(4);`}
-            answer="1 · 3 · 4 · 2"
+            code={quizzes[1].code}
+            answer={quizzes[1].answer}
             explanation="a runs synchronously and calls b, which also runs synchronously and logs 3. Only the code after await is deferred, so 4 prints before 2."
           />
           <Quiz
             question="Microtasks between macrotasks: what order?"
-            code={`setTimeout(() => console.log('t1'), 0);
-setTimeout(() => {
-  console.log('t2');
-  Promise.resolve().then(() => console.log('p'));
-}, 0);
-setTimeout(() => console.log('t3'), 0);`}
-            answer="t1 · t2 · p · t3"
+            code={quizzes[2].code}
+            answer={quizzes[2].answer}
             explanation="After each macrotask the loop drains microtasks before taking the next one. p was queued by t2, so it runs before t3."
           />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function ValuesReferencesLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -18,9 +22,13 @@ export default function ValuesReferencesLesson() {
           { swatch: 'bg-webapi', label: 'unkept object' },
           { swatch: 'bg-stack', label: 'parameter' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step) => <Scene step={step} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -87,37 +95,26 @@ export default function ValuesReferencesLesson() {
           <div className="space-y-8">
             <Quiz
               question="const and mutation: what does this print?"
-              code={`const list = [1, 2];
-list.push(3);
-try { list = [9]; } catch (e) { console.log(e.name); }
-console.log(list);`}
-              answer="TypeError · [ 1, 2, 3 ]"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="push changes the array that list points at, which const allows. list = [9] tries to repoint the binding itself, which throws a TypeError at runtime."
             />
             <Quiz
               question="Identity: which comparisons are true?"
-              code={`const x = { n: 1 };
-const y = x;
-const z = { n: 1 };
-console.log(x === y, x === z, 'ab' === 'a' + 'b');`}
-              answer="true false true"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="x and y hold references to one object. z is a second object with the same contents, so it is not ===. Strings are primitives and compare by value."
             />
             <Quiz
               question="Reassign or mutate: what ends up in a and b?"
-              code={`function reset(arr) { arr = []; }
-function clear(arr) { arr.length = 0; }
-const a = [1, 2];
-const b = [1, 2];
-reset(a);
-clear(b);
-console.log(a, b);`}
-              answer="[ 1, 2 ] []"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="reset points its own parameter at a new array; the caller's a is untouched. clear follows the reference and empties the caller's array in place."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

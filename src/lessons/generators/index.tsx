@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function GeneratorsLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function GeneratorsLesson() {
           { swatch: 'bg-macro', label: 'next() result' },
           { swatch: 'bg-webapi', label: 'value sent in' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step, i) => <Scene step={step} stepIndex={i} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -74,37 +82,26 @@ export default function GeneratorsLesson() {
           <div className="space-y-8">
             <Quiz
               question="Lazy and infinite: what is printed?"
-              code={`function* naturals() { let n = 0; while (true) yield n++; }
-function* take(it, k) {
-  for (const v of it) { if (k-- <= 0) return; yield v; }
-}
-console.log([...take(naturals(), 3)]);`}
-              answer="[ 0, 1, 2 ]"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="naturals never ends, but take stops pulling after three values. Each number is only produced when the spread asks for it."
             />
             <Quiz
               question="Cleanup: in what order do the lines appear?"
-              code={`function* g() {
-  try { yield 1; yield 2; }
-  finally { console.log('cleanup'); }
-}
-for (const v of g()) { console.log(v); break; }
-console.log([...g()]);`}
-              answer="1 · cleanup · cleanup · [ 1, 2 ]"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="break calls return() on the first generator, running finally. The spread drains the second one fully, finally runs at the end, then the array is logged."
             />
             <Quiz
               question="Where does the return value go?"
-              code={`function* g() { yield 'a'; return 'b'; }
-const it = g();
-it.next();
-console.log([...g()], it.next());`}
-              answer="[ 'a' ] { value: 'b', done: true }"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="Spread stops at done: true and drops the returned 'b'. Calling next() yourself is the only way to see it."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

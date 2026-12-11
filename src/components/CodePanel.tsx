@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useT } from '../i18n'
+import { ui } from '../i18n/ui'
 import { highlightJs } from '../lib/highlight'
 
 interface CodePanelProps {
@@ -11,6 +13,7 @@ interface CodePanelProps {
 /** Syntax-highlighted code with line numbers and one highlighted line. */
 export function CodePanel({ code, activeLine, title = 'example.js' }: CodePanelProps) {
   const [html, setHtml] = useState<string | null>(null)
+  const t = useT()
 
   useEffect(() => {
     let alive = true
@@ -31,7 +34,7 @@ export function CodePanel({ code, activeLine, title = 'example.js' }: CodePanelP
     <figure className="code-panel overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface">
       <figcaption className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-xs text-muted">
         <span>{title}</span>
-        <span aria-live="polite">{activeLine ? `line ${activeLine}` : 'idle'}</span>
+        <span aria-live="polite">{activeLine ? `${t(ui.line)} ${activeLine}` : t(ui.idle)}</span>
       </figcaption>
       {marked ? (
         <div dangerouslySetInnerHTML={{ __html: marked }} />

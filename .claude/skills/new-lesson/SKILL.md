@@ -48,9 +48,15 @@ Default export:
 ```
 Prose parts come from `components/Prose`. **Three quizzes**, each verified in Node.
 
-## 5. Register it
-In `src/lessons/registry.ts`, add `Component: lazy(() => import('./<slug>'))` to the entry.
+## 5. Azerbaijani
+Move quiz code + answers into `quizzes.ts`; write `az.tsx` (`steps` in the same order and length as
+`steps.ts`, `legend`, `ArticleAz`); pass `az={{ steps: az.steps, legend: az.legend }}` and render
+`lang === 'az' ? <az.ArticleAz /> : <Article>…`. Follow `src/lessons/closures/` and the Languages section of
+CLAUDE.md (technical terms stay English).
 
-## 6. Check
+## 6. Register it
+In `src/lessons/registry.ts`, add `Component: lazy(() => import('./<slug>'))` and the `az` title/summary/topic to the entry.
+
+## 7. Check
 `npx tsc -b`, `npm run lint`, then step through every step in the browser at 1440 and 375 px:
 no console errors, no horizontal scroll, labels fit and aren't hidden, final console = Node output.

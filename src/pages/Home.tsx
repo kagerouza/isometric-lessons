@@ -1,13 +1,17 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import { LangLink, useLang, useT } from '../i18n'
+import { ui } from '../i18n/ui'
 import { LessonThumb } from '../components/LessonThumb'
-import { lessons, tracks, type LessonMeta } from '../lessons/registry'
+import { lessons, lessonText, trackText, tracks, type LessonMeta } from '../lessons/registry'
 import { HeroScene } from './HeroScene'
 
 export function Home() {
   const reduce = useReducedMotion()
   const location = useLocation()
+  const t = useT()
+  const lang = useLang()
 
   // Hash routing owns the URL fragment, so in-page jumps use ?section=… instead of #….
   useEffect(() => {
@@ -28,34 +32,33 @@ export function Home() {
       <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-14 sm:px-8 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1fr_1.1fr] lg:py-0">
         <div>
           <motion.p {...enter(0)} className="font-mono text-xs uppercase tracking-[0.14em] text-stack">
-            Advanced JavaScript, visualised
+            {t(ui.heroKicker)}
           </motion.p>
           <motion.h1
             {...enter(0.06)}
             className="mt-4 font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-balance"
           >
-            See what the engine does with your code.
+            {t(ui.heroTitle)}
           </motion.h1>
           <motion.p {...enter(0.12)} className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted">
-            Each lesson is an isometric scene you step through one line at a time: stacks push, queues fill, and the
-            console prints in the order JavaScript really runs it.
+            {t(ui.heroBody)}
           </motion.p>
           <motion.div {...enter(0.18)} className="mt-9 flex flex-wrap gap-3">
-            <Link
+            <LangLink
               to="/lessons/values-references"
               className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-md)] bg-stack px-5 font-medium text-[#1c1203] transition-[transform,background-color] duration-150 hover:bg-[#fbbf24] active:scale-[0.97]"
             >
-              Start with the basics
+              {t(ui.heroCta)}
               <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}>
                 <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-            </Link>
-            <Link
+            </LangLink>
+            <LangLink
               to="/?section=lessons"
               className="inline-flex h-12 items-center rounded-[var(--radius-md)] border border-line px-5 text-ink transition-[transform,border-color] duration-150 hover:border-muted active:scale-[0.97]"
             >
-              Browse lessons
-            </Link>
+              {t(ui.heroBrowse)}
+            </LangLink>
           </motion.div>
         </div>
         <motion.div
@@ -69,30 +72,31 @@ export function Home() {
 
       <section id="lessons" className="mx-auto max-w-[1240px] scroll-mt-8 px-5 pb-28 sm:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-14">
-          <h2 className="font-display text-3xl font-semibold tracking-tight">Lessons</h2>
-          <p className="max-w-[44ch] text-muted">
-            Written for developers who already ship JavaScript and want the model underneath.
-          </p>
+          <h2 className="font-display text-3xl font-semibold tracking-tight">{t(ui.lessonsTitle)}</h2>
+          <p className="max-w-[44ch] text-muted">{t(ui.lessonsIntro)}</p>
         </div>
         <div className="space-y-16">
-          {tracks.map((t, ti) => (
-            <section key={t.id} aria-labelledby={`track-${t.id}`}>
+          {tracks.map((tr, ti) => {
+            const tt = trackText(tr, lang)
+            return (
+            <section key={tr.id} aria-labelledby={`track-${tr.id}`}>
               <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="font-mono text-xs text-stack">Track {ti + 1}</span>
-                <h3 id={`track-${t.id}`} className="font-display text-xl font-semibold tracking-tight">
-                  {t.title}
+                <span className="font-mono text-xs text-stack">{t(ui.track)} {ti + 1}</span>
+                <h3 id={`track-${tr.id}`} className="font-display text-xl font-semibold tracking-tight">
+                  {tt.title}
                 </h3>
-                <p className="w-full text-muted sm:w-auto">{t.blurb}</p>
+                <p className="w-full text-muted sm:w-auto">{tt.blurb}</p>
               </div>
               <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 {lessons
-                  .filter((l) => l.track === t.id)
+                  .filter((l) => l.track === tr.id)
                   .map((l) => (
                     <LessonCard key={l.slug} lesson={l} index={lessons.indexOf(l)} />
                   ))}
               </ul>
             </section>
-          ))}
+            )
+          })}
         </div>
       </section>
     </>
@@ -101,6 +105,8 @@ export function Home() {
 
 function LessonCard({ lesson: l, index }: { lesson: LessonMeta; index: number }) {
   const [hover, setHover] = useState(false)
+  const t = useT()
+  const text = lessonText(l, useLang())
   const ready = !!l.Component
   const body = (
     <>
@@ -110,12 +116,14 @@ function LessonCard({ lesson: l, index }: { lesson: LessonMeta; index: number })
       <div className="flex flex-1 flex-col p-6">
         <p className="flex items-center gap-3 font-mono text-xs text-muted">
           <span>{String(index + 1).padStart(2, '0')}</span>
-          <span>{l.topic}</span>
-          <span>{l.minutes} min</span>
-          {!ready && <span className="ml-auto rounded-full border border-line px-2 py-0.5">planned</span>}
+          <span>{text.topic}</span>
+          <span>
+            {l.minutes} {t(ui.minutes)}
+          </span>
+          {!ready && <span className="ml-auto rounded-full border border-line px-2 py-0.5">{t(ui.planned)}</span>}
         </p>
-        <h4 className="mt-3 font-display text-lg font-semibold leading-snug tracking-tight text-ink">{l.title}</h4>
-        <p className="mt-2 text-[15px] text-muted">{l.summary}</p>
+        <h4 className="mt-3 font-display text-lg font-semibold leading-snug tracking-tight text-ink">{text.title}</h4>
+        <p className="mt-2 text-[15px] text-muted">{text.summary}</p>
       </div>
     </>
   )
@@ -124,7 +132,7 @@ function LessonCard({ lesson: l, index }: { lesson: LessonMeta; index: number })
   return (
     <li>
       {ready ? (
-        <Link
+        <LangLink
           to={`/lessons/${l.slug}`}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
@@ -133,7 +141,7 @@ function LessonCard({ lesson: l, index }: { lesson: LessonMeta; index: number })
           className={`${cls} hover:-translate-y-0.5 hover:border-stack/50`}
         >
           {body}
-        </Link>
+        </LangLink>
       ) : (
         <div className={`${cls} opacity-60`} aria-disabled="true">
           {body}

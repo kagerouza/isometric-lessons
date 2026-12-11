@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function GarbageCollectionLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function GarbageCollectionLesson() {
           { swatch: 'bg-micro', label: 'marked' },
           { swatch: 'bg-webapi', label: 'garbage' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step) => <Scene step={step} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -88,40 +96,26 @@ export default function GarbageCollectionLesson() {
           <div className="space-y-8">
             <Quiz
               question="A lost unsubscribe: what is printed, and what leaks?"
-              code={`const listeners = new Set();
-function mount() {
-  const big = new Array(1000).fill(0);
-  const onPing = () => big.length;
-  listeners.add(onPing);
-  return () => listeners.delete(onPing);
-}
-const unmountA = mount();
-mount();
-unmountA();
-console.log(listeners.size);`}
-              answer="1"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="The second mount's unsubscribe function was thrown away, so its onPing can never be removed. The Set is a root-reachable chain to that closure, and through it to its big array."
             />
             <Quiz
               question="What can you ask a WeakMap?"
-              code={`const wm = new WeakMap();
-console.log(wm.size, typeof wm.keys);
-try { wm.set('id', 1); } catch (e) { console.log(e.constructor.name); }`}
-              answer="undefined undefined · TypeError"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="A WeakMap has no size and no iteration, because entries can vanish whenever the collector runs. Keys must be objects (or non-registered symbols); a string key throws a TypeError."
             />
             <Quiz
               question="A WeakRef in the same job: what is printed?"
-              code={`let obj = { v: 42 };
-const ref = new WeakRef(obj);
-obj = null;
-console.log(ref.deref()?.v);`}
-              answer="42"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="Creating a WeakRef keeps its target alive until the current synchronous job ends, even if a collection runs (tested with --expose-gc and gc()). Only in a later job can deref() return undefined."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

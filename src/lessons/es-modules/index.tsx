@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function EsModulesLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -18,9 +22,13 @@ export default function EsModulesLesson() {
           { swatch: 'bg-webapi', label: 'TDZ / error' },
           { swatch: 'bg-[#334155]', label: 'import binding' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step) => <Scene step={step} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -90,54 +98,26 @@ export default function EsModulesLesson() {
           <div className="space-y-8">
             <Quiz
               question="A circular import: what is printed when you run node a.mjs?"
-              code={`// a.mjs
-import { b } from './b.mjs';
-export function hi() { return 'hi from a'; }
-export const a = 'A';
-console.log('a sees', b);
-
-// b.mjs
-import { hi, a } from './a.mjs';
-export const b = 'B';
-console.log(hi());
-console.log(a);`}
-              answer="hi from a, then ReferenceError: Cannot access 'a' before initialization"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="a imports b, so b's body runs first. hi is a function declaration, initialised at link time, so the call works. a is a const whose line has not run yet: still in the TDZ. 'a sees' is never printed."
             />
             <Quiz
               question="Top-level await: in what order do the lines appear? (run node main.mjs)"
-              code={`// main.mjs
-import './slow.mjs';
-import './fast.mjs';
-console.log('main');
-
-// slow.mjs
-console.log('slow start');
-await new Promise((r) => setTimeout(r, 100));
-console.log('slow end');
-
-// fast.mjs
-console.log('fast');`}
-              answer="slow start · fast · slow end · main"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="slow starts first because it is imported first. Its await pauses it, but fast does not depend on slow, so fast runs in the meantime. main depends on both, so it waits until slow finishes."
             />
             <Quiz
               question="Named versus default: what is printed?"
-              code={`// counter.mjs
-export let count = 0;
-export default count;
-export function inc() { count++; }
-
-// main.mjs
-import c, { count, inc } from './counter.mjs';
-inc();
-console.log(count, c);`}
-              answer="1 0"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="The named import is a live view of the variable, so it shows 1. export default count evaluated the expression once, when count was 0, and stored that value in a separate hidden slot."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

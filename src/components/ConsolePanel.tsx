@@ -1,11 +1,14 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useT } from '../i18n'
+import { ui } from '../i18n/ui'
 
 /** A fake devtools console that prints lines as the lesson steps forward. */
 export function ConsolePanel({ lines }: { lines: string[] }) {
   const reduce = useReducedMotion()
+  const t = useT()
   return (
     <section
-      aria-label="Console output"
+      aria-label={t(ui.consoleLabel)}
       className="rounded-[var(--radius-lg)] border border-line bg-surface font-mono text-sm"
     >
       <header className="border-b border-line px-4 py-2.5 text-xs text-muted">console</header>
@@ -27,7 +30,7 @@ export function ConsolePanel({ lines }: { lines: string[] }) {
             </motion.li>
           ))}
         </AnimatePresence>
-        {lines.length === 0 && <li className="text-muted/60">nothing logged yet</li>}
+        {lines.length === 0 && <li className="text-muted/60">{t(ui.consoleEmpty)}</li>}
       </ol>
     </section>
   )

@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function PropertyDescriptorsLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -18,9 +22,13 @@ export default function PropertyDescriptorsLesson() {
           { swatch: 'bg-[#334155]', label: 'flag off' },
           { swatch: 'bg-webapi', label: 'refused' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step, i) => <Scene step={step} stepIndex={i} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -94,39 +102,26 @@ export default function PropertyDescriptorsLesson() {
           <div className="space-y-8">
             <Quiz
               question="Sloppy mode: what is left of each object?"
-              code={`const a = Object.preventExtensions({ x: 1 });
-const b = Object.seal({ x: 1 });
-const c = Object.freeze({ x: 1 });
-for (const o of [a, b, c]) {
-  o.x = 2;
-  o.y = 3;
-  delete o.x;
-}
-console.log(a, b, c);`}
-              answer="{} { x: 2 } { x: 1 }"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="a can't gain y but can change and delete x. b can change x but can't delete it or add y. c refuses all three. In sloppy mode every refusal is silent."
             />
             <Quiz
               question="Strict mode, frozen config: what happens?"
-              code={`'use strict';
-const cfg = Object.freeze({ tags: ['a'] });
-cfg.tags.push('b');
-console.log(cfg.tags, Object.isFrozen(cfg.tags));`}
-              answer="[ 'a', 'b' ] false"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="No error, even in strict mode. freeze locked cfg's own tags property, but the array it points to is a separate object that was never frozen."
             />
             <Quiz
               question="An inherited read-only property: what does this print? (sloppy mode)"
-              code={`const proto = Object.defineProperty({}, 'kind', { value: 'base' });
-const obj = Object.create(proto);
-obj.kind = 'own';
-console.log(obj.kind, Object.hasOwn(obj, 'kind'));`}
-              answer="base false"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="kind on proto is non-writable (defineProperty default). Assignment checks the chain, finds a read-only kind, and refuses to create an own one. In strict mode it would throw."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

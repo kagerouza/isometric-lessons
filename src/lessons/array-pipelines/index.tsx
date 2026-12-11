@@ -2,24 +2,14 @@ import { CodePanel } from '../../components/CodePanel'
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes, syntaxSample } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
-const syntaxSample = `const orders = [
-  { id: 'A1', qty: 2, price: 15, customer: { name: 'Ada' } },
-  { id: 'B2', qty: 1, price: 40 },
-];
-const lines = orders.map(({ id, qty, price, customer }) => ({
-  id,
-  total: qty * price,
-  name: customer?.name ?? 'guest',
-}));
-const [first, ...rest] = lines;
-const zeroed = { ...first, total: 0 };
-console.log(lines);
-console.log(first.total, rest.length, zeroed);`
-
 export default function ArrayPipelinesLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -32,9 +22,13 @@ export default function ArrayPipelinesLesson() {
           { swatch: 'bg-macro', label: 'mapped number' },
           { swatch: 'bg-stack', label: 'accumulator / hand-off' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step, i) => <Scene step={step} stepIndex={i} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -113,34 +107,26 @@ export default function ArrayPipelinesLesson() {
           <div className="space-y-8">
             <Quiz
               question="reduce on an empty array: what is printed?"
-              code={`const totals = [];
-try { console.log(totals.reduce((s, t) => s + t)); }
-catch (e) { console.log(e.message); }
-console.log(totals.reduce((s, t) => s + t, 0));`}
-              answer="Reduce of empty array with no initial value · 0"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="With no initial value, reduce needs a first element to start from, and there is none, so it throws a TypeError. With 0 as the initial value it simply returns 0."
             />
             <Quiz
               question="Spread is shallow: what does a look like now?"
-              code={`const a = { id: 1, tags: ['new'] };
-const b = { ...a, id: 2 };
-b.tags.push('sale');
-console.log(a.id, a.tags);`}
-              answer="1 [ 'new', 'sale' ]"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="b got its own id, but tags was copied as a reference. Both objects point at one array, so the push shows up through a."
             />
             <Quiz
               question="Defaults and optional chaining: what is printed?"
-              code={`const order = { id: 'A1', note: null, customer: null };
-const { id, qty = 1, note = '-' } = order;
-console.log(id, qty, note);
-console.log(order.customer?.name ?? 'guest');`}
-              answer="A1 1 null · guest"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="qty is missing (undefined), so its default 1 applies. note is null, which does not trigger a default. customer is null, so ?. returns undefined and ?? falls back to 'guest'."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

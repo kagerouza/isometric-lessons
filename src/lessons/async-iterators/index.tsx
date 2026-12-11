@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function AsyncIteratorsLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function AsyncIteratorsLesson() {
           { swatch: 'bg-macro', label: 'settled promise' },
           { swatch: 'bg-webapi', label: 'timer' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step, i) => <Scene step={step} stepIndex={i} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -90,51 +98,26 @@ export default function AsyncIteratorsLesson() {
           <div className="space-y-8">
             <Quiz
               question="for await over an array of promises: what order?"
-              code={`const wait = (ms, v) => new Promise((r) => setTimeout(() => r(v), ms));
-
-(async () => {
-  for await (const v of [wait(30, 'slow'), wait(10, 'fast'), 'plain']) {
-    console.log(v);
-  }
-})();`}
-              answer="slow · fast · plain"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="An array is a sync iterable, so for await awaits each element in turn. 'fast' settled first but waits its turn; 'plain' is not a promise and is just used as is."
             />
             <Quiz
               question="Driving the protocol by hand: what prints?"
-              code={`async function* g() { yield 1; }
-
-const it = g();
-const p = it.next();
-console.log(p instanceof Promise);
-p.then(console.log);
-it.next().then(console.log);`}
-              answer="true · { value: 1, done: false } · { value: undefined, done: true }"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="next() always returns a promise. The second call is made before the first settles; the generator queues it and answers it after the first, by which time the body has finished."
             />
             <Quiz
               question="Who runs ahead, producer or consumer?"
-              code={`const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function* source() {
-  for (let i = 1; i <= 3; i++) {
-    console.log('make', i);
-    yield i;
-  }
-}
-
-(async () => {
-  for await (const v of source()) {
-    console.log('use', v);
-    await sleep(10);
-  }
-})();`}
-              answer="make 1 · use 1 · make 2 · use 2 · make 3 · use 3"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="Neither. The generator is paused at each yield until the loop body finishes and calls next() again, so making and using strictly alternate."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

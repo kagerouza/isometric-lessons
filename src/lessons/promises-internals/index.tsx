@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function PromisesInternalsLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -18,9 +22,13 @@ export default function PromisesInternalsLesson() {
           { swatch: 'bg-macro', label: 'reaction' },
           { swatch: 'bg-stack', label: 'running' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step, i) => <Scene step={step} stepIndex={i} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -113,45 +121,26 @@ export default function PromisesInternalsLesson() {
           <div className="space-y-8">
             <Quiz
               question="Returning a promise from .then: where does A land?"
-              code={`Promise.resolve()
-  .then(() => Promise.resolve('A'))
-  .then(console.log);
-
-Promise.resolve()
-  .then(() => console.log(1))
-  .then(() => console.log(2))
-  .then(() => console.log(3))
-  .then(() => console.log(4));`}
-              answer="1 · 2 · 3 · A · 4"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="Adopting the returned promise takes two extra microtasks (one to call its .then, one for its reaction to fire), so A prints two ticks later than a plain value would."
             />
             <Quiz
               question="Same inputs, three combinators. What prints?"
-              code={`const wait = (ms, v, fail) =>
-  new Promise((res, rej) =>
-    setTimeout(() => (fail ? rej(new Error(v)) : res(v)), ms));
-
-const make = () => [wait(30, 'slow'), wait(10, 'oops', true)];
-
-Promise.all(make()).then(console.log, (e) => console.log('all:', e.message));
-Promise.race(make()).then(console.log, (e) => console.log('race:', e.message));
-Promise.allSettled(make())
-  .then((r) => console.log('settled:', r.map((x) => x.status)));`}
-              answer="all: oops · race: oops · settled: [ 'fulfilled', 'rejected' ]"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="all rejects as soon as one input rejects (at 10 ms). race takes the first to settle, which is the rejection. allSettled waits for 'slow' at 30 ms and reports both."
             />
             <Quiz
               question="Which handlers run?"
-              code={`Promise.resolve(1)
-  .then(() => { throw new Error('boom'); }, (e) => console.log('A', e.message))
-  .then(() => console.log('B'), (e) => console.log('C', e.message))
-  .then((v) => console.log('D', v));`}
-              answer="C boom · D undefined"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="The first onRejected only covers the promise before it, which fulfilled, so A never runs. The throw rejects the next promise, C handles it and returns undefined, which fulfils the last one."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

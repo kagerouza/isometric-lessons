@@ -25,4 +25,9 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // Content and i18n modules export data next to small components; fast refresh is irrelevant there.
+    files: ['src/i18n/**/*.{ts,tsx}', 'src/lessons/**/az.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 )

@@ -1,4 +1,6 @@
 import { useId, useState } from 'react'
+import { useT } from '../i18n'
+import { ui } from '../i18n/ui'
 import { CodePanel } from './CodePanel'
 
 interface QuizProps {
@@ -12,6 +14,7 @@ interface QuizProps {
 export function Quiz({ question, code, answer, explanation }: QuizProps) {
   const [open, setOpen] = useState(false)
   const id = useId()
+  const t = useT()
   return (
     <div className="rounded-[var(--radius-lg)] border border-line bg-surface-2/50 p-5 sm:p-6">
       <p className="mb-4 font-display text-lg font-semibold text-ink">{question}</p>
@@ -23,7 +26,7 @@ export function Quiz({ question, code, answer, explanation }: QuizProps) {
         onClick={() => setOpen((o) => !o)}
         className="mt-4 inline-flex h-11 items-center rounded-[var(--radius-md)] border border-stack/50 bg-stack/15 px-4 text-sm font-medium text-ink transition-[transform,background-color] duration-150 hover:bg-stack/25 active:scale-[0.97]"
       >
-        {open ? 'Hide the answer' : 'Show the answer'}
+        {open ? t(ui.hideAnswer) : t(ui.showAnswer)}
       </button>
       <div id={id} hidden={!open} className="mt-4">
         <p className="font-mono text-stack">{answer}</p>

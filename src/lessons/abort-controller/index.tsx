@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function AbortControllerLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function AbortControllerLesson() {
           { swatch: 'bg-macro', label: 'host timer' },
           { swatch: 'bg-webapi', label: 'aborted' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step, i) => <Scene step={step} stepIndex={i} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -106,43 +114,26 @@ export default function AbortControllerLesson() {
           <div className="space-y-8">
             <Quiz
               question="A signal with a deadline: what prints, in order?"
-              code={`const s = AbortSignal.timeout(50);
-s.addEventListener('abort', () => console.log('abort:', s.reason.name));
-setTimeout(() => console.log('aborted?', s.aborted), 10);
-setTimeout(() => console.log('later', s.aborted), 100);`}
-              answer="aborted? false · abort: TimeoutError · later true"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="The signal is untouched until 50 ms, then aborts with a reason named TimeoutError, not AbortError."
             />
             <Quiz
               question="Combining signals: what prints, in order?"
-              code={`const user = new AbortController();
-const s = AbortSignal.any([user.signal, AbortSignal.timeout(1000)]);
-s.addEventListener('abort', () => {
-  console.log('any:', s.reason.name, s.reason === user.signal.reason);
-});
-user.abort();
-console.log('after abort()');`}
-              answer="any: AbortError true · after abort()"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="The combined signal takes the reason of whichever input aborted first, the very same object. Its listener runs inside user.abort(), so it prints before the next line."
             />
             <Quiz
               question="Aborting twice, listening late: what prints?"
-              code={`const ac = new AbortController();
-ac.abort('first');
-ac.abort('second');
-ac.signal.addEventListener('abort', () => console.log('late listener'));
-console.log(ac.signal.reason);
-try {
-  ac.signal.throwIfAborted();
-} catch (e) {
-  console.log('threw', e);
-}`}
-              answer="first · threw first"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="The second abort() is ignored, so the reason stays 'first'. The late listener never fires. throwIfAborted() throws the reason itself, whatever it is, here a plain string."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

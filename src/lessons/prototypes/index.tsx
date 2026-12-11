@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function PrototypesLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function PrototypesLesson() {
           { swatch: 'bg-macro', label: 'Animal.prototype' },
           { swatch: 'bg-[#334155]', label: 'Object.prototype' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step) => <Scene step={step} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -75,35 +83,26 @@ export default function PrototypesLesson() {
           <div className="space-y-8">
             <Quiz
               question="Live prototypes: what does this print?"
-              code={`const proto = { greet() { return 'hi ' + this.n; } };
-const o = Object.create(proto);
-o.n = 'o';
-proto.greet = () => 'changed';
-console.log(o.greet(), o.hasOwnProperty('greet'));`}
-              answer="changed false"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="o has no greet of its own, so every call looks it up on proto, which now holds the new function."
             />
             <Quiz
               question="Shadowing: what are the three values?"
-              code={`const base = { count: 0, inc() { this.count++; } };
-const child = Object.create(base);
-child.inc();
-console.log(child.count, base.count, Object.hasOwn(child, 'count'));`}
-              answer="1 0 true"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="this.count++ reads 0 through the chain, then writes count = 1 as an own property of child. base is untouched."
             />
             <Quiz
               question="What is a class, really?"
-              code={`class Animal {}
-class Dog extends Animal {}
-const rex = new Dog();
-console.log(typeof Dog, Object.getPrototypeOf(Dog) === Animal, rex instanceof Animal);`}
-              answer="function true true"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="A class is a constructor function. extends links two chains: Dog.prototype → Animal.prototype for instances, and Dog → Animal for static members. instanceof walks rex's chain looking for Animal.prototype."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function ProxyReflectLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function ProxyReflectLesson() {
           { swatch: 'bg-macro', label: 'target' },
           { swatch: 'bg-webapi', label: 'refused / false' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step, i) => <Scene step={step} stepIndex={i} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -98,41 +106,26 @@ export default function ProxyReflectLesson() {
           <div className="space-y-8">
             <Quiz
               question="Receiver or not: what are p.n and q.n?"
-              code={`const base = { _n: 1, get n() { return this._n; } };
-const p = new Proxy(base, {
-  get: (t, k, r) => (k === '_n' ? 99 : Reflect.get(t, k)),
-});
-const q = new Proxy(base, {
-  get: (t, k, r) => (k === '_n' ? 99 : Reflect.get(t, k, r)),
-});
-console.log(p.n, q.n);`}
-              answer="1 99"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="Without a receiver, Reflect.get runs the getter with this = base, so this._n reads base directly. With r, this is the proxy, and this._n goes through the trap again."
             />
             <Quiz
               question="Invariants: what is logged?"
-              code={`const t = {};
-Object.defineProperty(t, 'id', { value: 1 });
-const p = new Proxy(t, { get: () => 2 });
-console.log(p.other);
-try { console.log(p.id); } catch (e) { console.log(e.constructor.name); }`}
-              answer="2 · TypeError"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="defineProperty made id non-writable and non-configurable. For such a property the get trap must return the real value, so returning 2 for id throws. other has no such rule."
             />
             <Quiz
               question="A proxy as a prototype: what does this print?"
-              code={`const proto = new Proxy({}, {
-  get: (t, key) => \`missing \${String(key)}\`,
-});
-const obj = Object.create(proto);
-obj.x = 1;
-console.log(obj.x, obj.y);`}
-              answer="1 missing y"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="x is an own property of obj, so the lookup stops there. y is missing, so the lookup moves up the chain to the proxy, and its get trap answers with obj as the receiver."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

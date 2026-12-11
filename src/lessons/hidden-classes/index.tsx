@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function HiddenClassesLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function HiddenClassesLesson() {
           { swatch: 'bg-micro', label: 'object / cache hit' },
           { swatch: 'bg-[#334155]', label: 'inline cache' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step) => <Scene step={step} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -87,40 +95,26 @@ export default function HiddenClassesLesson() {
           <div className="space-y-8">
             <Quiz
               question="Delete, then add back. What is printed? (sameShape = %HaveSameMap)"
-              code={`const a = { x: 1, y: 2 };
-const b = { x: 1, y: 2 };
-delete b.x;
-b.x = 1;
-console.log(sameShape(a, b), Object.keys(b));`}
-              answer="false [ 'y', 'x' ]"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="Deleting x (not the last key) leaves b on a different map, and adding x back puts it at the end: the language-level key order changes too, so b can't match a."
             />
             <Quiz
               question="A conditional property in the constructor. What is printed?"
-              code={`class P {
-  constructor(x, tagged) {
-    if (tagged) this.tag = 't';
-    this.x = x;
-  }
-}
-console.log(
-  sameShape(new P(1, false), new P(2, false)),
-  sameShape(new P(1, true), new P(2, false)),
-);`}
-              answer="true false"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="Untagged instances add only x and share a map. A tagged instance adds tag first, so it follows a different transition and ends on a different map."
             />
             <Quiz
               question="Two classes with identical fields. What is printed?"
-              code={`class A { x = 1; y = 2; }
-class B { x = 1; y = 2; }
-console.log(sameShape(new A(), new A()), sameShape(new A(), new B()));`}
-              answer="true false"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="Each constructor has its own initial map (it also records the prototype), so A and B instances start from different roots even though they add the same fields in the same order."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

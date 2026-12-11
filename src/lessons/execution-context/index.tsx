@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function ExecutionContextLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function ExecutionContextLesson() {
           { swatch: 'bg-macro', label: 'undefined' },
           { swatch: 'bg-micro', label: 'has a value' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step) => <Scene step={step} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -83,36 +91,26 @@ export default function ExecutionContextLesson() {
           <div className="space-y-8">
             <Quiz
               question="Shadowed by a hoisted var: what is printed?"
-              code={`var x = 'outer';
-function show() {
-  console.log(x);
-  var x = 'inner';
-}
-show();`}
-              answer="undefined"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="show's creation phase creates its own x set to undefined. The lookup on line 3 finds that local x first and never reaches the outer one."
             />
             <Quiz
               question="Declaration vs expression: what does this print?"
-              code={`console.log(typeof hoisted, typeof notYet);
-function hoisted() {}
-var notYet = function () {};`}
-              answer="function undefined"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="hoisted is a function declaration, bound to the function in the creation phase. notYet is a var: it exists but holds undefined until line 3 assigns the function."
             />
             <Quiz
               question="A block with its own let: what is logged?"
-              code={`let n = 1;
-{
-  try { console.log(typeof n); } catch (e) { console.log(e.name); }
-  let n = 2;
-}`}
-              answer="ReferenceError"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="The block's own n is created when the block is entered and shadows the outer n. It is still in its TDZ on line 3, so even typeof throws."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

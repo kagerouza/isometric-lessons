@@ -42,7 +42,7 @@ export interface Step extends BaseStep {
 }
 
 /** One real run of the sample printed this; the first number changes from run to run. */
-const RACY = '178082'
+export const RACY = '178082'
 const out1 = [`plain ++     : ${RACY}`]
 const out2 = [...out1, 'Atomics.add  : 200000']
 

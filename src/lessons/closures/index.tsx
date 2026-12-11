@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function ClosuresLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function ClosuresLesson() {
           { swatch: 'bg-macro', label: 'env #2' },
           { swatch: 'bg-[#334155]', label: 'binding / function' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step) => <Scene step={step} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -75,42 +83,26 @@ export default function ClosuresLesson() {
           <div className="space-y-8">
             <Quiz
               question="var vs let: what does this print?"
-              code={`var fns = [];
-for (var i = 0; i < 3; i++) fns.push(() => i);
-
-let gns = [];
-for (let j = 0; j < 3; j++) gns.push(() => j);
-
-console.log(fns.map(f => f()), gns.map(g => g()));`}
-              answer="[ 3, 3, 3 ] [ 0, 1, 2 ]"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="All three fns share the single var i, which is 3 when they run. let gives each iteration its own j, so each closure keeps its own value."
             />
             <Quiz
               question="Lexical, not dynamic: what does run() return?"
-              code={`let x = 'global';
-function show() { return x; }
-function run() {
-  let x = 'local';
-  return show();
-}
-console.log(run());`}
-              answer="global"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="show was written at the top level, so its outer record is the global one. Calling it from inside run doesn't change where it looks."
             />
             <Quiz
               question="A closure that remembers: how many times does init log?"
-              code={`function once(fn) {
-  let done = false, result;
-  return (...args) => done ? result : (done = true, result = fn(...args));
-}
-const init = once(() => { console.log('init'); return 42; });
-console.log(init(), init());`}
-              answer="init · 42 42"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="done and result live in the record created by the single once() call. The first call flips done; the second reads the stored result without calling fn."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

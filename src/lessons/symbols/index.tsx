@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function SymbolsLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -17,9 +21,13 @@ export default function SymbolsLesson() {
           { swatch: 'bg-micro', label: 'symbol key' },
           { swatch: 'bg-webapi', label: 'well-known hook' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step) => <Scene step={step} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -97,32 +105,26 @@ export default function SymbolsLesson() {
           <div className="space-y-8">
             <Quiz
               question="Symbol.hasInstance: what does this print?"
-              code={`class Even {
-  static [Symbol.hasInstance](n) { return n % 2 === 0; }
-}
-console.log(4 instanceof Even, 3 instanceof Even, new Even() instanceof Even);`}
-              answer="true false false"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="instanceof just calls Even[Symbol.hasInstance]. The prototype chain is never checked, so even a real Even instance fails: an object % 2 is NaN."
             />
             <Quiz
               question="Copying symbol keys: what are the three values?"
-              code={`const tag = Symbol('tag');
-const a = { x: 1, [tag]: 'secret' };
-const b = { ...a };
-console.log(b[tag], JSON.stringify(b), Object.getOwnPropertySymbols(b).length);`}
-              answer={`secret {"x":1} 1`}
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="Spread copies own enumerable properties, symbol keys included. JSON.stringify skips them, but the key is really there, as getOwnPropertySymbols shows."
             />
             <Quiz
               question="Which hint does each conversion pass?"
-              code={`const t = { [Symbol.toPrimitive](hint) { return hint; } };
-console.log(\`\${t}\`, t + '', t * 1, [t] + '');`}
-              answer="string default NaN string"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="Templates ask for a string. Binary + passes 'default'. * asks for a number, gets the text 'number', and turns it into NaN. Array join converts each element with hint 'string'."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

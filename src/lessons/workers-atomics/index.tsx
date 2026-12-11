@@ -1,10 +1,14 @@
 import { LessonPlayer } from '../../components/LessonPlayer'
 import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../components/Prose'
 import { Quiz } from '../../components/Quiz'
+import { useLang } from '../../i18n'
+import * as az from './az'
+import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
 
 export default function WorkersAtomicsLesson() {
+  const lang = useLang()
   return (
     <>
       <LessonPlayer
@@ -18,9 +22,13 @@ export default function WorkersAtomicsLesson() {
           { swatch: 'bg-micro', label: 'Atomics (safe)' },
           { swatch: 'bg-[#334155]', label: 'thread / idle' },
         ]}
+        az={{ steps: az.steps, legend: az.legend }}
         renderScene={(step) => <Scene step={step} />}
       />
 
+      {lang === 'az' ? (
+        <az.ArticleAz />
+      ) : (
       <Article>
         <Section title="The mental model">
           <p>
@@ -88,40 +96,26 @@ export default function WorkersAtomicsLesson() {
           <div className="space-y-8">
             <Quiz
               question="postMessage and a later change: what is printed?"
-              code={`const { port1, port2 } = new MessageChannel();
-const obj = { n: 1 };
-port2.on('message', (m) => {
-  console.log(m.n, m === obj);
-  port2.close();
-});
-port1.postMessage(obj);
-obj.n = 2;`}
-              answer="1 false"
+              code={quizzes[0].code}
+              answer={quizzes[0].answer}
               explanation="postMessage clones obj immediately, when n is still 1. The receiver gets a different object, so the later obj.n = 2 is never seen and m === obj is false."
             />
             <Quiz
               question="Transfer versus share: what is printed?"
-              code={`const ab = new ArrayBuffer(8);
-const sab = new SharedArrayBuffer(8);
-const { port1 } = new MessageChannel();
-port1.postMessage({ ab, sab }, [ab]);
-console.log(ab.byteLength, sab.byteLength);
-port1.close();`}
-              answer="0 8"
+              code={quizzes[1].code}
+              answer={quizzes[1].answer}
               explanation="ab is in the transfer list, so its memory moves to the receiver and the sender's buffer is detached (length 0). sab is shared, not moved: the sender keeps all 8 bytes."
             />
             <Quiz
               question="Atomics.wait checks before it sleeps. What are the three lines?"
-              code={`const i32 = new Int32Array(new SharedArrayBuffer(4));
-console.log(Atomics.wait(i32, 0, 1));
-console.log(Atomics.wait(i32, 0, 0, 50));
-console.log(Atomics.notify(i32, 0));`}
-              answer="not-equal · timed-out · 0"
+              code={quizzes[2].code}
+              answer={quizzes[2].answer}
               explanation="i32[0] is 0, not 1, so the first wait returns at once. The second matches, sleeps, and nobody wakes it within 50 ms. notify finds no sleeping threads and returns 0."
             />
           </div>
         </Section>
       </Article>
+      )}
     </>
   )
 }

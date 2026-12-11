@@ -1,10 +1,18 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import type { ShadeName } from '../iso'
 
+/** Azerbaijani text. Technical terms (closure, event loop, promise…) stay in English. */
+export interface AzCopy {
+  title: string
+  summary: string
+  topic?: string
+}
+
 export interface Track {
   id: string
   title: string
   blurb: string
+  az?: { title: string; blurb: string }
 }
 
 export interface LessonMeta {
@@ -16,16 +24,17 @@ export interface LessonMeta {
   topic: string
   minutes: number
   tone: ShadeName
+  az?: AzCopy
   /** Lessons without a component are listed as planned and not linked. */
   Component?: LazyExoticComponent<ComponentType>
 }
 
 export const tracks: Track[] = [
-  { id: 'foundations', title: 'Foundations refresher', blurb: 'Two quick lessons to warm up the basics before the deep end.' },
-  { id: 'runtime', title: 'Runtime and memory', blurb: 'Where values live, who can see them, and when they go away.' },
-  { id: 'async', title: 'Async in depth', blurb: 'The machinery behind callbacks, promises and cancellation.' },
-  { id: 'objects', title: 'Objects and metaprogramming', blurb: 'Lookups, descriptors, and hooking into the language itself.' },
-  { id: 'engine', title: 'Iteration, modules and the engine', blurb: 'Pausable functions, linked modules, and how V8 gets fast.' },
+  { id: 'foundations', title: 'Foundations refresher', blurb: 'Two quick lessons to warm up the basics before the deep end.', az: { title: 'Əsasların təkrarı', blurb: 'Dərinə getməzdən əvvəl əsasları yada salmaq üçün iki qısa dərs.' } },
+  { id: 'runtime', title: 'Runtime and memory', blurb: 'Where values live, who can see them, and when they go away.', az: { title: 'Runtime və yaddaş', blurb: 'Dəyərlər harada yaşayır, onları kim görür və nə vaxt yox olurlar.' } },
+  { id: 'async', title: 'Async in depth', blurb: 'The machinery behind callbacks, promises and cancellation.', az: { title: 'Async dərindən', blurb: 'Callback-lərin, promise-lərin və ləğvetmənin arxasındakı mexanizm.' } },
+  { id: 'objects', title: 'Objects and metaprogramming', blurb: 'Lookups, descriptors, and hooking into the language itself.', az: { title: 'Obyektlər və metaprogramming', blurb: 'Property axtarışı, descriptor-lar və dilin özünə qoşulmaq.' } },
+  { id: 'engine', title: 'Iteration, modules and the engine', blurb: 'Pausable functions, linked modules, and how V8 gets fast.', az: { title: 'Iteration, modullar və engine', blurb: 'Dayandırıla bilən funksiyalar, bir-birinə bağlanan modullar və V8-in sürəti.' } },
 ]
 
 export const lessons: LessonMeta[] = [
@@ -38,6 +47,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Basics',
     minutes: 8,
     tone: 'macro',
+    az: { title: 'Dəyərlər və reference-lar', summary: 'Primitive-lər kopyalanır, obyektlər paylaşılır: = əslində nəyi kopyalayır, === isə nəyi müqayisə edir.', topic: 'Əsaslar' },
     Component: lazy(() => import('./values-references')),
   },
   {
@@ -48,6 +58,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Basics',
     minutes: 9,
     tone: 'micro',
+    az: { title: 'Array metodları və müasir sintaksis', summary: 'map, filter və reduce konveyerdəki stansiyalar kimi, üstəlik destructuring, spread və ?. bir keçiddə.', topic: 'Əsaslar' },
     Component: lazy(() => import('./array-pipelines')),
   },
 
@@ -60,6 +71,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Runtime',
     minutes: 10,
     tone: 'neutral',
+    az: { title: 'Execution context və hoisting', summary: 'Birinci sətir işləməzdən əvvəl creation phase-in binding-ləri necə hazırladığını və TDZ-nin harada bitdiyini gör.', topic: 'Runtime' },
     Component: lazy(() => import('./execution-context')),
   },
   {
@@ -70,6 +82,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Scope',
     minutes: 10,
     tone: 'micro',
+    az: { title: 'Closure-lar və scope chain', summary: 'Hər funksiyanın hansı environment record-u yaşatdığını və var ilə dövrlərin niyə hamını təəccübləndirdiyini gör.', topic: 'Scope' },
     Component: lazy(() => import('./closures')),
   },
   {
@@ -80,6 +93,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Functions',
     minutes: 11,
     tone: 'stack',
+    az: { title: 'this-in dörd qaydası', summary: 'Default, implicit, explicit və new binding, üstəlik arrow funksiyalar: hər çağırış yeri ayrıca izlənir.', topic: 'Funksiyalar' },
     Component: lazy(() => import('./this-binding')),
   },
   {
@@ -90,6 +104,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Memory',
     minutes: 12,
     tone: 'webapi',
+    az: { title: 'Garbage collection və yaddaş sızması', summary: 'Root-lardan işarələ, qalanını sil və sızmanı yaşadan reference-ı tap.', topic: 'Yaddaş' },
     Component: lazy(() => import('./garbage-collection')),
   },
 
@@ -103,6 +118,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Concurrency',
     minutes: 12,
     tone: 'stack',
+    az: { title: 'Event loop', summary: 'Call stack, microtask və macrotask-ların hərəkətini izlə və async kodun hansı ardıcıllıqla çap edəcəyini dəqiq təxmin etməyi öyrən.', topic: 'Concurrency' },
     Component: lazy(() => import('./event-loop')),
   },
   {
@@ -113,6 +129,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Promises',
     minutes: 13,
     tone: 'micro',
+    az: { title: 'Promise-lər içəridən', summary: 'State-lər, reaction siyahıları və .then zəncirlərinin necə qurulduğu, üstündə isə all, race və allSettled.', topic: 'Promise-lər' },
     Component: lazy(() => import('./promises-internals')),
   },
   {
@@ -123,6 +140,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Streams',
     minutes: 11,
     tone: 'macro',
+    az: { title: 'Async iterator-lar və for await', summary: 'Stream-dən dəyərləri bir-bir, hər dəfə bir promise ilə çək və dövrün harada gözlədiyini gör.', topic: 'Stream-lər' },
     Component: lazy(() => import('./async-iterators')),
   },
   {
@@ -133,6 +151,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Cancellation',
     minutes: 9,
     tone: 'webapi',
+    az: { title: 'AbortController ilə ləğvetmə', summary: 'Bir signal, çoxlu listener: fetch-ləri, timer-ləri və öz async işini təmiz şəkildə ləğv et.', topic: 'Ləğvetmə' },
     Component: lazy(() => import('./abort-controller')),
   },
 
@@ -145,6 +164,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Objects',
     minutes: 12,
     tone: 'macro',
+    az: { title: 'Prototype chain', summary: 'Property axtarışını obyektdən prototype-a, oradan null-a qədər izlə və class sintaksisinin nəyə çevrildiyini gör.', topic: 'Obyektlər' },
     Component: lazy(() => import('./prototypes')),
   },
   {
@@ -155,6 +175,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Metaprogramming',
     minutes: 12,
     tone: 'webapi',
+    az: { title: 'Proxy və Reflect', summary: 'Çağıranla target arasına trap qoy və heç nə pozulmasın deyə Reflect-ə ötür.', topic: 'Metaprogramming' },
     Component: lazy(() => import('./proxy-reflect')),
   },
   {
@@ -165,6 +186,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Objects',
     minutes: 10,
     tone: 'neutral',
+    az: { title: 'Property descriptor-lar', summary: 'writable, enumerable, configurable, getter və setter-lər, freeze və seal-in əslində nəyi kilidlədiyi.', topic: 'Obyektlər' },
     Component: lazy(() => import('./property-descriptors')),
   },
   {
@@ -175,6 +197,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Protocols',
     minutes: 10,
     tone: 'micro',
+    az: { title: 'Symbol-lar və well-known hook-lar', summary: 'Unikal açarlar və obyektlərinin for-of, + və instanceof ilə işləməsinə imkan verən daxili symbol-lar.', topic: 'Protokollar' },
     Component: lazy(() => import('./symbols')),
   },
 
@@ -187,6 +210,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Control flow',
     minutes: 14,
     tone: 'webapi',
+    az: { title: 'Generator-lar və iterator-lar', summary: 'Funksiyanı ortasında dayandır, ona dəyər ötürərək davam etdir və bunun üzərində lazy pipeline-lar qur.', topic: 'İdarəetmə axını' },
     Component: lazy(() => import('./generators')),
   },
   {
@@ -197,6 +221,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Modules',
     minutes: 12,
     tone: 'macro',
+    az: { title: 'ES modulları, bağlanmış halda', summary: 'Parse, link, evaluate: live binding-lər, dairəvi import-lar və import ardıcıllığının niyə vacib olduğu.', topic: 'Modullar' },
     Component: lazy(() => import('./es-modules')),
   },
   {
@@ -207,6 +232,7 @@ export const lessons: LessonMeta[] = [
     topic: 'Performance',
     minutes: 12,
     tone: 'stack',
+    az: { title: 'Hidden class-lar və inline cache-lər', summary: 'V8-in obyektlər üçün qurduğu shape-ləri gör və bircə artıq property-nin isti yolu necə yavaşlatdığını öyrən.', topic: 'Performans' },
     Component: lazy(() => import('./hidden-classes')),
   },
   {
@@ -217,8 +243,20 @@ export const lessons: LessonMeta[] = [
     topic: 'Parallelism',
     minutes: 14,
     tone: 'neutral',
+    az: { title: 'Worker-lər, SharedArrayBuffer və Atomics', summary: 'Həqiqi paralel thread-lər, onların paylaşdığı yaddaş və adi ++ əməliyyatının yaratdığı race.', topic: 'Paralellik' },
     Component: lazy(() => import('./workers-atomics')),
   },
 ]
 
 export const findLesson = (slug: string | undefined) => lessons.find((l) => l.slug === slug)
+
+/** Title / summary / topic in the given language (Azerbaijani falls back to English). */
+export function lessonText(l: LessonMeta, lang: 'en' | 'az') {
+  const az = lang === 'az' ? l.az : undefined
+  return { title: az?.title ?? l.title, summary: az?.summary ?? l.summary, topic: az?.topic ?? l.topic }
+}
+
+export function trackText(t: Track, lang: 'en' | 'az') {
+  const az = lang === 'az' ? t.az : undefined
+  return { title: az?.title ?? t.title, blurb: az?.blurb ?? t.blurb }
+}

@@ -86,3 +86,16 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 1. `npm run build` and `npm run lint` pass.
 2. Step through the changed lesson in a browser at 1440 px and 375 px: no console errors, no
    horizontal scroll, the final console matches real output.
+
+## Languages (English + Azerbaijani)
+
+- Routes: English at `/…`, Azerbaijani at `/az/…` (hash routing). `src/i18n`: `useLang()`, `useT()`
+  for `{ en, az }` pairs, `LangLink` (keeps the language), `LangSwitch`. UI strings: `src/i18n/ui.ts`.
+  Lesson titles/summaries: the `az` field in `registry.ts`.
+- Each lesson folder has `quizzes.ts` (quiz code + answers, language-neutral), `az.tsx` (`steps`:
+  title + caption per step in the same order, `legend`, `ArticleAz`) and passes
+  `az={{ steps: az.steps, legend: az.legend }}` to `LessonPlayer`. Reference: `src/lessons/closures/`.
+- **Never translate technical terms** (closure, event loop, call stack, promise, prototype, scope,
+  microtask, frame, heap, binding…), code, console output or anything inside a scene. Attach
+  Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
+- Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
