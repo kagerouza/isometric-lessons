@@ -62,9 +62,9 @@ export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend
         <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-line bg-[radial-gradient(120%_90%_at_50%_0%,#142033_0%,var(--bg)_70%)] p-3 sm:p-5">
           {renderScene(step, stepper.index)}
           {legend && (
-            <ul className="pointer-events-none absolute left-4 top-4 hidden gap-4 font-mono text-[11px] text-muted sm:flex">
+            <ul className="pointer-events-none absolute left-4 right-4 top-4 hidden flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-muted sm:flex">
               {legend.map(({ swatch, label }, i) => (
-                <li key={label} className="flex items-center gap-1.5">
+                <li key={label} className="flex items-center gap-1.5 whitespace-nowrap">
                   <span className={`h-2 w-2 rounded-[2px] ${swatch}`} aria-hidden="true" />
                   {legendLabel(i, label)}
                 </li>

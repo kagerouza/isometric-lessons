@@ -1,14 +1,20 @@
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
+import { courseInfo, coursePath, type CourseId } from '../courses'
 import { useParams } from 'react-router-dom'
 import { LangLink, useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
 import { findLesson, lessonText } from '../lessons/registry'
 
-export function LessonPage() {
+export function LessonPage({ course }: { course: CourseId }) {
   const { slug } = useParams()
-  const lesson = findLesson(slug)
+  const lesson = findLesson(course, slug)
   const t = useT()
   const lang = useLang()
+  const title = lesson ? lessonText(lesson, lang).title : undefined
+
+  useEffect(() => {
+    document.title = title ? `${title} · ${courseInfo[course].label} · isometric` : courseInfo[course].docTitle
+  }, [title, course])
 
   if (!lesson?.Component) {
     return (
@@ -16,7 +22,7 @@ export function LessonPage() {
         <h1 className="font-display text-3xl font-semibold">
           {lesson ? `${lessonText(lesson, lang).title} ${t(ui.notWritten)}` : t(ui.noLesson)}
         </h1>
-        <LangLink to="/" className="mt-6 inline-flex h-11 items-center text-stack hover:underline">
+        <LangLink to={coursePath(course)} className="mt-6 inline-flex h-11 items-center text-stack hover:underline">
           {t(ui.backToLessons)}
         </LangLink>
       </div>
@@ -28,7 +34,7 @@ export function LessonPage() {
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-28 pt-10 sm:px-8">
       <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted">
-        <LangLink to="/" className="inline-flex h-11 items-center hover:text-ink">
+        <LangLink to={coursePath(course)} className="inline-flex h-11 items-center hover:text-ink">
           {t(ui.breadcrumbLessons)}
         </LangLink>
         <span className="mx-2" aria-hidden="true">

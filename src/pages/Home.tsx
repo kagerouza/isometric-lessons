@@ -4,14 +4,33 @@ import { useLocation } from 'react-router-dom'
 import { LangLink, useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
 import { LessonThumb } from '../components/LessonThumb'
-import { lessons, lessonText, trackText, tracks, type LessonMeta } from '../lessons/registry'
+import { courseInfo, coursePath, type CourseId } from '../courses'
+import { lessonsFor, lessonText, trackText, tracksFor, type LessonMeta } from '../lessons/registry'
 import { HeroScene } from './HeroScene'
 
-export function Home() {
+const hero = {
+  js: { kicker: ui.heroKicker, title: ui.heroTitle, body: ui.heroBody, scene: ui.heroSceneLabel, blocks: undefined },
+  react: {
+    kicker: ui.reactKicker,
+    title: ui.reactTitle,
+    body: ui.reactBody,
+    scene: ui.reactSceneLabel,
+    blocks: ['<App/>', 'render', 'commit', 'effect', 'setState'],
+  },
+} as const
+
+export function Home({ course }: { course: CourseId }) {
   const reduce = useReducedMotion()
   const location = useLocation()
   const t = useT()
   const lang = useLang()
+  const copy = hero[course]
+  const tracks = tracksFor(course)
+  const lessons = lessonsFor(course)
+
+  useEffect(() => {
+    document.title = courseInfo[course].docTitle
+  }, [course])
 
   // Hash routing owns the URL fragment, so in-page jumps use ?section=… instead of #….
   useEffect(() => {
@@ -32,20 +51,20 @@ export function Home() {
       <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-14 sm:px-8 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1fr_1.1fr] lg:py-0">
         <div>
           <motion.p {...enter(0)} className="font-mono text-xs uppercase tracking-[0.14em] text-stack">
-            {t(ui.heroKicker)}
+            {t(copy.kicker)}
           </motion.p>
           <motion.h1
             {...enter(0.06)}
             className="mt-4 font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-balance"
           >
-            {t(ui.heroTitle)}
+            {t(copy.title)}
           </motion.h1>
           <motion.p {...enter(0.12)} className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted">
-            {t(ui.heroBody)}
+            {t(copy.body)}
           </motion.p>
           <motion.div {...enter(0.18)} className="mt-9 flex flex-wrap gap-3">
             <LangLink
-              to="/lessons/values-references"
+              to={coursePath(course, `/lessons/${lessons[0].slug}`)}
               className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-md)] bg-stack px-5 font-medium text-[#1c1203] transition-[transform,background-color] duration-150 hover:bg-[#fbbf24] active:scale-[0.97]"
             >
               {t(ui.heroCta)}
@@ -54,7 +73,7 @@ export function Home() {
               </svg>
             </LangLink>
             <LangLink
-              to="/?section=lessons"
+              to={coursePath(course, '/?section=lessons')}
               className="inline-flex h-12 items-center rounded-[var(--radius-md)] border border-line px-5 text-ink transition-[transform,border-color] duration-150 hover:border-muted active:scale-[0.97]"
             >
               {t(ui.heroBrowse)}
@@ -66,7 +85,7 @@ export function Home() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <HeroScene />
+          <HeroScene labels={copy.blocks} label={t(copy.scene)} />
         </motion.div>
       </section>
 
@@ -91,7 +110,7 @@ export function Home() {
                 {lessons
                   .filter((l) => l.track === tr.id)
                   .map((l) => (
-                    <LessonCard key={l.slug} lesson={l} index={lessons.indexOf(l)} />
+                    <LessonCard key={l.slug} lesson={l} index={lessons.indexOf(l)} course={course} />
                   ))}
               </ul>
             </section>
@@ -103,7 +122,7 @@ export function Home() {
   )
 }
 
-function LessonCard({ lesson: l, index }: { lesson: LessonMeta; index: number }) {
+function LessonCard({ lesson: l, index, course }: { lesson: LessonMeta; index: number; course: CourseId }) {
   const [hover, setHover] = useState(false)
   const t = useT()
   const text = lessonText(l, useLang())
@@ -133,7 +152,7 @@ function LessonCard({ lesson: l, index }: { lesson: LessonMeta; index: number })
     <li>
       {ready ? (
         <LangLink
-          to={`/lessons/${l.slug}`}
+          to={coursePath(course, `/lessons/${l.slug}`)}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
           onFocus={() => setHover(true)}

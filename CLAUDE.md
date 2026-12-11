@@ -99,3 +99,18 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   microtask, frame, heap, binding…), code, console output or anything inside a scene. Attach
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
+
+## Courses (JavaScript + React)
+
+- `src/courses.ts`: `CourseId` ('js' | 'react'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+  keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
+  The navbar switches courses. Pass `coursePath(...)` results to `LangLink`.
+- React lessons: `src/lessons/react/<slug>/` (same five files as JS lessons, imports go up three levels),
+  registered in `src/lessons/react/registry.ts`. Reference lesson: `src/lessons/react/why-rerender/`.
+- **Verify React samples for real:** `node scripts/run-react.mjs sample.jsx` runs a sample with React 19 +
+  jsdom (helpers: `click(sel)`, `type(sel, text)`, `tick(ms)`; top-level await). The lesson shows the
+  component code; mount/click driver lines become a short comment such as `// then: one click`.
+- React code samples: at most ~54 characters per line (the code panel is narrow) and ~32 lines. No StrictMode.
+- **Component trees in scenes:** put siblings on the floor's anti-diagonal (x + k, y − k) so they sit level
+  on screen, and each deeper level further forward (larger x + y); join them with `IsoLink`. Colours:
+  amber = rendering now, sky = rendered this pass, green = skipped/reused, coral = update queued, slate = idle.

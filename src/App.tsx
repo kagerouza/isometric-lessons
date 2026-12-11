@@ -23,9 +23,12 @@ function LangRoot({ lang }: { lang: Lang }) {
   )
 }
 
+// JavaScript keeps the original URLs; React lives under /react. Both exist under /az too.
 const pages: RouteObject[] = [
-  { index: true, element: <Home /> },
-  { path: 'lessons/:slug', element: <LessonPage /> },
+  { index: true, element: <Home course="js" /> },
+  { path: 'lessons/:slug', element: <LessonPage course="js" /> },
+  { path: 'react', element: <Home course="react" /> },
+  { path: 'react/lessons/:slug', element: <LessonPage course="react" /> },
 ]
 
 const router = createHashRouter([

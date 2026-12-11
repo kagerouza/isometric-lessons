@@ -1,5 +1,7 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+import type { CourseId } from '../courses'
 import type { ShadeName } from '../iso'
+import { reactLessons, reactTracks } from './react/registry'
 
 /** Azerbaijani text. Technical terms (closure, event loop, promise…) stay in English. */
 export interface AzCopy {
@@ -10,6 +12,7 @@ export interface AzCopy {
 
 export interface Track {
   id: string
+  course: CourseId
   title: string
   blurb: string
   az?: { title: string; blurb: string }
@@ -29,15 +32,15 @@ export interface LessonMeta {
   Component?: LazyExoticComponent<ComponentType>
 }
 
-export const tracks: Track[] = [
-  { id: 'foundations', title: 'Foundations refresher', blurb: 'Two quick lessons to warm up the basics before the deep end.', az: { title: 'Əsasların təkrarı', blurb: 'Dərinə getməzdən əvvəl əsasları yada salmaq üçün iki qısa dərs.' } },
-  { id: 'runtime', title: 'Runtime and memory', blurb: 'Where values live, who can see them, and when they go away.', az: { title: 'Runtime və yaddaş', blurb: 'Dəyərlər harada yaşayır, onları kim görür və nə vaxt yox olurlar.' } },
-  { id: 'async', title: 'Async in depth', blurb: 'The machinery behind callbacks, promises and cancellation.', az: { title: 'Async dərindən', blurb: 'Callback-lərin, promise-lərin və ləğvetmənin arxasındakı mexanizm.' } },
-  { id: 'objects', title: 'Objects and metaprogramming', blurb: 'Lookups, descriptors, and hooking into the language itself.', az: { title: 'Obyektlər və metaprogramming', blurb: 'Property axtarışı, descriptor-lar və dilin özünə qoşulmaq.' } },
-  { id: 'engine', title: 'Iteration, modules and the engine', blurb: 'Pausable functions, linked modules, and how V8 gets fast.', az: { title: 'Iteration, modullar və engine', blurb: 'Dayandırıla bilən funksiyalar, bir-birinə bağlanan modullar və V8-in sürəti.' } },
+const jsTracks: Track[] = [
+  { id: 'foundations', course: 'js', title: 'Foundations refresher', blurb: 'Two quick lessons to warm up the basics before the deep end.', az: { title: 'Əsasların təkrarı', blurb: 'Dərinə getməzdən əvvəl əsasları yada salmaq üçün iki qısa dərs.' } },
+  { id: 'runtime', course: 'js', title: 'Runtime and memory', blurb: 'Where values live, who can see them, and when they go away.', az: { title: 'Runtime və yaddaş', blurb: 'Dəyərlər harada yaşayır, onları kim görür və nə vaxt yox olurlar.' } },
+  { id: 'async', course: 'js', title: 'Async in depth', blurb: 'The machinery behind callbacks, promises and cancellation.', az: { title: 'Async dərindən', blurb: 'Callback-lərin, promise-lərin və ləğvetmənin arxasındakı mexanizm.' } },
+  { id: 'objects', course: 'js', title: 'Objects and metaprogramming', blurb: 'Lookups, descriptors, and hooking into the language itself.', az: { title: 'Obyektlər və metaprogramming', blurb: 'Property axtarışı, descriptor-lar və dilin özünə qoşulmaq.' } },
+  { id: 'engine', course: 'js', title: 'Iteration, modules and the engine', blurb: 'Pausable functions, linked modules, and how V8 gets fast.', az: { title: 'Iteration, modullar və engine', blurb: 'Dayandırıla bilən funksiyalar, bir-birinə bağlanan modullar və V8-in sürəti.' } },
 ]
 
-export const lessons: LessonMeta[] = [
+const jsLessons: LessonMeta[] = [
   // Foundations refresher
   {
     slug: 'values-references',
@@ -248,7 +251,19 @@ export const lessons: LessonMeta[] = [
   },
 ]
 
-export const findLesson = (slug: string | undefined) => lessons.find((l) => l.slug === slug)
+export const tracks: Track[] = [...jsTracks, ...reactTracks]
+export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons]
+
+export const tracksFor = (course: CourseId) => tracks.filter((t) => t.course === course)
+
+/** Lessons of one course, in track order. */
+export function lessonsFor(course: CourseId) {
+  const ids = tracksFor(course).map((t) => t.id)
+  return lessons.filter((l) => ids.includes(l.track))
+}
+
+export const findLesson = (course: CourseId, slug: string | undefined) =>
+  lessonsFor(course).find((l) => l.slug === slug)
 
 /** Title / summary / topic in the given language (Azerbaijani falls back to English). */
 export function lessonText(l: LessonMeta, lang: 'en' | 'az') {

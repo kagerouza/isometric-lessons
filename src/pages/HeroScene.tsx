@@ -1,7 +1,5 @@
 import { useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
-import { useT } from '../i18n'
-import { ui } from '../i18n/ui'
 import { IsoBlock, IsoGrid, IsoRing, depth, viewBoxFor, type ShadeName } from '../iso'
 
 /** Slots around a 9×9 floor that blocks circulate through, like tasks around a loop. */
@@ -28,10 +26,10 @@ const BLOCKS: { id: string; tone: ShadeName; label: string; start: number }[] = 
   { id: 'e', tone: 'micro', label: 'await', start: 9 },
 ]
 
-export function HeroScene() {
+/** `labels` renames the five blocks (same order as BLOCKS); `label` is the accessible description. */
+export function HeroScene({ labels, label }: { labels?: readonly string[]; label: string }) {
   const reduce = useReducedMotion()
   const [tick, setTick] = useState(0)
-  const t = useT()
 
   useEffect(() => {
     if (reduce) return
@@ -39,12 +37,12 @@ export function HeroScene() {
     return () => window.clearInterval(t)
   }, [reduce])
 
-  const placed = BLOCKS.map((b) => ({ ...b, at: PATH[(b.start + tick) % PATH.length] })).sort(
+  const placed = BLOCKS.map((b, i) => ({ ...b, label: labels?.[i] ?? b.label, at: PATH[(b.start + tick) % PATH.length] })).sort(
     (p, q) => depth(p.at) - depth(q.at),
   )
 
   return (
-    <svg viewBox={viewBoxFor(9, 9, 2.5)} className="h-auto w-full" role="img" aria-label={t(ui.heroSceneLabel)}>
+    <svg viewBox={viewBoxFor(9, 9, 2.5)} className="h-auto w-full" role="img" aria-label={label}>
       <IsoGrid cols={9} rows={9} />
       <IsoRing cx={4.5} cy={4.5} r={1.4} spinning={!reduce} />
       {placed.map((b) => (

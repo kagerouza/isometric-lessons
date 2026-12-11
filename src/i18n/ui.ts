@@ -5,9 +5,11 @@
 export const ui = {
   skip: { en: 'Skip to content', az: 'Məzmuna keç' },
   navLessons: { en: 'Lessons', az: 'Dərslər' },
+  navCourses: { en: 'Courses', az: 'Kurslar' },
+  navMain: { en: 'Main', az: 'Əsas menyu' },
   footerTagline: {
-    en: 'isometric.js · JavaScript, one moving part at a time',
-    az: 'isometric.js · JavaScript, hər dəfə bir hərəkətli hissə',
+    en: 'isometric · JavaScript and React, one moving part at a time',
+    az: 'isometric · JavaScript və React, hər dəfə bir hərəkətli hissə',
   },
   footerFonts: {
     en: 'Fonts: Space Grotesk, IBM Plex Sans, JetBrains Mono (OFL)',
@@ -20,6 +22,13 @@ export const ui = {
     en: 'Each lesson is an isometric scene you step through one line at a time: stacks push, queues fill, and the console prints in the order JavaScript really runs it.',
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: stack-ə frame-lər əlavə olunur, queue-lar dolur, console isə JavaScript-in kodu həqiqətən icra etdiyi ardıcıllıqla çap edir.',
   },
+  reactKicker: { en: 'React, visualised', az: 'React, vizual şəkildə' },
+  reactTitle: { en: 'See what React does between setState and the screen.', az: 'React-in setState ilə ekran arasında nə etdiyini öz gözünlə gör.' },
+  reactBody: {
+    en: 'Each lesson is an isometric scene of the component tree you step through one line at a time: renders light up, effects queue, and the console prints in the order React really runs them.',
+    az: 'Hər dərs component ağacının addım-addım keçdiyin izometrik səhnəsidir: render olan component-lər işıqlanır, effect-lər növbəyə düzülür, console isə React-in həqiqətən icra etdiyi ardıcıllıqla çap edir.',
+  },
+  reactSceneLabel: { en: 'Isometric component blocks circling a render loop', az: 'Render dövrü boyunca hərəkət edən izometrik component blokları' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

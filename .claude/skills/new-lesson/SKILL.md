@@ -9,6 +9,10 @@ Reference implementations: `src/lessons/event-loop/` (queues), `closures/` (heap
 arrows), `prototypes/` (a chain with a moving probe), `generators/` (one block sliding between pads).
 Read at least one fully before starting, plus `src/iso/*` and `src/components/LessonPlayer.tsx`.
 
+**React lessons** go in `src/lessons/react/<slug>/` and register in `src/lessons/react/registry.ts`.
+Follow `src/lessons/react/why-rerender/` and the Courses section of CLAUDE.md: verify with
+`node scripts/run-react.mjs`, lines ≤ 54 chars, component trees on the floor anti-diagonal.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.
