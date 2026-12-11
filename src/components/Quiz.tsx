@@ -1,0 +1,34 @@
+import { useId, useState } from 'react'
+import { CodePanel } from './CodePanel'
+
+interface QuizProps {
+  question: string
+  code: string
+  answer: string
+  explanation: string
+}
+
+/** "Predict the output" card: think first, then reveal. */
+export function Quiz({ question, code, answer, explanation }: QuizProps) {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <div className="rounded-[var(--radius-lg)] border border-line bg-surface-2/50 p-5 sm:p-6">
+      <p className="mb-4 font-display text-lg font-semibold text-ink">{question}</p>
+      <CodePanel code={code} title="predict.js" />
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className="mt-4 inline-flex h-11 items-center rounded-[var(--radius-md)] border border-stack/50 bg-stack/15 px-4 text-sm font-medium text-ink transition-[transform,background-color] duration-150 hover:bg-stack/25 active:scale-[0.97]"
+      >
+        {open ? 'Hide the answer' : 'Show the answer'}
+      </button>
+      <div id={id} hidden={!open} className="mt-4">
+        <p className="font-mono text-stack">{answer}</p>
+        <p className="mt-2 text-muted">{explanation}</p>
+      </div>
+    </div>
+  )
+}

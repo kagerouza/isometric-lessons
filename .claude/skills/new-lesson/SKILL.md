@@ -1,0 +1,56 @@
+---
+name: new-lesson
+description: Add a new animated isometric lesson to this site (steps data, isometric scene, lesson page, registry entry). Use when the user asks to create, draft or add a lesson on a JavaScript topic.
+---
+
+# Add a lesson
+
+Reference implementations: `src/lessons/event-loop/` (queues), `closures/` (heap records + reference
+arrows), `prototypes/` (a chain with a moving probe), `generators/` (one block sliding between pads).
+Read at least one fully before starting, plus `src/iso/*` and `src/components/LessonPlayer.tsx`.
+
+## 1. Pick the model, then the code
+- One concept per lesson. Write down the 3–5 "zones" the learner must see.
+- Write a code sample of 10–20 lines whose output is surprising unless you hold the model.
+- **Run it in Node** (`node -e "..."` or a scratch file) and record the real output. Never write
+  steps or quiz answers from memory.
+
+## 2. `src/lessons/<slug>/steps.ts`
+- `export const code` (the sample; escape backticks and `${` inside the template string).
+- `export interface Step extends BaseStep` (from `components/LessonPlayer`) adding this lesson's
+  zone state. `BaseStep` = `title`, `caption`, optional `line` (1-based), `out: string[]`.
+- Each step is a **full snapshot**. Reuse item objects (or the same `id`) across steps so blocks
+  animate instead of re-mounting; give a block a new id when it should drop in fresh.
+- 8–17 steps. Captions ≤ 40 words, one idea each, plain verbs.
+
+## 3. `src/lessons/<slug>/Scene.tsx`
+- Start with a comment giving the floor plan in world units. Keep the floor tight (COLS ≈ 9–11).
+- Build from `../../iso`: `IsoGrid`, `IsoPad` per zone, `IsoBlock` per item in
+  `<AnimatePresence>`, `IsoRing` / `IsoArrow` where useful.
+- Paint back to front (lower x+y first). Keys are `${zone}-${id}`.
+- `IsoBlock` labels go on the front face; for thin plates packed in rows use `labelOn="top"`.
+  Label budget: ~9 chars at w=2.2, ~14 at w=3, ~22 at w=5.
+- For a pad that appears mid-lesson, wrap it in `<motion.g initial={{opacity:0}} animate={{opacity:1}}>`.
+- Give the `<svg>` a useful `aria-label` describing the step's state.
+
+## 4. `src/lessons/<slug>/index.tsx`
+Default export:
+```tsx
+<>
+  <LessonPlayer code={code} filename="<slug>.js" steps={steps} legend={[...]} renderScene={(s, i) => <Scene step={s} stepIndex={i} />} />
+  <Article>
+    <Section title="The mental model">… <KeyList><KeyItem swatch="bg-…" name="…">…</KeyItem></KeyList></Section>
+    <Section title="The rules"><Rules items={[…]} /></Section>
+    <Section title="Traps worth knowing"><Traps><Trap title="…">…</Trap></Traps></Section>
+    <Section title="Check yourself"><div className="space-y-8"><Quiz …/> ×3</div></Section>
+  </Article>
+</>
+```
+Prose parts come from `components/Prose`. **Three quizzes**, each verified in Node.
+
+## 5. Register it
+In `src/lessons/registry.ts`, add `Component: lazy(() => import('./<slug>'))` to the entry.
+
+## 6. Check
+`npx tsc -b`, `npm run lint`, then step through every step in the browser at 1440 and 375 px:
+no console errors, no horizontal scroll, labels fit and aren't hidden, final console = Node output.

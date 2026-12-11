@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+
+@theme {
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-stack: var(--zone-stack);
+  --color-micro: var(--zone-micro);
+  --color-macro: var(--zone-macro);
+  --color-webapi: var(--zone-webapi);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--zone-stack) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--zone-stack);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Shiki output: let our surface show through, highlight the active line */
+.code-panel pre.shiki {
+  background: transparent !important;
+  margin: 0;
+  padding: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.code-panel pre.shiki code {
+  display: block;
+  counter-reset: line;
+}
+.code-panel pre.shiki .line {
+  display: inline-block;
+  width: 100%;
+  padding: 0 1.25rem 0 0;
+  border-left: 2px solid transparent;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.code-panel pre.shiki .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2.75rem;
+  padding-right: 1rem;
+  text-align: right;
+  color: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+.code-panel pre.shiki .line.is-active {
+  background: color-mix(in srgb, var(--zone-stack) 12%, transparent);
+  border-left-color: var(--zone-stack);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

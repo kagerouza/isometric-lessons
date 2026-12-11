@@ -1,0 +1,28 @@
+/*
+ * Design tokens. Palette derived from ui-ux-pro-max "Developer Tool / IDE" (#81)
+ * and "Coding Challenge & Practice" (#151); fonts from its "Developer Mono" (#9)
+ * and "Tech Startup" (#3) pairings. No violet, per the taste skill.
+ * Zone colours are mirrored in src/iso/theme.ts for SVG faces: keep them in sync.
+ */
+:root {
+  --bg: #0b1018;
+  --surface: #111824;
+  --surface-2: #172131;
+  --line: rgba(148, 163, 184, 0.14);
+  --ink: #e6edf5;
+  --muted: #8a99ad;
+
+  --zone-stack: #f5a524;
+  --zone-micro: #22c55e;
+  --zone-macro: #38bdf8;
+  --zone-webapi: #fb7185;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
