@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses (short labels below `xl`; on phones the switcher takes its own full-width row,
   which scrolls sideways on its own below ~370 px).
@@ -286,3 +286,37 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   the same towers side by side, block width = time; the heap is a graph of blocks joined by `IsoLink` with roots on
   the back row, and a retainer path lit from root to object; time runs along +x on the floor (a timeline of task
   plates, a waterfall of bars). Columns or lanes that sit side by side step (+x, −y/2) so they read level on screen.
+
+## PostgreSQL course
+
+- Lessons: `src/lessons/pg/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/pg/registry.ts`, served at `/pg/lessons/<slug>` (and `/az/pg/…`). Reference lesson:
+  `src/lessons/pg/lost-updates/`. Tracks: storage and indexes, transactions, schema and change. PostgreSQL 18.
+  One of each lesson's three quizzes is a "would you approve this?" review.
+- **Verify on a real server:** `node scripts/check-pg.mjs sample.sql|sample.js` creates a fresh database, runs the
+  sample, prints its output and drops the database. Connection from PGHOST/PGPORT/PGUSER, default
+  `localhost:5499` user `lessons`: a disposable server, never a real one. Start it with the PostgreSQL binaries:
+  `initdb -D <scratch>/pg/data -U lessons --auth=trust`, then
+  `pg_ctl -D <scratch>/pg/data -o "-p 5499 -c listen_addresses=localhost" -l <scratch>/pg/log.txt start`.
+  `.sql` samples run through psql (stdout and errors in order, `ERROR:  …` without the psql prefix);
+  `.js` samples run in Node with `pg` (dev dependency) and PGDATABASE set, so `new Client()` needs no config.
+  `node scripts/check-pg-lesson.mjs src/lessons/pg/<slug>` re-runs the lesson's `code` and every quiz. Copy output
+  verbatim; never write it from memory. Run three times; only show output that holds.
+- Stable output: `EXPLAIN (ANALYZE, BUFFERS OFF, COSTS OFF, TIMING OFF, SUMMARY OFF)` unless the lesson is about
+  buffers or costs; `ANALYZE` tables after loading them; `setseed()` before `random()`; never print timings, pids,
+  xids or ctids that change between runs unless the sample prints them relative to each other. Show concurrency with
+  two or more `Client`s in one script; prove a session is blocked by polling `pg_blocking_pids(pid)` until it is
+  non-empty (see the reference lesson), never with sleeps. Don't poll `pg_stat_activity` from inside a transaction: it can
+  return a snapshot taken once per transaction; poll from a connection that is not in one.
+- `filename` is `<slug>.sql` (`outputTitle="psql"`) or `<slug>.js` (`outputTitle="node"`); quizzes use
+  `predict.sql` / `predict.js`. At most ~52 characters per line and ~45 lines.
+- Colours: amber (`stack`) = the statement in flight, the row or node being read or written; sky (`macro`) = session
+  state, a snapshot, a value read into code, a lock held, pages and index nodes at rest; green (`micro`) = committed,
+  visible, matched, the fix; coral (`webapi`) = waiting on a lock, a conflict, an error, a lost or dead write, work
+  wasted (a full scan, rows thrown away); slate (`neutral`, swatch `bg-neutral`) = idle, invisible, dead tuples,
+  filtered out. A blocked session or a failure gets `<IsoRing tone="alert">`.
+- Shared scene vocabulary: sessions are pads on the left and right with the table or index between them, stepping
+  (+3.8, −2.6) so they read level; what a session read sits on its pad as a block, its transaction state as a plate in
+  front; the statement arriving this step is an amber plate at the front of the table pad. A table is a row of page
+  pads along +x with tuples as blocks on them; a B-tree uses the React course's tree layout (root at the back,
+  leaves in front). Thin plates hold about 13 characters at w=2.8.

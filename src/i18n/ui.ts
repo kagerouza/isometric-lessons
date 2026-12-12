@@ -78,6 +78,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: stack frame-lər yığılır və açılır, profile-lar alov kimi qalxır, retainer zəncirləri obyektləri yaşadır, panel isə real runtime-ın nə yazdığını göstərir.',
   },
   debugSceneLabel: { en: 'Isometric blocks circling a call stack', az: 'Call stack boyunca hərəkət edən izometrik bloklar' },
+  pgKicker: { en: 'PostgreSQL, visualised', az: 'PostgreSQL, vizual şəkildə' },
+  pgTitle: { en: 'See what Postgres does with your query and your transaction.', az: 'Postgres-in sorğuna və transaction-ına nə etdiyini öz gözünlə gör.' },
+  pgBody: {
+    en: 'Each lesson is an isometric scene you step through one statement at a time: pages fill with row versions, index trees narrow a search, two sessions race for the same row, and the panel prints what a real PostgreSQL 18 server answered.',
+    az: 'Hər dərs addım-addım, statement-statement keçdiyin izometrik səhnədir: page-lər row versiyaları ilə dolur, index ağacları axtarışı daraldır, iki session eyni row üçün yarışır, panel isə real PostgreSQL 18 server-in cavabını göstərir.',
+  },
+  pgSceneLabel: { en: 'Isometric blocks circling an index tree', az: 'Index ağacı boyunca hərəkət edən izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

@@ -38,6 +38,10 @@ Follow `src/lessons/web/shadow-dom/` and the Web platform course section of CLAU
 Follow `src/lessons/debug/stack-traces/` and the Debugging course section of CLAUDE.md: the evidence a lesson reads
 (traces, profiles, heap data, timings) comes from real tools run inside the sample, checked with `check-web.mjs`.
 
+**PostgreSQL lessons** go in `src/lessons/pg/<slug>/` and register in `src/lessons/pg/registry.ts`.
+Follow `src/lessons/pg/lost-updates/` and the PostgreSQL course section of CLAUDE.md: every sample runs on a
+disposable PostgreSQL 18 server through `node scripts/check-pg.mjs`, and `check-pg-lesson.mjs` at the end.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.
