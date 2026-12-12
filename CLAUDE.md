@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses. Pass `coursePath(...)` results to `LangLink`.
 - React lessons: `src/lessons/react/<slug>/` (same five files as JS lessons, imports go up three levels),
@@ -150,4 +150,27 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - Shared scene vocabulary: the libuv loop is a ring of phase pads (timers → pending → poll → check → close) with
   the current phase lit; the threadpool is four lanes; a stream is a row of chunk blocks moving across a buffer
   pad whose fill level is visible against its highWaterMark.
+
+## Next.js course
+
+- Lessons: `src/lessons/next/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/next/registry.ts`, served at `/next/lessons/<slug>` (and `/az/next/…`). App Router only, Next.js 16.
+  The React course already teaches Server Components and hydration in general: teach what Next adds on top.
+- **Verify with real Next.js:** build the sample as a small app (`app/…` files, an empty `package.json`) inside a
+  folder whose parent has `next`, `react`, `react-dom` and `typescript` installed, then run
+  `node <parent>/node_modules/next/dist/bin/next build` and `… next start -p <port>` and request the routes with
+  `curl`. Copy the route table, build logs, server `console.log` lines and response headers verbatim; never
+  write them from memory. Stop every server you start (by its PID).
+  Builds with `cacheComponents: true` in 16.5 print a long warning about the missing `partialPrefetching` option:
+  leave it out of lesson output and say so in a comment in `steps.ts`.
+- `filename` names the main file (`page.tsx`, `layout.tsx`, `actions.ts`…); `outputTitle="next"`. Output lines are
+  prefixed by where they came from: `build · `, `server · `, `browser · `, `http · ` (status, headers, timing).
+  A sample that spans files is one listing with a `// app/…/file.tsx` comment above each part. At most ~54
+  characters per line and ~32 lines; leave out imports of types and boilerplate the lesson isn't about.
+- Colours: amber (`stack`) = rendering or running now, sky (`macro`) = static / prerendered / cached,
+  green (`micro`) = sent to the browser / hydrated / fresh, coral (`webapi`) = dynamic, per-request, or the
+  network, slate (`neutral`, swatch `bg-neutral`) = idle or stale. Errors and misses use `<IsoRing tone="alert">`.
+- Shared scene vocabulary: the route tree uses the React course's layout (siblings on the anti-diagonal, deeper
+  levels further forward, `IsoLink`); the build sits on the back row and the request path on the front row;
+  a cache is a shelf of plates, each labelled with its key, that dims when stale.
 

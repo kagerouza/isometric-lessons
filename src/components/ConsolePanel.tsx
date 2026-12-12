@@ -1,18 +1,33 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useEffect, useRef } from 'react'
 import { useT } from '../i18n'
 import { ui } from '../i18n/ui'
 
-/** A fake devtools console that prints lines as the lesson steps forward. */
+/**
+ * A fake devtools console that prints lines as the lesson steps forward. Spaces are kept (route tables
+ * and aligned columns), and a long log scrolls inside the panel, always showing the newest line.
+ */
 export function ConsolePanel({ lines, title = 'console' }: { lines: string[]; title?: string }) {
   const reduce = useReducedMotion()
   const t = useT()
+  const list = useRef<HTMLOListElement>(null)
+  useEffect(() => {
+    const el = list.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [lines])
   return (
     <section
       aria-label={t(ui.consoleLabel)}
-      className="rounded-[var(--radius-lg)] border border-line bg-surface font-mono text-sm"
+      className="rounded-[var(--radius-lg)] border border-line bg-surface font-mono text-sm [font-variant-ligatures:none]"
     >
       <header className="border-b border-line px-4 py-2.5 text-xs text-muted">{title}</header>
-      <ol className="min-h-[7.5rem] px-4 py-3" aria-live="polite">
+      <ol
+        ref={list}
+        tabIndex={0}
+        aria-label={title}
+        className="max-h-[26rem] min-h-[7.5rem] overflow-y-auto px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-stack"
+        aria-live="polite"
+      >
         <AnimatePresence initial={false}>
           {lines.map((l, i) => (
             <motion.li
@@ -26,7 +41,7 @@ export function ConsolePanel({ lines, title = 'console' }: { lines: string[]; ti
               <span className="text-muted" aria-hidden="true">
                 ›
               </span>
-              <span className={i === lines.length - 1 ? 'text-stack' : 'text-ink'}>{l}</span>
+              <span className={`min-w-0 whitespace-pre-wrap break-words ${i === lines.length - 1 ? 'text-stack' : 'text-ink'}`}>{l}</span>
             </motion.li>
           ))}
         </AnimatePresence>

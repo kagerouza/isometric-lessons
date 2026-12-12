@@ -1,7 +1,7 @@
 # isometric.js
 
-Advanced JavaScript, React, TypeScript and Node.js, taught with animated isometric scenes you step through one line at a time.
-Four courses (switch in the navbar), each in English and Azerbaijani (`/#/az`).
+Advanced JavaScript, React, TypeScript, Node.js and Next.js, taught with animated isometric scenes you step through one line at a time.
+Five courses (switch in the navbar), each in English and Azerbaijani (`/#/az`).
 
 ```bash
 npm install
@@ -13,6 +13,7 @@ JavaScript lessons live in `src/lessons/<slug>/` (`/#/lessons/<slug>`), React le
 `src/lessons/react/<slug>/` (`/#/react/lessons/<slug>`); both are listed via `src/lessons/registry.ts`.
 TypeScript lessons live in `src/lessons/typescript/<slug>/` (`/#/typescript/lessons/<slug>`).
 Node.js lessons live in `src/lessons/node/<slug>/` (`/#/node/lessons/<slug>`); their samples are run with real `node`.
+Next.js lessons live in `src/lessons/next/<slug>/` (`/#/next/lessons/<slug>`); their samples are built and served with real Next.js 16.
 React samples are checked with `node scripts/run-react.mjs sample.jsx` (React 19 + jsdom), TypeScript
 samples with `node scripts/check-ts.mjs sample.ts` (the real compiler: types at `^?` queries and errors).
 

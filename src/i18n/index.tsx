@@ -70,8 +70,9 @@ export function LangSwitch() {
           to={switchPath(pathname, l) + search}
           aria-current={l === lang ? 'true' : undefined}
           lang={l}
-          className={`inline-flex h-10 min-w-11 items-center justify-center rounded-[var(--radius-sm)] px-2 font-mono text-xs uppercase transition-colors duration-150 ${
-            l === lang ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
+          // On phones only the other language shows (one button); both show from sm up.
+          className={`h-10 min-w-11 items-center justify-center rounded-[var(--radius-sm)] px-2 font-mono text-xs uppercase transition-colors duration-150 ${
+            l === lang ? 'hidden bg-ink text-bg sm:inline-flex' : 'inline-flex text-muted hover:text-ink'
           }`}
         >
           {l}

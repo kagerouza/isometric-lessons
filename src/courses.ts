@@ -3,8 +3,8 @@
  * links never break; every other course lives under its own prefix (/react, /react/lessons/x).
  * The language prefix (/az) always comes first: /az/react/lessons/x.
  */
-export type CourseId = 'js' | 'react' | 'typescript' | 'node'
-export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node']
+export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next'
+export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next']
 
 /** `short` is the navbar label on phones, where the full names don't fit. */
 export const courseInfo: Record<CourseId, { label: string; short: string; suffix: string; docTitle: string }> = {
@@ -12,9 +12,10 @@ export const courseInfo: Record<CourseId, { label: string; short: string; suffix
   react: { label: 'React', short: 'React', suffix: '.jsx', docTitle: 'Isometric React: how React really renders, visualised' },
   typescript: { label: 'TypeScript', short: 'TS', suffix: '.ts', docTitle: 'Isometric TS: the TypeScript type checker, visualised' },
   node: { label: 'Node.js', short: 'Node', suffix: '.node', docTitle: 'Isometric Node: inside the Node.js runtime, visualised' },
+  next: { label: 'Next.js', short: 'Next', suffix: '.next', docTitle: 'Isometric Next: how Next.js renders, caches and routes, visualised' },
 }
 
-const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node' }
+const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next' }
 
 /** App path inside a course ("/" = the course home). Pass the result to LangLink. */
 export function coursePath(course: CourseId, path = '/') {
@@ -29,5 +30,6 @@ export function courseFromPath(pathname: string): CourseId {
   if (/^\/react(\/|$)/.test(bare)) return 'react'
   if (/^\/typescript(\/|$)/.test(bare)) return 'typescript'
   if (/^\/node(\/|$)/.test(bare)) return 'node'
+  if (/^\/next(\/|$)/.test(bare)) return 'next'
   return 'js'
 }

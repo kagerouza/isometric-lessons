@@ -4,6 +4,7 @@ import type { ShadeName } from '../iso'
 import { reactLessons, reactTracks } from './react/registry'
 import { tsLessons, tsTracks } from './typescript/registry'
 import { nodeLessons, nodeTracks } from './node/registry'
+import { nextLessons, nextTracks } from './next/registry'
 
 /** Azerbaijani text. Technical terms (closure, event loop, promise…) stay in English. */
 export interface AzCopy {
@@ -253,8 +254,8 @@ const jsLessons: LessonMeta[] = [
   },
 ]
 
-export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks]
-export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons]
+export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks, ...nextTracks]
+export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons, ...nextLessons]
 
 export const tracksFor = (course: CourseId) => tracks.filter((t) => t.course === course)
 

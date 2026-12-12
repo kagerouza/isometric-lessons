@@ -31,6 +31,13 @@ const hero = {
     scene: ui.nodeSceneLabel,
     blocks: ['timers', 'poll', 'check', 'nextTick', 'Buffer'],
   },
+  next: {
+    kicker: ui.nextKicker,
+    title: ui.nextTitle,
+    body: ui.nextBody,
+    scene: ui.nextSceneLabel,
+    blocks: ['layout', 'page', 'use cache', 'proxy', 'RSC'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

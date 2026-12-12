@@ -20,7 +20,7 @@ export function Layout() {
         {t(ui.skip)}
       </a>
       <header className="border-b border-line">
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-4 sm:px-8">
           <LangLink
             to={coursePath(course)}
             aria-label={`isometric${courseInfo[course].suffix}`}
@@ -31,14 +31,14 @@ export function Layout() {
               isometric<span className="text-stack">{courseInfo[course].suffix}</span>
             </span>
           </LangLink>
-          <nav aria-label={t(ui.navMain)} className="flex items-center gap-2 sm:gap-3">
+          <nav aria-label={t(ui.navMain)} className="flex items-center gap-1.5 sm:gap-3">
             <ul aria-label={t(ui.navCourses)} className="flex rounded-[var(--radius-md)] border border-line p-0.5">
               {COURSES.map((c) => (
                 <li key={c}>
                   <LangLink
                     to={coursePath(c)}
                     aria-current={c === course ? 'true' : undefined}
-                    className={`inline-flex h-10 items-center rounded-[var(--radius-sm)] px-3 text-sm font-medium transition-colors duration-150 ${
+                    className={`inline-flex h-10 min-w-11 items-center justify-center rounded-[var(--radius-sm)] px-2 text-sm sm:px-3 font-medium transition-colors duration-150 ${
                       c === course ? 'bg-stack/15 text-ink shadow-[inset_0_-2px_0_var(--color-stack)]' : 'text-muted hover:text-ink'
                     }`}
                   >
