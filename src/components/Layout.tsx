@@ -21,7 +21,7 @@ export function Layout() {
       </a>
       <header className="border-b border-line">
         {/* Phones: logo and language on the first row, the course switcher across the full second row. */}
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-y-1.5 px-3 py-2 sm:h-16 sm:flex-nowrap sm:gap-3 sm:px-8 sm:py-0">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-y-1.5 px-2 py-2 sm:h-16 sm:flex-nowrap sm:gap-3 sm:px-8 sm:py-0">
           <LangLink
             to={coursePath(course)}
             aria-label={`isometric${courseInfo[course].suffix}`}
@@ -33,7 +33,7 @@ export function Layout() {
             </span>
           </LangLink>
           <nav aria-label={t(ui.navMain)} className="order-3 flex w-full items-center gap-3 sm:order-2 sm:ml-auto sm:w-auto">
-            <ul aria-label={t(ui.navCourses)} className="flex flex-1 rounded-[var(--radius-md)] border border-line p-0.5 sm:flex-none">
+            <ul aria-label={t(ui.navCourses)} className="flex min-w-0 flex-1 overflow-x-auto rounded-[var(--radius-md)] border border-line p-0.5 [scrollbar-width:none] sm:flex-none">
               {COURSES.map((c) => (
                 <li key={c} className="flex-1 sm:flex-none">
                   <LangLink

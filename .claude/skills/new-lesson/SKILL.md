@@ -30,6 +30,10 @@ headless Edge with `node scripts/check-css.mjs` (and `check-css-lesson.mjs` at t
 Follow `src/lessons/dsa/hash-maps/` and the Algorithms course section of CLAUDE.md: plain JS samples run with real
 `node` (and `check-dsa-lesson.mjs` at the end), counts in the output, `outputTitle="node"`, the course's colour roles.
 
+**Web platform lessons** go in `src/lessons/web/<slug>/` and register in `src/lessons/web/registry.ts`.
+Follow `src/lessons/web/shadow-dom/` and the Web platform course section of CLAUDE.md: run every sample with
+`node scripts/check-web.mjs` (Node, headless Edge, or a Node server plus Edge) and `check-web-lesson.mjs` at the end.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

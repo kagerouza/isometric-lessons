@@ -52,6 +52,13 @@ const hero = {
     scene: ui.dsaSceneLabel,
     blocks: ['O(n)', 'Map', 'heap', 'BFS', 'sort'],
   },
+  web: {
+    kicker: ui.webKicker,
+    title: ui.webTitle,
+    body: ui.webBody,
+    scene: ui.webSceneLabel,
+    blocks: ['DNS', 'TLS', 'HTTP/2', 'worker', '#shadow'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

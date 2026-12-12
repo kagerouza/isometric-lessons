@@ -100,11 +100,12 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
-  The navbar switches courses (short labels below `xl`; on phones the switcher takes its own full-width row).
+  The navbar switches courses (short labels below `xl`; on phones the switcher takes its own full-width row,
+  which scrolls sideways on its own below ~370 px).
   Pass `coursePath(...)` results to `LangLink`.
 - React lessons: `src/lessons/react/<slug>/` (same five files as JS lessons, imports go up three levels),
   registered in `src/lessons/react/registry.ts`. Reference lesson: `src/lessons/react/why-rerender/`.
@@ -226,3 +227,34 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   layout (siblings on the anti-diagonal, deeper levels further forward, `IsoLink` edges). Inputs or things waiting
   sit on the back row; counters (size, load factor, comparisons) are a thin plate on the front row. Keep every value
   block's id stable so it flies between zones instead of reappearing.
+
+## Web platform course
+
+- Lessons: `src/lessons/web/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/web/registry.ts`, served at `/web/lessons/<slug>` (and `/az/web/…`). Reference lesson:
+  `src/lessons/web/shadow-dom/`. Tracks: from URL to bytes (Node), HTTP in the browser and workers and components
+  (headless Edge). The JS course already teaches workers + Atomics and the CSS course the rendering pipeline: link
+  to them instead of repeating.
+- **Verify for real:** `node scripts/check-web.mjs sample.(html|js|mjs)` runs three kinds of sample:
+  an `.html` page served over http://localhost and opened in headless Edge (console as `log · `, errors as
+  `error · `; extra same-origin files such as `sw.js` live in the page as
+  `<script type="text/plain" data-file="sw.js">`); a plain Node script (stdout as is, `stderr · `); or a Node script
+  that prints `open http://…` after listening on port 0, which also opens that page in Edge (`server · `,
+  `browser · `, `error · ` lines in arrival order; the favicon request is blocked). A page that mentions `done()`
+  runs until it calls it. `node scripts/check-web-lesson.mjs src/lessons/web/<slug>` re-runs the lesson's `code`
+  and every quiz as the page shows them. Copy output verbatim; never write it from memory. Replace timings, ports,
+  dates and random ids with stable values only where the sample itself prints them stably (e.g. print `port ok`).
+- Node samples use only built-ins (`http`, `http2`, `net`, `tls`, `dns`, `dgram`, `crypto`), talk to themselves
+  on localhost and exit on their own. Node cannot run HTTP/3; say so rather than fake it.
+- `filename` ends in `.html`, `.js` or `.mjs` (quizzes use `predict.html` / `predict.js`); `outputTitle` is
+  `browser` for page-only samples and `node` otherwise. At most ~52 characters per line (the code panel clips at
+  54) and ~36 lines.
+- Colours: amber (`stack`) = the request, message, element or rule in focus; sky (`macro`) = in flight, cached, or
+  inside a boundary (a shadow tree, a worker, a connection); green (`micro`) = delivered, allowed, resolved, a cache
+  hit; coral (`webapi`) = blocked, refused, a round trip that costs time, an error; slate (`neutral`, swatch
+  `bg-neutral`) = the plain document, idle, or stale. A blocked request or a boundary something cannot cross gets
+  `<IsoRing tone="alert">` where it stops.
+- Shared scene vocabulary: the client sits on the left of the floor and the server on the right, with the network as
+  a lane between them; packets and messages are small blocks that fly along the lane (stable ids), one round trip per
+  step. Boundaries (origins, a shadow root, a worker) are separate pads with a visible gap. Trees use the React
+  course's layout. Arrows land on a block's right face and start from the end of a plate nearer their target.

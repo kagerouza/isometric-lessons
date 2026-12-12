@@ -7,6 +7,7 @@ import { nodeLessons, nodeTracks } from './node/registry'
 import { nextLessons, nextTracks } from './next/registry'
 import { cssLessons, cssTracks } from './css/registry'
 import { dsaLessons, dsaTracks } from './dsa/registry'
+import { webLessons, webTracks } from './web/registry'
 
 /** Azerbaijani text. Technical terms (closure, event loop, promise…) stay in English. */
 export interface AzCopy {
@@ -256,8 +257,8 @@ const jsLessons: LessonMeta[] = [
   },
 ]
 
-export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks, ...nextTracks, ...cssTracks, ...dsaTracks]
-export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons, ...nextLessons, ...cssLessons, ...dsaLessons]
+export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks, ...nextTracks, ...cssTracks, ...dsaTracks, ...webTracks]
+export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons, ...nextLessons, ...cssLessons, ...dsaLessons, ...webLessons]
 
 export const tracksFor = (course: CourseId) => tracks.filter((t) => t.course === course)
 

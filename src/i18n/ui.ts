@@ -64,6 +64,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: array slot-ları sürüşür, bucket-lər dolur və bölünür, ağaclar böyüyür, console isə hər müqayisəni sayır ki, Big-O təxmin olmaqdan çıxsın.',
   },
   dsaSceneLabel: { en: 'Isometric blocks circling a sorting loop', az: 'Sorting dövrü boyunca hərəkət edən izometrik bloklar' },
+  webKicker: { en: 'The web platform, visualised', az: 'Web platforması, vizual şəkildə' },
+  webTitle: { en: 'See what happens between a URL and a working page.', az: 'URL ilə işləyən səhifə arasında nə baş verdiyini öz gözünlə gör.' },
+  webBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: packets cross the network, caches answer or revalidate, workers trade messages, and shadow roots keep their styles to themselves, while the panel prints what a real server and browser report.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: paketlər şəbəkəni keçir, cache-lər cavab verir və ya revalidate edir, worker-lər mesaj mübadiləsi edir, shadow root-lar isə öz stillərini özlərində saxlayır; panel isə real server və brauzerin nə yazdığını göstərir.',
+  },
+  webSceneLabel: { en: 'Isometric blocks circling a request loop', az: 'Request dövrü boyunca hərəkət edən izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },
