@@ -21,6 +21,11 @@ lines ≤ 54 chars, the course's colour roles.
 Follow the Next.js course section of CLAUDE.md: build and serve every sample with real Next.js,
 `outputTitle="next"`, multi-file listings with `// app/…` headers, the course's colour roles.
 
+**CSS lessons** go in `src/lessons/css/<slug>/` and register in `src/lessons/css/registry.ts`.
+Follow `src/lessons/css/stacking-contexts/` and the CSS course section of CLAUDE.md: run every sample in
+headless Edge with `node scripts/check-css.mjs` (and `check-css-lesson.mjs` at the end), `outputTitle="browser"`,
+`.html` filenames, the course's colour roles.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

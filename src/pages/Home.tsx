@@ -38,6 +38,13 @@ const hero = {
     scene: ui.nextSceneLabel,
     blocks: ['layout', 'page', 'use cache', 'proxy', 'RSC'],
   },
+  css: {
+    kicker: ui.cssKicker,
+    title: ui.cssTitle,
+    body: ui.cssBody,
+    scene: ui.cssSceneLabel,
+    blocks: ['@layer', 'z-index', 'flex', 'layout', 'paint'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

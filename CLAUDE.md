@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses. Pass `coursePath(...)` results to `LangLink`.
 - React lessons: `src/lessons/react/<slug>/` (same five files as JS lessons, imports go up three levels),
@@ -173,4 +173,30 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - Shared scene vocabulary: the route tree uses the React course's layout (siblings on the anti-diagonal, deeper
   levels further forward, `IsoLink`); the build sits on the back row and the request path on the front row;
   a cache is a shelf of plates, each labelled with its key, that dims when stale.
+
+## CSS course
+
+- Lessons: `src/lessons/css/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/css/registry.ts`, served at `/css/lessons/<slug>` (and `/az/css/…`). Reference lesson:
+  `src/lessons/css/stacking-contexts/`. Tracks: the cascade, layout, the rendering pipeline.
+- A sample is one HTML file: a `<style>` block, a little markup, and a short `<script>` that logs what the
+  lesson is about (`getComputedStyle`, `getBoundingClientRect`, `offsetWidth`, `elementFromPoint`). The page
+  shows the whole file; `filename` ends in `.html` (quizzes use `filename="predict.html"`), which switches the
+  code panel to HTML highlighting. `outputTitle="browser"`. Output lines are prefixed `log · `, `error · `
+  or `trace · `. At most ~54 characters per line and ~30 lines.
+- **Verify in a real browser:** `node scripts/check-css.mjs sample.html [--trace]` runs it in headless Edge
+  (800 × 600, DPR 1, default 8 px body margin) and prints the console. `--trace` adds the rendering work recorded
+  between `performance.mark('start')` and `performance.mark('end')` (`trace · RecalcStyle ×3 · Layout ×3`) and
+  every forced layout with its line. A page can end early with `done()`. `node scripts/check-css-lesson.mjs
+  src/lessons/css/<slug>` re-runs the lesson's `code` (flags from a `// check-css: --trace` line in steps.ts) and
+  every quiz exactly as the page shows them. Copy output verbatim; never write it from memory. Trace counts other
+  than forced layouts can vary between runs: run three times and only show counts that hold.
+- Colours: amber (`stack`) = this step's declaration, the box or stage in focus; sky (`macro`) = a context,
+  layer, track or pipeline stage; green (`micro`) = the winner, the result, work skipped; coral (`webapi`) =
+  expensive or forced work (a forced layout, a repaint) or a declaration knocked out; slate (`neutral`, swatch
+  `bg-neutral`) = idle, plain or overridden. Invalid values use `<IsoRing tone="alert">`.
+- Shared scene vocabulary: a box on the page is a thin plate on the floor seen from above (`labelOn="top"`), its
+  height above the floor is its place in paint order; declarations competing in the cascade are a row of plates
+  that drop out one filter at a time; the pipeline is a row of stage pads (style → layout → paint → composite)
+  with the stages a change wakes lit. Put things that rise on the back rows so they never hide labels in front.
 

@@ -20,7 +20,7 @@ export function Layout() {
         {t(ui.skip)}
       </a>
       <header className="border-b border-line">
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-4 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-3 sm:px-8">
           <LangLink
             to={coursePath(course)}
             aria-label={`isometric${courseInfo[course].suffix}`}
@@ -38,7 +38,7 @@ export function Layout() {
                   <LangLink
                     to={coursePath(c)}
                     aria-current={c === course ? 'true' : undefined}
-                    className={`inline-flex h-10 min-w-11 items-center justify-center rounded-[var(--radius-sm)] px-2 text-sm sm:px-3 font-medium transition-colors duration-150 ${
+                    className={`inline-flex h-10 min-w-11 items-center justify-center rounded-[var(--radius-sm)] px-1.5 text-sm sm:px-3 font-medium transition-colors duration-150 ${
                       c === course ? 'bg-stack/15 text-ink shadow-[inset_0_-2px_0_var(--color-stack)]' : 'text-muted hover:text-ink'
                     }`}
                   >

@@ -8,8 +8,8 @@ export const ui = {
   navCourses: { en: 'Courses', az: 'Kurslar' },
   navMain: { en: 'Main', az: 'Əsas menyu' },
   footerTagline: {
-    en: 'isometric · JavaScript, React, TypeScript, Node.js and Next.js, one moving part at a time',
-    az: 'isometric · JavaScript, React, TypeScript, Node.js və Next.js, hər dəfə bir hərəkətli hissə',
+    en: 'isometric · JavaScript, React, TypeScript, Node.js, Next.js and CSS, one moving part at a time',
+    az: 'isometric · JavaScript, React, TypeScript, Node.js, Next.js və CSS, hər dəfə bir hərəkətli hissə',
   },
   footerFonts: {
     en: 'Fonts: Space Grotesk, IBM Plex Sans, JetBrains Mono (OFL)',
@@ -50,6 +50,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: route-lar bir ağaca yığılır, shell boşluqlarından əvvəl stream olunur, cache entry-ləri dolur və köhnəlir, panel isə next build və server-in həqiqətən nə yazdığını göstərir.',
   },
   nextSceneLabel: { en: 'Isometric route blocks circling a request loop', az: 'Request dövrü boyunca hərəkət edən izometrik route blokları' },
+  cssKicker: { en: 'CSS, visualised', az: 'CSS, vizual şəkildə' },
+  cssTitle: { en: 'See how the browser turns CSS into pixels.', az: 'Brauzerin CSS-i necə piksellərə çevirdiyini öz gözünlə gör.' },
+  cssBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: declarations compete and drop out, boxes take their sizes, stacking contexts rise as platforms, and the panel prints what a real browser measures.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: declaration-lar yarışır və kənara düşür, box-lar ölçülərini alır, stacking context-lər platforma kimi qalxır, panel isə real brauzerin nə ölçdüyünü göstərir.',
+  },
+  cssSceneLabel: { en: 'Isometric boxes circling the rendering pipeline', az: 'Rendering pipeline boyunca hərəkət edən izometrik box-lar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

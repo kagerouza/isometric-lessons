@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useT } from '../i18n'
 import { ui } from '../i18n/ui'
-import { highlightJs } from '../lib/highlight'
+import { highlight, langFor } from '../lib/highlight'
 
 interface CodePanelProps {
   code: string
@@ -10,18 +10,18 @@ interface CodePanelProps {
   title?: string
 }
 
-/** Syntax-highlighted code with line numbers and one highlighted line. */
+/** Syntax-highlighted code with line numbers and one highlighted line. The title's extension picks the language. */
 export function CodePanel({ code, activeLine, title = 'example.js' }: CodePanelProps) {
   const [html, setHtml] = useState<string | null>(null)
   const t = useT()
 
   useEffect(() => {
     let alive = true
-    highlightJs(code).then((h) => alive && setHtml(h))
+    highlight(code, langFor(title)).then((h) => alive && setHtml(h))
     return () => {
       alive = false
     }
-  }, [code])
+  }, [code, title])
 
   // Mark the active line by rewriting the nth `class="line"` (shiki emits one per source line).
   const marked = useMemo(() => {
