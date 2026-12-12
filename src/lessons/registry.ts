@@ -10,6 +10,7 @@ import { dsaLessons, dsaTracks } from './dsa/registry'
 import { webLessons, webTracks } from './web/registry'
 import { debugLessons, debugTracks } from './debug/registry'
 import { pgLessons, pgTracks } from './pg/registry'
+import { concLessons, concTracks } from './conc/registry'
 
 /** Azerbaijani text. Technical terms (closure, event loop, promise…) stay in English. */
 export interface AzCopy {
@@ -259,8 +260,8 @@ const jsLessons: LessonMeta[] = [
   },
 ]
 
-export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks, ...nextTracks, ...cssTracks, ...dsaTracks, ...webTracks, ...debugTracks, ...pgTracks]
-export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons, ...nextLessons, ...cssLessons, ...dsaLessons, ...webLessons, ...debugLessons, ...pgLessons]
+export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks, ...nextTracks, ...cssTracks, ...dsaTracks, ...webTracks, ...debugTracks, ...pgTracks, ...concTracks]
+export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons, ...nextLessons, ...cssLessons, ...dsaLessons, ...webLessons, ...debugLessons, ...pgLessons, ...concLessons]
 
 export const tracksFor = (course: CourseId) => tracks.filter((t) => t.course === course)
 

@@ -73,6 +73,13 @@ const hero = {
     scene: ui.pgSceneLabel,
     blocks: ['B-tree', 'xmin', 'lock', 'MVCC', 'plan'],
   },
+  conc: {
+    kicker: ui.concKicker,
+    title: ui.concTitle,
+    body: ui.concBody,
+    scene: ui.concSceneLabel,
+    blocks: ['await', 'mutex', 'retry', 'key', 'outbox'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

@@ -100,11 +100,11 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
-  The navbar switches courses (short labels below `xl`; on phones the switcher takes its own full-width row,
+  The navbar switches courses (short labels, full name as the link's title and aria-label; on phones the switcher takes its own full-width row,
   which scrolls sideways on its own below ~370 px).
   Pass `coursePath(...)` results to `LangLink`.
 - React lessons: `src/lessons/react/<slug>/` (same five files as JS lessons, imports go up three levels),
@@ -320,3 +320,30 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   front; the statement arriving this step is an amber plate at the front of the table pad. A table is a row of page
   pads along +x with tuples as blocks on them; a B-tree uses the React course's tree layout (root at the back,
   leaves in front). Thin plates hold about 13 characters at w=2.8.
+
+## Concurrency course (concurrency and failure)
+
+- Lessons: `src/lessons/conc/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/conc/registry.ts`, served at `/concurrency/lessons/<slug>` (and `/az/concurrency/…`); CourseId `conc`.
+  Reference lesson: `src/lessons/conc/check-then-act/`. Tracks: races, failure. One of each lesson's three quizzes is
+  a "would you approve this?" review. Link to the PostgreSQL course (`<LessonLink course="pg" …>`) instead of
+  repeating its transaction lessons.
+- Samples are Node scripts, with PostgreSQL where a database is part of the story, checked with the PostgreSQL course's
+  tools: `node scripts/check-pg.mjs sample.js` (fresh database per run; plain Node samples run the same way) and
+  `node scripts/check-pg-lesson.mjs src/lessons/conc/<slug>`. Run three times; only show output that holds.
+- Make races deterministic, never lucky: start the competing calls with `Promise.all`, use one pg `Client` (it runs
+  queries in the order sent) or several and prove blocking with `pg_blocking_pids()`. Model the outside world in the
+  sample: a fake payment provider, an in-memory queue, a flaky function that fails the first n calls, a replica that
+  is a second table copied on demand. Time: use a fake clock or print the computed schedule (seeded random for
+  jitter) instead of real sleeps; real waits stay under ~50 ms and are only shown bucketed. Say in the article what
+  the sample simulates.
+- `filename` is `<slug>.js` (quizzes `predict.js`), `outputTitle="node"`. At most ~52 characters per line and ~45
+  lines.
+- Colours: amber (`stack`) = the request or statement in flight, a decision taken; sky (`macro`) = waiting, held
+  state, a lock or key, a queue; green (`micro`) = stored, acknowledged, done once; coral (`webapi`) = a duplicate, a
+  lost write, a failure, a timeout, a retry storm; slate (`neutral`, swatch `bg-neutral`) = idle or dropped. A
+  duplicate or a failure point gets `<IsoRing tone="alert">`.
+- Shared scene vocabulary: the PostgreSQL course's layout (actors on pads to the left and right of the shared thing,
+  stepping (+3.8, −2.6) so they read level; what an actor learned is a block on its pad, its state a plate in front;
+  the message arriving this step is an amber plate at the front of the middle pad). Time runs along +x for timelines
+  (retries, backoff, a breaker's states).

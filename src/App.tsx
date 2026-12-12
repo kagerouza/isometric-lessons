@@ -26,7 +26,8 @@ function LangRoot({ lang }: { lang: Lang }) {
 // JavaScript keeps the original URLs; React lives under /react, TypeScript under /typescript, Node.js under /node,
 // Next.js under /next, CSS under /css,
 // data structures and algorithms under /dsa, the web platform under /web,
-// debugging and profiling under /debug, PostgreSQL under /pg.
+// debugging and profiling under /debug, PostgreSQL under /pg,
+// concurrency and failure under /concurrency.
 // Every page exists under /az too.
 const pages: RouteObject[] = [
   { index: true, element: <Home course="js" /> },
@@ -49,6 +50,8 @@ const pages: RouteObject[] = [
   { path: 'debug/lessons/:slug', element: <LessonPage course="debug" /> },
   { path: 'pg', element: <Home course="pg" /> },
   { path: 'pg/lessons/:slug', element: <LessonPage course="pg" /> },
+  { path: 'concurrency', element: <Home course="conc" /> },
+  { path: 'concurrency/lessons/:slug', element: <LessonPage course="conc" /> },
 ]
 
 const router = createHashRouter([

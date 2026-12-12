@@ -85,6 +85,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, statement-statement keçdiyin izometrik səhnədir: page-lər row versiyaları ilə dolur, index ağacları axtarışı daraldır, iki session eyni row üçün yarışır, panel isə real PostgreSQL 18 server-in cavabını göstərir.',
   },
   pgSceneLabel: { en: 'Isometric blocks circling an index tree', az: 'Index ağacı boyunca hərəkət edən izometrik bloklar' },
+  concKicker: { en: 'Concurrency and failure, visualised', az: 'Concurrency və xətalar, vizual şəkildə' },
+  concTitle: { en: 'See the race before production finds it.', az: 'Yarışı production tapmazdan əvvəl öz gözünlə gör.' },
+  concBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: two requests slip into the same gap, a retry charges twice, a key turns it into once, and the panel prints what really ran.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: iki request eyni boşluğa sıxılır, retry iki dəfə ödəniş alır, key onu bir dəfəyə çevirir, panel isə əslində nəyin işlədiyini göstərir.',
+  },
+  concSceneLabel: { en: 'Isometric blocks racing through a shared gap', az: 'Ortaq boşluqdan yarışaraq keçən izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

@@ -54,12 +54,13 @@ export function Layout() {
                   <LangLink
                     to={coursePath(c)}
                     aria-current={c === course ? 'true' : undefined}
+                    aria-label={courseInfo[c].label}
+                    title={courseInfo[c].label}
                     className={`flex h-10 min-w-11 items-center justify-center rounded-[var(--radius-sm)] px-1.5 text-sm font-medium sm:px-3 transition-colors duration-150 ${
                       c === course ? 'bg-stack/15 text-ink shadow-[inset_0_-2px_0_var(--color-stack)]' : 'text-muted hover:text-ink'
                     }`}
                   >
-                    <span className="xl:hidden">{courseInfo[c].short}</span>
-                    <span className="hidden xl:inline">{courseInfo[c].label}</span>
+                    {courseInfo[c].short}
                   </LangLink>
                 </li>
               ))}
