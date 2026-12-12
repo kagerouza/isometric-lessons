@@ -3,8 +3,8 @@
  * links never break; every other course lives under its own prefix (/react, /react/lessons/x).
  * The language prefix (/az) always comes first: /az/react/lessons/x.
  */
-export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web'
-export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next', 'css', 'dsa', 'web']
+export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug'
+export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next', 'css', 'dsa', 'web', 'debug']
 
 /** `short` is the navbar label on phones, where the full names don't fit. */
 export const courseInfo: Record<CourseId, { label: string; short: string; suffix: string; docTitle: string }> = {
@@ -15,10 +15,11 @@ export const courseInfo: Record<CourseId, { label: string; short: string; suffix
   next: { label: 'Next.js', short: 'Next', suffix: '.next', docTitle: 'Isometric Next: how Next.js renders, caches and routes, visualised' },
   css: { label: 'CSS', short: 'CSS', suffix: '.css', docTitle: 'Isometric CSS: the cascade, layout and the rendering pipeline, visualised' },
   web: { label: 'Web platform', short: 'Web', suffix: '.web', docTitle: 'Isometric Web: HTTP, workers and Shadow DOM, visualised' },
+  debug: { label: 'Debugging', short: 'Debug', suffix: '.debug', docTitle: 'Isometric Debugging: stack traces, profiles and memory leaks, visualised' },
   dsa: { label: 'Algorithms', short: 'Algo', suffix: '.algo', docTitle: 'Isometric Algorithms: data structures and algorithms in JavaScript, visualised' },
 }
 
-const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next', css: '/css', dsa: '/dsa', web: '/web' }
+const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next', css: '/css', dsa: '/dsa', web: '/web', debug: '/debug' }
 
 /** App path inside a course ("/" = the course home). Pass the result to LangLink. */
 export function coursePath(course: CourseId, path = '/') {
@@ -37,5 +38,6 @@ export function courseFromPath(pathname: string): CourseId {
   if (/^\/css(\/|$)/.test(bare)) return 'css'
   if (/^\/dsa(\/|$)/.test(bare)) return 'dsa'
   if (/^\/web(\/|$)/.test(bare)) return 'web'
+  if (/^\/debug(\/|$)/.test(bare)) return 'debug'
   return 'js'
 }

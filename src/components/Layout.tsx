@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { COURSES, courseFromPath, courseInfo, coursePath } from '../courses'
 import { LangLink, LangSwitch, useT } from '../i18n'
@@ -6,6 +7,17 @@ import { ui } from '../i18n/ui'
 export function Layout() {
   const t = useT()
   const course = courseFromPath(useLocation().pathname)
+  const courseRow = useRef<HTMLUListElement>(null)
+
+  // On narrow phones the course row scrolls sideways: keep the current course in view.
+  useEffect(() => {
+    const row = courseRow.current
+    const active = row?.querySelector<HTMLElement>('[aria-current]')
+    if (!row || !active || row.scrollWidth <= row.clientWidth) return
+    const left = active.offsetLeft - row.offsetLeft
+    if (left < row.scrollLeft || left + active.offsetWidth > row.scrollLeft + row.clientWidth)
+      row.scrollLeft = left + active.offsetWidth / 2 - row.clientWidth / 2
+  }, [course])
   return (
     <div className="flex min-h-dvh flex-col">
       {/* Hash routing owns the URL fragment, so the skip link moves focus itself. */}
@@ -33,7 +45,10 @@ export function Layout() {
             </span>
           </LangLink>
           <nav aria-label={t(ui.navMain)} className="order-3 flex w-full items-center gap-3 sm:order-2 sm:ml-auto sm:w-auto">
-            <ul aria-label={t(ui.navCourses)} className="flex min-w-0 flex-1 overflow-x-auto rounded-[var(--radius-md)] border border-line p-0.5 [scrollbar-width:none] sm:flex-none">
+            <ul
+              ref={courseRow}
+              aria-label={t(ui.navCourses)}
+              className="flex min-w-0 flex-1 overflow-x-auto rounded-[var(--radius-md)] border border-line p-0.5 [scrollbar-width:none] sm:flex-none">
               {COURSES.map((c) => (
                 <li key={c} className="flex-1 sm:flex-none">
                   <LangLink

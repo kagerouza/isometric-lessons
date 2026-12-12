@@ -59,6 +59,13 @@ const hero = {
     scene: ui.webSceneLabel,
     blocks: ['DNS', 'TLS', 'HTTP/2', 'worker', '#shadow'],
   },
+  debug: {
+    kicker: ui.debugKicker,
+    title: ui.debugTitle,
+    body: ui.debugBody,
+    scene: ui.debugSceneLabel,
+    blocks: ['at main', 'flame', 'heap', 'retainer', 'leak'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

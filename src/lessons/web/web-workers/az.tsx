@@ -1,7 +1,6 @@
 import type { StepCopy } from '../../../components/LessonPlayer'
-import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../../components/Prose'
+import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps, LessonLink } from '../../../components/Prose'
 import { Quiz } from '../../../components/Quiz'
-import { AtomicsLink } from './links'
 import { quizzes } from './quizzes'
 
 /*
@@ -84,7 +83,7 @@ export function ArticleAz() {
           <Term>structured clone</Term> işlədir, dəyəri bir tərəfdə serialize edir və digər tərəfdə təzə kopya qurur.{' '}
           <Term>Transfer</Term> istisnadır: sadalanan buffer-lər kopyalanmır, sahibini dəyişir. Thread-lər arasında
           yaddaşı həqiqətən paylaşmaq üçün JavaScript kursundakı{' '}
-          <AtomicsLink>Worker-lər, SharedArrayBuffer və Atomics</AtomicsLink> dərsinə bax.
+          <LessonLink course="js" slug="workers-atomics">Worker-lər, SharedArrayBuffer və Atomics</LessonLink> dərsinə bax.
         </p>
         <KeyList>
           <KeyItem swatch="bg-micro" name="Salamat clone olunur">

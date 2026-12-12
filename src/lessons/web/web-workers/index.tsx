@@ -1,9 +1,8 @@
 import { LessonPlayer } from '../../../components/LessonPlayer'
-import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps } from '../../../components/Prose'
+import { Article, Code, KeyItem, KeyList, Rules, Section, Term, Trap, Traps, LessonLink } from '../../../components/Prose'
 import { Quiz } from '../../../components/Quiz'
 import { useLang } from '../../../i18n'
 import * as az from './az'
-import { AtomicsLink } from './links'
 import { quizzes } from './quizzes'
 import { Scene } from './Scene'
 import { code, steps } from './steps'
@@ -39,7 +38,7 @@ export default function WebWorkersLesson() {
               the value itself: it runs <Term>structured clone</Term>, which serialises the value on one side and
               builds a fresh copy on the other. A <Term>transfer</Term> is the exception: listed buffers change owner
               instead of being copied. To share memory between threads for real, see{' '}
-              <AtomicsLink>Workers, SharedArrayBuffer and Atomics</AtomicsLink> in the JavaScript course.
+              <LessonLink course="js" slug="workers-atomics">Workers, SharedArrayBuffer and Atomics</LessonLink> in the JavaScript course.
             </p>
             <KeyList>
               <KeyItem swatch="bg-micro" name="Cloned intact">

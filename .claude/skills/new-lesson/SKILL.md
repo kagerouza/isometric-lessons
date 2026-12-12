@@ -34,6 +34,10 @@ Follow `src/lessons/dsa/hash-maps/` and the Algorithms course section of CLAUDE.
 Follow `src/lessons/web/shadow-dom/` and the Web platform course section of CLAUDE.md: run every sample with
 `node scripts/check-web.mjs` (Node, headless Edge, or a Node server plus Edge) and `check-web-lesson.mjs` at the end.
 
+**Debugging lessons** go in `src/lessons/debug/<slug>/` and register in `src/lessons/debug/registry.ts`.
+Follow `src/lessons/debug/stack-traces/` and the Debugging course section of CLAUDE.md: the evidence a lesson reads
+(traces, profiles, heap data, timings) comes from real tools run inside the sample, checked with `check-web.mjs`.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

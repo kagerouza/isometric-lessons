@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { coursePath, type CourseId } from '../courses'
+import { LangLink } from '../i18n'
 
 /** Building blocks for the written half of a lesson. Wrap sections in <Article>. */
 
@@ -47,7 +49,7 @@ export function Rules({ items }: { items: ReactNode[] }) {
       {items.map((r, i) => (
         <li key={i} className="flex gap-4">
           <span className="mt-0.5 font-mono text-sm text-stack">{String(i + 1).padStart(2, '0')}</span>
-          <span>{r}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]">{r}</span>
         </li>
       ))}
     </ol>
@@ -64,5 +66,17 @@ export function Trap({ title, children }: { title: ReactNode; children: ReactNod
       <dt className="font-display text-lg font-semibold text-ink">{title}</dt>
       <dd className="mt-1">{children}</dd>
     </div>
+  )
+}
+
+/** An inline link to another lesson, in any course, keeping the current language. */
+export function LessonLink({ course, slug, children }: { course: CourseId; slug: string; children: ReactNode }) {
+  return (
+    <LangLink
+      to={coursePath(course, `/lessons/${slug}`)}
+      className="text-ink underline decoration-stack/60 underline-offset-2 transition-colors duration-150 hover:decoration-stack"
+    >
+      {children}
+    </LangLink>
   )
 }

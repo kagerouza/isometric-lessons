@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses (short labels below `xl`; on phones the switcher takes its own full-width row,
   which scrolls sideways on its own below ~370 px).
@@ -258,3 +258,31 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   a lane between them; packets and messages are small blocks that fly along the lane (stable ids), one round trip per
   step. Boundaries (origins, a shadow root, a worker) are separate pads with a visible gap. Trees use the React
   course's layout. Arrows land on a block's right face and start from the end of a plate nearer their target.
+
+## Debugging course (debugging and profiling)
+
+- Lessons: `src/lessons/debug/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/debug/registry.ts`, served at `/debug/lessons/<slug>` (and `/az/debug/…`). Reference lesson:
+  `src/lessons/debug/stack-traces/`. Tracks: reading failures, slow code, memory. The audience reviews code an AI
+  wrote, so each lesson teaches how to read the evidence (a trace, a profile, a snapshot, a waterfall) and one of its
+  three quizzes is a short review: "would you approve this?" with the evidence that decides it.
+- **Verify for real** with `scripts/check-web.mjs` / `check-web-lesson.mjs` (same modes as the Web course: Node
+  script, page in headless Edge, or Node server plus page). Evidence a lesson reads must come from the real tool
+  run inside the sample: `node:inspector` Session (`Profiler.*`, `HeapProfiler.*`), `v8.getHeapStatistics()`,
+  `v8.writeHeapSnapshot()` parsed in the sample, `process.memoryUsage()`, `PerformanceObserver` (`longtask`,
+  `resource`), `performance.getEntriesByType()`. Print shapes and counts, not raw numbers that change between runs:
+  bucket timings (`~100 ms`, `> 50 ms`), compare (`b is 3× slower`), or print a stable fact (`retained: yes`).
+  Run anything timing-based three times and only show what holds. `global.gc` needs `--expose-gc`: use
+  `v8.setFlagsFromString('--expose-gc')` + `vm.runInNewContext('gc')` inside the sample instead of a flag.
+- Strip paths, columns and `node:internal` frames from printed traces so output does not depend on the machine
+  (see `show()` in the reference lesson).
+- `filename` is `<slug>.js`, `.mjs` or `.html` (quizzes `predict.js` / `predict.html`); `outputTitle` is `node`
+  or `browser`. At most ~52 characters per line and ~38 lines.
+- Colours: amber (`stack`) = running now / the thing in focus; sky (`macro`) = on the stack, in memory, at rest;
+  green (`micro`) = your code's first frame, the fix, collected, fast; coral (`webapi`) = where it threw, the hot
+  path, a leak, slow; slate (`neutral`, swatch `bg-neutral`) = built-in, waiting, gone or idle. The failure point
+  gets `<IsoRing tone="alert">`.
+- Shared scene vocabulary: a call stack is a tower of frame blocks (bottom frame first) on a back pad; a flame graph is
+  the same towers side by side, block width = time; the heap is a graph of blocks joined by `IsoLink` with roots on
+  the back row, and a retainer path lit from root to object; time runs along +x on the floor (a timeline of task
+  plates, a waterfall of bars). Columns or lanes that sit side by side step (+x, −y/2) so they read level on screen.

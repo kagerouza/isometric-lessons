@@ -71,6 +71,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: paketlər şəbəkəni keçir, cache-lər cavab verir və ya revalidate edir, worker-lər mesaj mübadiləsi edir, shadow root-lar isə öz stillərini özlərində saxlayır; panel isə real server və brauzerin nə yazdığını göstərir.',
   },
   webSceneLabel: { en: 'Isometric blocks circling a request loop', az: 'Request dövrü boyunca hərəkət edən izometrik bloklar' },
+  debugKicker: { en: 'Debugging and profiling, visualised', az: 'Debugging və profiling, vizual şəkildə' },
+  debugTitle: { en: 'See where the bug, the slowness and the memory really are.', az: 'Bug-ın, yavaşlığın və yaddaşın əslində harada olduğunu öz gözünlə gör.' },
+  debugBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: stack frames pile up and unwind, profiles stack into flames, retainer chains hold objects alive, and the panel prints what a real runtime reports.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: stack frame-lər yığılır və açılır, profile-lar alov kimi qalxır, retainer zəncirləri obyektləri yaşadır, panel isə real runtime-ın nə yazdığını göstərir.',
+  },
+  debugSceneLabel: { en: 'Isometric blocks circling a call stack', az: 'Call stack boyunca hərəkət edən izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },
