@@ -57,6 +57,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: declaration-lar yarışır və kənara düşür, box-lar ölçülərini alır, stacking context-lər platforma kimi qalxır, panel isə real brauzerin nə ölçdüyünü göstərir.',
   },
   cssSceneLabel: { en: 'Isometric boxes circling the rendering pipeline', az: 'Rendering pipeline boyunca hərəkət edən izometrik box-lar' },
+  dsaKicker: { en: 'Data structures and algorithms, visualised', az: 'Data structure-lar və alqoritmlər, vizual şəkildə' },
+  dsaTitle: { en: 'See what your data structures cost, one step at a time.', az: 'Data structure-larının qiymətini addım-addım öz gözünlə gör.' },
+  dsaBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: array slots shift, buckets fill and split, trees grow and rebalance, and the console counts every comparison so Big-O stops being a guess.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: array slot-ları sürüşür, bucket-lər dolur və bölünür, ağaclar böyüyür, console isə hər müqayisəni sayır ki, Big-O təxmin olmaqdan çıxsın.',
+  },
+  dsaSceneLabel: { en: 'Isometric blocks circling a sorting loop', az: 'Sorting dövrü boyunca hərəkət edən izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

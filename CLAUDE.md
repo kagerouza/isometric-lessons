@@ -100,11 +100,12 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
-  The navbar switches courses. Pass `coursePath(...)` results to `LangLink`.
+  The navbar switches courses (short labels below `xl`; on phones the switcher takes its own full-width row).
+  Pass `coursePath(...)` results to `LangLink`.
 - React lessons: `src/lessons/react/<slug>/` (same five files as JS lessons, imports go up three levels),
   registered in `src/lessons/react/registry.ts`. Reference lesson: `src/lessons/react/why-rerender/`.
 - **Verify React samples for real:** `node scripts/run-react.mjs sample.jsx` runs a sample with React 19 +
@@ -200,3 +201,28 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   that drop out one filter at a time; the pipeline is a row of stage pads (style → layout → paint → composite)
   with the stages a change wakes lit. Put things that rise on the back rows so they never hide labels in front.
 
+## Algorithms course (data structures and algorithms)
+
+- Lessons: `src/lessons/dsa/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/dsa/registry.ts`, served at `/dsa/lessons/<slug>` (and `/az/dsa/…`). Reference lesson:
+  `src/lessons/dsa/hash-maps/`. Tracks: linear structures and cost, trees and graphs, algorithms.
+- Teach the structure through JavaScript: tie it to what the language and V8 really do (`shift` is O(n), `Map`
+  iterates in insertion order, `sort` compares strings by default) where that is true and checkable.
+- A sample is plain CommonJS JavaScript with no imports: a small implementation of the structure plus calls that
+  `console.log` what the lesson is about, usually with a count (`2 check(s)`, `comparisons: 7`, `swaps: 3`) so
+  the cost is a number, not a claim. `filename` is `<slug>.js`, `outputTitle="node"`. At most ~54 characters
+  per line and ~36 lines; put each call the steps walk through on its own line.
+- **Verify with real Node:** run the sample with `node` from the scratchpad, then
+  `node scripts/check-dsa-lesson.mjs src/lessons/dsa/<slug>` re-runs the lesson's `code` and every quiz exactly as
+  the page shows them. Copy output verbatim; never write it from memory. Quiz answers join printed lines with ` · `.
+  Avoid timings and `Math.random` in output; if a sample needs randomness, use a tiny seeded generator.
+- Colours: amber (`stack`) = the element, key or call in focus this step; sky (`macro`) = stored data, a
+  structure's slots, buckets or nodes at rest; green (`micro`) = found, done, sorted, settled; coral (`webapi`) =
+  cost: a shift, a collision, a resize, a swap, a dead end; slate (`neutral`, swatch `bg-neutral`) = empty, visited
+  and dropped, or compared and rejected. An invalid state uses `<IsoRing tone="alert">`.
+- Shared scene vocabulary: an array is a row of slot pads along +x with its index printed on the floor and its
+  values as blocks on them; extra entries in one slot stack upward. Pointers and comparisons are `IsoArrow`s aimed
+  at a block's right face, so they never cover a label on the front face. Trees and graphs use the React course's
+  layout (siblings on the anti-diagonal, deeper levels further forward, `IsoLink` edges). Inputs or things waiting
+  sit on the back row; counters (size, load factor, comparisons) are a thin plate on the front row. Keep every value
+  block's id stable so it flies between zones instead of reappearing.

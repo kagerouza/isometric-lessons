@@ -45,6 +45,13 @@ const hero = {
     scene: ui.cssSceneLabel,
     blocks: ['@layer', 'z-index', 'flex', 'layout', 'paint'],
   },
+  dsa: {
+    kicker: ui.dsaKicker,
+    title: ui.dsaTitle,
+    body: ui.dsaBody,
+    scene: ui.dsaSceneLabel,
+    blocks: ['O(n)', 'Map', 'heap', 'BFS', 'sort'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

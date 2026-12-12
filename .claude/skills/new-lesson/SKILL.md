@@ -26,6 +26,10 @@ Follow `src/lessons/css/stacking-contexts/` and the CSS course section of CLAUDE
 headless Edge with `node scripts/check-css.mjs` (and `check-css-lesson.mjs` at the end), `outputTitle="browser"`,
 `.html` filenames, the course's colour roles.
 
+**Algorithms lessons** go in `src/lessons/dsa/<slug>/` and register in `src/lessons/dsa/registry.ts`.
+Follow `src/lessons/dsa/hash-maps/` and the Algorithms course section of CLAUDE.md: plain JS samples run with real
+`node` (and `check-dsa-lesson.mjs` at the end), counts in the output, `outputTitle="node"`, the course's colour roles.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.
