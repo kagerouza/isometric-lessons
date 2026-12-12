@@ -46,6 +46,10 @@ disposable PostgreSQL 18 server through `node scripts/check-pg.mjs`, and `check-
 Follow `src/lessons/conc/check-then-act/` and the Concurrency course section of CLAUDE.md: races are made
 deterministic, and every sample is checked with `check-pg.mjs` / `check-pg-lesson.mjs`.
 
+**Security lessons** go in `src/lessons/sec/<slug>/` and register in `src/lessons/sec/registry.ts`.
+Follow `src/lessons/sec/sql-injection/` and the Security course section of CLAUDE.md: attacks run only against
+the sample's own code on localhost, checked with `check-pg.mjs` or `check-web.mjs`.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

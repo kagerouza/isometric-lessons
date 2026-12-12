@@ -27,7 +27,7 @@ function LangRoot({ lang }: { lang: Lang }) {
 // Next.js under /next, CSS under /css,
 // data structures and algorithms under /dsa, the web platform under /web,
 // debugging and profiling under /debug, PostgreSQL under /pg,
-// concurrency and failure under /concurrency.
+// concurrency and failure under /concurrency, security under /security.
 // Every page exists under /az too.
 const pages: RouteObject[] = [
   { index: true, element: <Home course="js" /> },
@@ -52,6 +52,8 @@ const pages: RouteObject[] = [
   { path: 'pg/lessons/:slug', element: <LessonPage course="pg" /> },
   { path: 'concurrency', element: <Home course="conc" /> },
   { path: 'concurrency/lessons/:slug', element: <LessonPage course="conc" /> },
+  { path: 'security', element: <Home course="sec" /> },
+  { path: 'security/lessons/:slug', element: <LessonPage course="sec" /> },
 ]
 
 const router = createHashRouter([

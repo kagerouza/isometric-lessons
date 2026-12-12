@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses (short labels, full name as the link's title and aria-label; on phones the switcher takes its own full-width row,
   which scrolls sideways on its own below ~370 px).
@@ -347,3 +347,29 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   stepping (+3.8, −2.6) so they read level; what an actor learned is a block on its pad, its state a plate in front;
   the message arriving this step is an amber plate at the front of the middle pad). Time runs along +x for timelines
   (retries, backoff, a breaker's states).
+
+## Security course (security for application developers)
+
+- Lessons: `src/lessons/sec/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/sec/registry.ts`, served at `/security/lessons/<slug>` (and `/az/security/…`); CourseId `sec`.
+  Reference lesson: `src/lessons/sec/sql-injection/`. Tracks: injection, identity and access, secrets and design.
+  One of each lesson's three quizzes is a "would you approve this?" review of plausible code with a hole in it.
+- Defensive teaching only: every attack runs against code in the sample itself (a function, a local `http` server
+  on 127.0.0.1, a page served by the checker) and shows what it got and the fix. No real sites, no scanning, no
+  payloads beyond the minimum that proves the hole. Secrets in samples are obviously fake (`sk_live_42`).
+- **Verify for real:** Node and PostgreSQL samples with `node scripts/check-pg.mjs sample.js` /
+  `node scripts/check-pg-lesson.mjs src/lessons/sec/<slug>`; browser samples (XSS, cookies, CSRF) with
+  `node scripts/check-web.mjs` / `check-web-lesson.mjs` (same modes as the Web course). Copy output verbatim; run
+  three times; only show output that holds. Use Node's `crypto` for hashing, signing and random values; no new
+  dependencies. Print shapes, not values that change per run (`hash: 64 hex chars`, `same: false`, `~50 ms`).
+- `filename` is `<slug>.js` or `.html` (quizzes `predict.js` / `predict.html`); `outputTitle` is `node` or
+  `browser`. At most ~52 characters per line and ~45 lines.
+- Colours: amber (`stack`) = the input or request as it arrived; sky (`macro`) = code the developer wrote, a
+  boundary, a check, something stored at rest that matters (a key, a session); green (`micro`) = data kept as data,
+  allowed, the fix, returned as intended; coral (`webapi`) = input that became code, leaked, forged, refused too
+  late; slate (`neutral`, swatch `bg-neutral`) = ignored, commented out, at rest. What leaked or got through gets
+  `<IsoRing tone="alert">`.
+- Shared scene vocabulary: the attacker's request on the left, the thing that interprets it in the middle (a query, a
+  page, a path, a token check) shown as its parsed pieces coloured by origin, and what it protects on the right
+  (rows, files, cookies, accounts), stepping (+3.8, −2.6) so they read level. Thin plates hold about 13 characters at
+  w=2.8 and 15 at w=3.2.

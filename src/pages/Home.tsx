@@ -80,6 +80,13 @@ const hero = {
     scene: ui.concSceneLabel,
     blocks: ['await', 'mutex', 'retry', 'key', 'outbox'],
   },
+  sec: {
+    kicker: ui.secKicker,
+    title: ui.secTitle,
+    body: ui.secBody,
+    scene: ui.secSceneLabel,
+    blocks: ['OR 1=1', '<script>', 'scrypt', 'SameSite', 'PKCE'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

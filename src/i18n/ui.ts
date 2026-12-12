@@ -92,6 +92,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: iki request eyni boşluğa sıxılır, retry iki dəfə ödəniş alır, key onu bir dəfəyə çevirir, panel isə əslində nəyin işlədiyini göstərir.',
   },
   concSceneLabel: { en: 'Isometric blocks racing through a shared gap', az: 'Ortaq boşluqdan yarışaraq keçən izometrik bloklar' },
+  secKicker: { en: 'Security for application developers, visualised', az: 'Tətbiq developer-ləri üçün təhlükəsizlik, vizual şəkildə' },
+  secTitle: { en: 'Break it on localhost before someone breaks it for real.', az: 'Kimsə onu həqiqətən sındırmazdan əvvəl localhost-da özün sındır.' },
+  secBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: a quote rewrites a query, a comment runs a script, a forged request rides your cookie, and the panel prints what the attack really got.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: dırnaq query-ni yenidən yazır, şərh script işlədir, saxta request cookie-nə minir, panel isə hücumun əslində nə əldə etdiyini göstərir.',
+  },
+  secSceneLabel: { en: 'Isometric blocks around a guarded boundary', az: 'Qorunan sərhəd ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },
