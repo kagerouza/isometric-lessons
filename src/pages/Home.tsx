@@ -24,6 +24,13 @@ const hero = {
     scene: ui.tsSceneLabel,
     blocks: ['string', 'T', 'never', 'keyof', 'infer'],
   },
+  node: {
+    kicker: ui.nodeKicker,
+    title: ui.nodeTitle,
+    body: ui.nodeBody,
+    scene: ui.nodeSceneLabel,
+    blocks: ['timers', 'poll', 'check', 'nextTick', 'Buffer'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

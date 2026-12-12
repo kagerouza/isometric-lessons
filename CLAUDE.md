@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript + React)
+## Courses (JavaScript, React, TypeScript, Node.js)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses. Pass `coursePath(...)` results to `LangLink`.
 - React lessons: `src/lessons/react/<slug>/` (same five files as JS lessons, imports go up three levels),
@@ -128,3 +128,26 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   is prefixed `run · `.
 - Scenes show types as things on the floor: members of a union as blocks on the anti-diagonal, a variable's
   current type on a plate behind them, generic parameters as slots that get filled.
+
+## Node.js course
+
+- Lessons: `src/lessons/node/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/node/registry.ts`, served at `/node/lessons/<slug>` (and `/az/node/…`).
+  Reference lesson: `src/lessons/node/loop-phases/`.
+- **Verify with real Node:** save the sample to the scratchpad and run `node sample.js` (Node 20+). Copy stdout
+  verbatim; never write output from memory. Where the order is not deterministic (setTimeout vs setImmediate in
+  the main module, thread finishing order, timings), run it several times, show the order the scene explains,
+  and say in the caption or a Trap that it can vary. Replace real timings with stable values in the console
+  (`~1000 ms`) and say so.
+- `filename` is `<slug>.js` (CommonJS) or `<slug>.mjs` (ESM); `outputTitle="node"`. stderr lines are prefixed
+  `stderr · `. Code samples: at most ~54 characters per line and ~30 lines. A sample may need a helper file,
+  a child script or a server: keep the shown code self-contained (`node -e`, `process.argv`, `__filename`
+  re-entry, `new Worker(code, { eval: true })`, a local `http` server talking to itself).
+- Colours: amber (`stack`) = running on the main thread now, sky (`macro`) = waiting in a queue or phase,
+  green (`micro`) = done / delivered / microtask-like, coral (`webapi`) = the OS, libuv or another thread,
+  slate (`neutral`, swatch `bg-neutral`) = idle. Errors and "buffer full" use `<IsoRing tone="alert">` (still, coral;
+  legend swatch `border-2 border-webapi bg-transparent`), not a new colour.
+- Shared scene vocabulary: the libuv loop is a ring of phase pads (timers → pending → poll → check → close) with
+  the current phase lit; the threadpool is four lanes; a stream is a row of chunk blocks moving across a buffer
+  pad whose fill level is visible against its highWaterMark.
+

@@ -23,7 +23,8 @@ function LangRoot({ lang }: { lang: Lang }) {
   )
 }
 
-// JavaScript keeps the original URLs; React lives under /react, TypeScript under /typescript. Both exist under /az too.
+// JavaScript keeps the original URLs; React lives under /react, TypeScript under /typescript, Node.js under /node.
+// Every page exists under /az too.
 const pages: RouteObject[] = [
   { index: true, element: <Home course="js" /> },
   { path: 'lessons/:slug', element: <LessonPage course="js" /> },
@@ -31,6 +32,8 @@ const pages: RouteObject[] = [
   { path: 'react/lessons/:slug', element: <LessonPage course="react" /> },
   { path: 'typescript', element: <Home course="typescript" /> },
   { path: 'typescript/lessons/:slug', element: <LessonPage course="typescript" /> },
+  { path: 'node', element: <Home course="node" /> },
+  { path: 'node/lessons/:slug', element: <LessonPage course="node" /> },
 ]
 
 const router = createHashRouter([

@@ -13,6 +13,10 @@ Read at least one fully before starting, plus `src/iso/*` and `src/components/Le
 Follow `src/lessons/react/why-rerender/` and the Courses section of CLAUDE.md: verify with
 `node scripts/run-react.mjs`, lines ≤ 54 chars, component trees on the floor anti-diagonal.
 
+**Node.js lessons** go in `src/lessons/node/<slug>/` and register in `src/lessons/node/registry.ts`.
+Follow the Node.js course section of CLAUDE.md: run every sample with real `node`, `outputTitle="node"`,
+lines ≤ 54 chars, the course's colour roles.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

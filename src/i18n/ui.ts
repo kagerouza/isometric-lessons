@@ -8,8 +8,8 @@ export const ui = {
   navCourses: { en: 'Courses', az: 'Kurslar' },
   navMain: { en: 'Main', az: 'Əsas menyu' },
   footerTagline: {
-    en: 'isometric · JavaScript, React and TypeScript, one moving part at a time',
-    az: 'isometric · JavaScript, React və TypeScript, hər dəfə bir hərəkətli hissə',
+    en: 'isometric · JavaScript, React, TypeScript and Node.js, one moving part at a time',
+    az: 'isometric · JavaScript, React, TypeScript və Node.js, hər dəfə bir hərəkətli hissə',
   },
   footerFonts: {
     en: 'Fonts: Space Grotesk, IBM Plex Sans, JetBrains Mono (OFL)',
@@ -36,6 +36,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: type-lar set kimi daralır və genişlənir, generic-lər öz slot-larını doldurur, panel isə tsc-nin nə infer etdiyini və hansı error-ları verdiyini dəqiq göstərir.',
   },
   tsSceneLabel: { en: 'Isometric type blocks circling a checker loop', az: 'Checker dövrü boyunca hərəkət edən izometrik type blokları' },
+  nodeKicker: { en: 'Node.js, visualised', az: 'Node.js, vizual şəkildə' },
+  nodeTitle: { en: 'See what Node does between your code and the OS.', az: 'Node-un kodunla əməliyyat sistemi arasında nə etdiyini öz gözünlə gör.' },
+  nodeBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: the loop moves through its phases, the threadpool picks up work, streams fill and drain, and the console prints in the order Node really runs it.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: loop öz phase-lərindən keçir, threadpool işi götürür, stream-lər dolur və boşalır, console isə Node-un kodu həqiqətən icra etdiyi ardıcıllıqla çap edir.',
+  },
+  nodeSceneLabel: { en: 'Isometric blocks circling the libuv loop', az: 'libuv loop-u boyunca hərəkət edən izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

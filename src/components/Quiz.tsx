@@ -8,17 +8,19 @@ interface QuizProps {
   code: string
   answer: string
   explanation: string
+  /** Title of the code panel; "predict.js" unless the snippet needs another (an .mjs module, say). */
+  filename?: string
 }
 
 /** "Predict the output" card: think first, then reveal. */
-export function Quiz({ question, code, answer, explanation }: QuizProps) {
+export function Quiz({ question, code, answer, explanation, filename = 'predict.js' }: QuizProps) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const t = useT()
   return (
     <div className="rounded-[var(--radius-lg)] border border-line bg-surface-2/50 p-5 sm:p-6">
       <p className="mb-4 font-display text-lg font-semibold text-ink">{question}</p>
-      <CodePanel code={code} title="predict.js" />
+      <CodePanel code={code} title={filename} />
       <button
         type="button"
         aria-expanded={open}

@@ -16,6 +16,7 @@
   --color-micro: var(--zone-micro);
   --color-macro: var(--zone-macro);
   --color-webapi: var(--zone-webapi);
+  --color-neutral: var(--zone-neutral);
 }
 
 html {

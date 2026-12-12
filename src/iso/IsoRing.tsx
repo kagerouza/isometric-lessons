@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { FLOOR_TEXT_X, toIso } from './projection'
+import { shades } from './theme'
 
 interface IsoRingProps {
   cx: number
@@ -7,13 +8,19 @@ interface IsoRingProps {
   r: number
   spinning: boolean
   label?: string
+  /** 'alert': a solid, still coral ring for errors and "buffer full". It never loops. */
+  tone?: 'loop' | 'alert'
 }
 
 /**
  * A circle lying on the floor (an ellipse on screen) with a travelling dash:
- * used for "the loop is turning" style indicators.
+ * used for "the loop is turning" style indicators. With tone="alert" it is a still coral ring
+ * that marks an error or a full buffer; `spinning` then only switches it between lit and dim.
  */
-export function IsoRing({ cx, cy, r, spinning, label }: IsoRingProps) {
+export function IsoRing({ cx, cy, r, spinning, label, tone = 'loop' }: IsoRingProps) {
+  const alert = tone === 'alert'
+  const ink = alert ? shades.webapi.left : '#e6edf5'
+  const turning = spinning && !alert
   const reduce = useReducedMotion()
   const c = toIso({ x: cx, y: cy })
   // A floor circle of radius r tiles projects to an ellipse with these radii.
@@ -24,29 +31,29 @@ export function IsoRing({ cx, cy, r, spinning, label }: IsoRingProps) {
 
   return (
     <g>
-      <ellipse cx={c.sx} cy={c.sy} rx={rx} ry={ry} fill="none" stroke="rgba(230,237,245,0.12)" strokeWidth={10} />
+      <ellipse cx={c.sx} cy={c.sy} rx={rx} ry={ry} fill="none" stroke={alert ? 'rgba(251,113,133,0.16)' : 'rgba(230,237,245,0.12)'} strokeWidth={10} />
       <motion.ellipse
         cx={c.sx}
         cy={c.sy}
         rx={rx}
         ry={ry}
         fill="none"
-        stroke="#e6edf5"
+        stroke={ink}
         strokeWidth={3}
         strokeLinecap="round"
-        strokeDasharray={`${circumference * 0.22} ${circumference * 0.78}`}
+        strokeDasharray={alert ? undefined : `${circumference * 0.22} ${circumference * 0.78}`}
         animate={
-          spinning && !reduce
+          turning && !reduce
             ? { strokeDashoffset: [0, -circumference], opacity: 1 }
             : { strokeDashoffset: 0, opacity: spinning ? 1 : 0.25 }
         }
-        transition={spinning && !reduce ? { duration: 1.4, ease: 'linear', repeat: Infinity } : { duration: 0.3 }}
+        transition={turning && !reduce ? { duration: 1.4, ease: 'linear', repeat: Infinity } : { duration: 0.3 }}
       />
       {label && (
         <g transform={`translate(${labelAt.sx} ${labelAt.sy})`}>
           <text
             transform={FLOOR_TEXT_X}
-            fill="#e6edf5"
+            fill={ink}
             fillOpacity={spinning ? 1 : 0.55}
             fontFamily="var(--font-mono)"
             fontSize={11}
