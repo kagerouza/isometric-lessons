@@ -3,8 +3,8 @@
  * links never break; every other course lives under its own prefix (/react, /react/lessons/x).
  * The language prefix (/az) always comes first: /az/react/lessons/x.
  */
-export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing'
-export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next', 'css', 'dsa', 'web', 'debug', 'pg', 'conc', 'sec', 'testing']
+export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git'
+export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next', 'css', 'dsa', 'web', 'debug', 'pg', 'conc', 'sec', 'testing', 'git']
 
 /** `short` is the navbar label on phones, where the full names don't fit. */
 export const courseInfo: Record<CourseId, { label: string; short: string; suffix: string; docTitle: string }> = {
@@ -16,6 +16,7 @@ export const courseInfo: Record<CourseId, { label: string; short: string; suffix
   css: { label: 'CSS', short: 'CSS', suffix: '.css', docTitle: 'Isometric CSS: the cascade, layout and the rendering pipeline, visualised' },
   web: { label: 'Web platform', short: 'Web', suffix: '.web', docTitle: 'Isometric Web: HTTP, workers and Shadow DOM, visualised' },
   testing: { label: 'Testing', short: 'Test', suffix: '.test', docTitle: 'Isometric Testing: what a test really proves, visualised' },
+  git: { label: 'Git', short: 'Git', suffix: '.git', docTitle: 'Isometric Git: what git really stores and moves, visualised' },
   sec: { label: 'Security', short: 'Sec', suffix: '.sec', docTitle: 'Isometric Security: injection, auth and secrets, visualised' },
   conc: { label: 'Concurrency', short: 'Conc', suffix: '.race', docTitle: 'Isometric Concurrency: races, retries and idempotency, visualised' },
   pg: { label: 'PostgreSQL', short: 'PG', suffix: '.sql', docTitle: 'Isometric PostgreSQL: indexes, transactions and MVCC, visualised' },
@@ -23,7 +24,7 @@ export const courseInfo: Record<CourseId, { label: string; short: string; suffix
   dsa: { label: 'Algorithms', short: 'Algo', suffix: '.algo', docTitle: 'Isometric Algorithms: data structures and algorithms in JavaScript, visualised' },
 }
 
-const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next', css: '/css', dsa: '/dsa', web: '/web', debug: '/debug', pg: '/pg', conc: '/concurrency', sec: '/security', testing: '/testing' }
+const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next', css: '/css', dsa: '/dsa', web: '/web', debug: '/debug', pg: '/pg', conc: '/concurrency', sec: '/security', testing: '/testing', git: '/git' }
 
 /** App path inside a course ("/" = the course home). Pass the result to LangLink. */
 export function coursePath(course: CourseId, path = '/') {
@@ -47,5 +48,6 @@ export function courseFromPath(pathname: string): CourseId {
   if (/^\/concurrency(\/|$)/.test(bare)) return 'conc'
   if (/^\/security(\/|$)/.test(bare)) return 'sec'
   if (/^\/testing(\/|$)/.test(bare)) return 'testing'
+  if (/^\/git(\/|$)/.test(bare)) return 'git'
   return 'js'
 }

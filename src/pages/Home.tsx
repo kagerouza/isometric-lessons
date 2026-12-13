@@ -94,6 +94,13 @@ const hero = {
     scene: ui.testingSceneLabel,
     blocks: ['✔ pass', 'await', 'mock', 'expect', '✖ fail'],
   },
+  git: {
+    kicker: ui.gitKicker,
+    title: ui.gitTitle,
+    body: ui.gitBody,
+    scene: ui.gitSceneLabel,
+    blocks: ['blob', 'tree', 'commit', 'HEAD', 'main'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

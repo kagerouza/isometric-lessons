@@ -54,6 +54,10 @@ the sample's own code on localhost, checked with `check-pg.mjs` or `check-web.mj
 Follow `src/lessons/testing/tests-that-cannot-fail/` and the Testing course section of CLAUDE.md: samples are
 real node:test suites, checked with `check-pg.mjs`, which prints them through `scripts/test-reporter.mjs`.
 
+**Git lessons** go in `src/lessons/git/<slug>/` and register in `src/lessons/git/registry.ts`.
+Follow `src/lessons/git/objects-and-hashes/` and the Git course section of CLAUDE.md: samples are bash scripts run with
+real git by `scripts/check-git.mjs` (fresh repo, fixed names and clock, so ids are stable).
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses (short labels, full name as the link's title and aria-label; on phones the switcher takes its own full-width row,
   which scrolls sideways on its own below ~370 px).
@@ -402,3 +402,37 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   in the middle (its pieces as plates coloured by what happened to them), the runner's report on the right (one plate
   per test: `✔ name` / `✖ name`), stepping (+3.8, −2.6) so they read level. Draw alert rings before the plates so
   they never cover a label. Thin plates hold about 15 characters at w=3.2.
+
+## Git course (git from the inside)
+
+- Lessons: `src/lessons/git/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/git/registry.ts`, served at `/git/lessons/<slug>` (and `/az/git/…`); CourseId `git`.
+  Reference lesson: `src/lessons/git/objects-and-hashes/`. Tracks: what's in .git, changing history, working with
+  others. One of each lesson's three quizzes is a "would you approve this?" review of a command, a pull request note or
+  a branch's history.
+- A sample is a bash script run with real git. **Verify for real:** `node scripts/check-git.mjs sample.sh` runs it with
+  Git Bash in a fresh temporary folder with its own config (user Ana, branch main, no colour, no pager, no hints), no
+  system config, and a fake clock (every `git` call moves the date on one minute), so commit ids are the same on every
+  run. `as Ben git commit …` runs one command as someone else. Column-0 `git` lines, and column-0 `cat`, `ls`,
+  `find`, `echo`, `printf`… lines that print, are echoed as `$ …` like a terminal; file writes (`echo hi > a.txt`)
+  and indented lines are not. No heredocs. A remote is a bare repo in a sibling folder (`git init -q --bare ../origin`);
+  a teammate is a second clone (`git clone -q ../origin ../ben`, `git -C ../ben …`). The temporary path prints as `~`. A clone records the absolute
+  path as its remote URL, so a merge message from `pull` in the clone (and the merge commit's id) changes every run:
+  pull with the relative URL (`git -C ../ben pull -q ../origin main`) or set `remote.origin.url` to `../origin` first.
+  `node scripts/check-git-lesson.mjs src/lessons/git/<slug>` re-runs the lesson's `code` and quizzes. Copy output
+  verbatim; run three times; only show output that holds. Quiz answers are the printed lines without the `$ …`
+  echoes, joined with ` · `.
+- Prefer short ids (`--oneline`, `--format=%h`, `cut`) so lines fit the console; ids come from the run, never from
+  memory. Normalise anything machine-specific (`sha1sum` prints ` *-` on Windows: cut it).
+- `filename` is `<slug>.sh` (quizzes `predict.sh`), which switches the code panel to shell highlighting;
+  `outputTitle="terminal"`. At most ~52 characters per line and ~45 lines.
+- Colours: amber (`stack`) = the command running now, the object or ref in focus; sky (`macro`) = objects stored in
+  .git at rest (blobs, trees, commits); green (`micro`) = a file whose content is stored, a branch or ref, reachable,
+  safe, the fix; coral (`webapi`) = changed and not stored, a conflict, work at risk or lost, overwritten, leaked;
+  slate (`neutral`, swatch `bg-neutral`) = not stored yet, untracked, unreachable. Work at risk or lost gets
+  `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: the working folder on the left (files as
+  plates, `name: content`), the index or the command at work in the middle, the object store on the right. History is
+  a row of commit blocks along +x (oldest at the left), parents joined with `IsoLink`, branches and HEAD as thin plates
+  in front of the commit they point to. Keep each object's id stable (its short hash) so it doesn't reappear when it
+  moves. Thin plates hold about 13 characters at w=2.8 and 15 at w=3.2.

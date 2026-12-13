@@ -1,11 +1,11 @@
 import type { HighlighterCore } from 'shiki/core'
 
-export type CodeLang = 'javascript' | 'html' | 'css' | 'sql'
+export type CodeLang = 'javascript' | 'html' | 'css' | 'sql' | 'shellscript'
 
 let highlighter: Promise<HighlighterCore> | null = null
 const loaded = new Set<CodeLang>()
 
-/** Lazily builds one small highlighter (one theme, JS regex engine: no wasm). HTML, CSS and SQL load on first use. */
+/** Lazily builds one small highlighter (one theme, JS regex engine: no wasm). HTML, CSS, SQL and shell load on first use. */
 function getHighlighter() {
   highlighter ??= (async () => {
     const [{ createHighlighterCore }, { createJavaScriptRegexEngine }] = await Promise.all([
@@ -22,11 +22,12 @@ function getHighlighter() {
   return highlighter
 }
 
-/** The language a code panel title implies: page.html → html, site.css → css, query.sql → sql, else javascript. */
+/** The language a code panel title implies: page.html → html, site.css → css, query.sql → sql, repo.sh → shellscript, else javascript. */
 export function langFor(filename: string | undefined): CodeLang {
   if (filename?.endsWith('.html')) return 'html'
   if (filename?.endsWith('.css')) return 'css'
   if (filename?.endsWith('.sql')) return 'sql'
+  if (filename?.endsWith('.sh')) return 'shellscript'
   return 'javascript'
 }
 
@@ -39,7 +40,9 @@ export async function highlight(code: string, lang: CodeLang = 'javascript'): Pr
         ? import('shiki/langs/html.mjs')
         : lang === 'sql'
           ? import('shiki/langs/sql.mjs')
-          : import('shiki/langs/css.mjs'),
+          : lang === 'shellscript'
+            ? import('shiki/langs/shellscript.mjs')
+            : import('shiki/langs/css.mjs'),
     )
     loaded.add(lang)
     if (lang === 'html') loaded.add('css')

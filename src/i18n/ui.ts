@@ -106,6 +106,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: kod sınıq olsa da keçən test, bug-ı köçürən mock, suite-i flaky edən saat, panel isə runner-in əslində nə bildirdiyini göstərir.',
   },
   testingSceneLabel: { en: 'Isometric blocks around a test run', az: 'Test run ətrafında izometrik bloklar' },
+  gitKicker: { en: 'Git, visualised', az: 'Git, vizual şəkildə' },
+  gitTitle: { en: 'Every git command moves a few small files. See which.', az: 'Hər git əmri bir neçə kiçik faylı tərpədir. Hansıları olduğunu gör.' },
+  gitBody: {
+    en: 'Each lesson is an isometric scene you step through one command at a time: blobs, trees and commits as blocks, branches as labels pointing at them, and the panel prints what real git printed.',
+    az: 'Hər dərs addım-addım, əmr-əmr keçdiyin izometrik səhnədir: blob, tree və commit-lər blok kimi, branch-lar onlara işarə edən etiket kimi, panel isə real git-in nə çap etdiyini göstərir.',
+  },
+  gitSceneLabel: { en: 'Isometric blocks around a git repository', az: 'Git repository ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },
