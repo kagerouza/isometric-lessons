@@ -50,6 +50,10 @@ deterministic, and every sample is checked with `check-pg.mjs` / `check-pg-lesso
 Follow `src/lessons/sec/sql-injection/` and the Security course section of CLAUDE.md: attacks run only against
 the sample's own code on localhost, checked with `check-pg.mjs` or `check-web.mjs`.
 
+**Testing lessons** go in `src/lessons/testing/<slug>/` and register in `src/lessons/testing/registry.ts`.
+Follow `src/lessons/testing/tests-that-cannot-fail/` and the Testing course section of CLAUDE.md: samples are
+real node:test suites, checked with `check-pg.mjs`, which prints them through `scripts/test-reporter.mjs`.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

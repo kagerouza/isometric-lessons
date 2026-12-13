@@ -13,13 +13,16 @@
  *   - sample.js / .mjs  runs in Node with PGDATABASE set, so `new Client()` / `new Pool()` from `pg` need no config.
  *                 It is copied under node_modules/.cache so `pg` resolves. stdout as is, stderr as `stderr · …`.
  *                 The script must close its clients and exit on its own (30 s limit).
+ *                 A sample that uses node:test runs with scripts/test-reporter.mjs (✔ / ✖ lines and a pass/fail
+ *                 count, no timings); failing tests are what such a sample shows, so they don't fail the check.
  *
  * Keep output stable: EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF), ANALYZE tables after loading them, and
  * setseed() before random().
  */
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { basename, extname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import pg from 'pg'
 
 const file = process.argv[2]
@@ -65,7 +68,10 @@ try {
     mkdirSync(dir, { recursive: true })
     const copy = join(dir, basename(path))
     copyFileSync(path, copy)
-    const r = spawnSync(process.execPath, [copy], {
+    const usesTest = /['"]node:test['"]/.test(readFileSync(path, 'utf8'))
+    const reporter = join(import.meta.dirname, 'test-reporter.mjs')
+    const args = usesTest ? [`--test-reporter=${pathToFileURL(reporter).href}`, copy] : [copy]
+    const r = spawnSync(process.execPath, args, {
       encoding: 'utf8',
       cwd: dir,
       env: { ...env, PGDATABASE: db },
@@ -73,7 +79,7 @@ try {
     })
     output = r.stdout + (r.stderr ? r.stderr.trimEnd().split('\n').map((l) => `stderr · ${l}`).join('\n') + '\n' : '')
     if (r.error) output += `error · ${r.error.message}\n`
-    status = r.status ?? 1
+    status = usesTest && r.status === 1 && !r.error ? 0 : (r.status ?? 1)
     rmSync(dir, { recursive: true, force: true })
   }
 } finally {

@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses (short labels, full name as the link's title and aria-label; on phones the switcher takes its own full-width row,
   which scrolls sideways on its own below ~370 px).
@@ -373,3 +373,32 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   page, a path, a token check) shown as its parsed pieces coloured by origin, and what it protects on the right
   (rows, files, cookies, accounts), stepping (+3.8, −2.6) so they read level. Thin plates hold about 13 characters at
   w=2.8 and 15 at w=3.2.
+
+## Testing course
+
+- Lessons: `src/lessons/testing/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/testing/registry.ts`, served at `/testing/lessons/<slug>` (and `/az/testing/…`); CourseId `testing`.
+  Reference lesson: `src/lessons/testing/tests-that-cannot-fail/`. Tracks: what a test proves, doubles and boundaries,
+  suites you can trust. One of each lesson's three quizzes is a "would you approve this test?" review.
+- A sample is a real suite for Node 20's built-in runner (`node:test`, `node:assert`), with the code under test in
+  the same file, usually with a bug the lesson is about. Show weak tests and fixed tests against the same code (two
+  `describe` blocks work well): the fixed tests going red is the point. No test libraries: model what a library does
+  (a tiny snapshot store, a seeded input generator with shrinking, a coverage counter) and name the real tool in the
+  article (fast-check, Jest/Vitest snapshots, c8 / `--experimental-test-coverage`). Node 20 lacks `t.plan`,
+  `t.assert.snapshot` and `--test-shuffle`-style flags: don't use them.
+- **Verify for real:** `node scripts/check-pg.mjs sample.js` runs any sample that uses node:test with
+  `scripts/test-reporter.mjs` (`✔ name`, `✖ name → expected 45, got 50`, nested tests indented, runner warnings as
+  `ℹ Warning: …`, then `pass 3 · fail 3`); failing tests don't fail the check. PostgreSQL is there for lessons that
+  need a real database (fresh database per run). `node scripts/check-pg-lesson.mjs src/lessons/testing/<slug>`
+  re-runs the lesson's `code` and quizzes. Copy output verbatim; run three times; only show output that holds.
+  Use a fake clock or seeded random, never real time, unless the lesson is about the real clock (then bucket it).
+- `filename` is `<slug>.js` (quizzes `predict.js`), `outputTitle="node --test"`. At most ~52 characters per line and
+  ~45 lines.
+- Colours: amber (`stack`) = running now; sky (`macro`) = queued, waiting, a double standing in for something;
+  green (`micro`) = a check that ran and told the truth (a ✖ that caught the bug is green); coral (`webapi`) = a bug,
+  or a pass the code didn't earn; slate (`neutral`, swatch `bg-neutral`) = never ran, not run yet. A false pass or
+  the line that hides the bug gets `<IsoRing tone="alert">`.
+- Shared scene vocabulary: the code under test on the left (its bugs as coral plates), the test being stepped through
+  in the middle (its pieces as plates coloured by what happened to them), the runner's report on the right (one plate
+  per test: `✔ name` / `✖ name`), stepping (+3.8, −2.6) so they read level. Draw alert rings before the plates so
+  they never cover a label. Thin plates hold about 15 characters at w=3.2.

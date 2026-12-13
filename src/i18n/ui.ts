@@ -99,6 +99,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: dırnaq query-ni yenidən yazır, şərh script işlədir, saxta request cookie-nə minir, panel isə hücumun əslində nə əldə etdiyini göstərir.',
   },
   secSceneLabel: { en: 'Isometric blocks around a guarded boundary', az: 'Qorunan sərhəd ətrafında izometrik bloklar' },
+  testingKicker: { en: 'Testing, visualised', az: 'Testing, vizual şəkildə' },
+  testingTitle: { en: 'A green test is a claim. Check what it proves.', az: 'Yaşıl test bir iddiadır. Nəyi sübut etdiyini yoxla.' },
+  testingBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: a test that passes with the code broken, a mock that copies the bug, a clock that makes a suite flaky, and the panel prints what the runner really reported.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: kod sınıq olsa da keçən test, bug-ı köçürən mock, suite-i flaky edən saat, panel isə runner-in əslində nə bildirdiyini göstərir.',
+  },
+  testingSceneLabel: { en: 'Isometric blocks around a test run', az: 'Test run ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },
