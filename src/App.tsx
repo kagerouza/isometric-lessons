@@ -3,6 +3,7 @@ import { createHashRouter, RouterProvider, useLocation, useNavigate, type RouteO
 import { Layout } from './components/Layout'
 import { LangProvider, storedLang, type Lang } from './i18n'
 import { Home } from './pages/Home'
+import { Courses } from './pages/Courses'
 import { LessonPage } from './pages/LessonPage'
 
 let firstLoad = true
@@ -40,7 +41,8 @@ const ConceptPage = lazy(() => learn().then((m) => ({ default: m.ConceptPage }))
 const later = (el: ReactNode) => <Suspense fallback={<div className="min-h-[60vh]" />}>{el}</Suspense>
 
 const pages: RouteObject[] = [
-  { index: true, element: <Home course="js" /> },
+  { index: true, element: <Courses /> },
+  { path: 'javascript', element: <Home course="js" /> },
   { path: 'lessons/:slug', element: <LessonPage course="js" /> },
   { path: 'react', element: <Home course="react" /> },
   { path: 'react/lessons/:slug', element: <LessonPage course="react" /> },

@@ -193,7 +193,7 @@ export const steps: Step[] = [
     line: 43,
     requests: reqs('bytes'),
     chunks: BYTES('bad'),
-    screen: [s('naive', 'Sifari�� hazır', 'bad')],
+    screen: [s('naive', 'Sifari�� haz…', 'bad')],
     out: upTo(9),
   },
   {
@@ -203,7 +203,7 @@ export const steps: Step[] = [
     line: 41,
     requests: reqs('bytes'),
     chunks: BYTES('ok'),
-    screen: [s('naive', 'Sifari�� hazır', 'idle'), s('fixed', 'Sifariş hazır…', 'ok')],
+    screen: [s('naive', 'Sifari�� haz…', 'idle'), s('fixed', 'Sifariş hazır…', 'ok')],
     out: OUT,
   },
 ]

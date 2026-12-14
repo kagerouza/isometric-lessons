@@ -31,7 +31,7 @@ export function Scene({ step }: { step: Step }) {
   const two = tokens.length > 6
   const tokenAt = (i: number) =>
     two
-      ? { x: TOKS.x + 0.15 + (i % 2) * 1.7, y: TOKS.y + 0.25 + Math.floor(i / 2) * 0.8 }
+      ? { x: TOKS.x + 0.15 + (i % 2) * 1.75, y: TOKS.y + 0.25 + Math.floor(i / 2) * 0.8 }
       : { x: TOKS.x + 0.2, y: TOKS.y + 0.3 + i * 0.95 }
   const split = tokens.filter((t) => t.state === 'cost').length
   return (
@@ -55,7 +55,7 @@ export function Scene({ step }: { step: Step }) {
           <IsoBlock
             key={t.id}
             at={{ ...tokenAt(i), z: 0 }}
-            w={two ? 1.55 : 3.2}
+            w={two ? 1.65 : 3.2}
             d={two ? 0.6 : 0.75}
             h={t.state === 'cost' ? 0.3 : 0.2}
             tone={TONE[t.state]}

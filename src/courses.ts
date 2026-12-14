@@ -68,6 +68,9 @@ const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/
 /** App path inside a course ("/" = the course home). Pass the result to LangLink. */
 export function coursePath(course: CourseId, path = '/') {
   const b = base[course]
+  // JavaScript lessons keep their original URLs (/lessons/x), but its home moved to /javascript when / became
+  // the page listing every course.
+  if (course === 'js' && (path === '/' || path.startsWith('/?'))) return '/javascript' + path.slice(1)
   if (path === '/') return b || '/'
   return b + (path.startsWith('/') ? path : `/${path}`)
 }

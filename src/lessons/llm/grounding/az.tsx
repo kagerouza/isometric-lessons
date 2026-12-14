@@ -17,12 +17,12 @@ export const steps: StepCopy = [
   {
     title: 'Yenə də cavab verir',
     caption:
-      'Nə sənəd var, nə qayda, ona görə model geri qaytarma cavablarının adətən necə göründüyünü doldurur: "Yes, in full within 30 days." Rahat, konkret və uydurma. Real model bunu öyrəndiyi pattern-lərdən edir.',
+      'Nə sənəd var, nə qayda, ona görə model geri qaytarma cavablarının adətən necə göründüyünü doldurur: "Yes, in full within 30 days." Rahat, konkret və mənbəsiz. Real model bunu öyrəndiyi pattern-lərdən edir.',
   },
   {
     title: '“Əmin deyiləm” işarəsi yoxdur',
     caption:
-      'Cavabda nə confidence balı var, nə xəbərdarlıq; təxmin fakt kimi oxunur. Onu yalnız kod tuta bilər: yoxlama cavabda 30 tapır, heç bir mənbədə isə yox.',
+      'Cavabda nə confidence xalı var, nə xəbərdarlıq; təxmin fakt kimi oxunur. Onu yalnız kod tuta bilər: yoxlama cavabda 30 tapır, heç bir mənbədə isə yox.',
   },
   {
     title: 'Mənbəni göndər',
@@ -56,7 +56,7 @@ export const steps: StepCopy = [
   },
 ]
 
-export const legend = ['diqqətdəki hissə', 'prompt və mənbə', 'grounded, yoxlanmış, düzəliş', 'uydurma / işarələnmiş', 'bu çağırışda istifadə olunmayıb']
+export const legend = ['diqqətdəki hissə', 'prompt və mənbə', 'grounded, yoxlanmış, düzəliş', 'mənbəsiz / işarələnmiş', 'bu çağırışda istifadə olunmayıb']
 
 export function ArticleAz() {
   return (
@@ -80,7 +80,7 @@ export function ArticleAz() {
             <Code>&lt;doc&gt;…&lt;/doc&gt;</Code>) və cavabın ondan gəlməli olduğunu de.
           </KeyItem>
           <KeyItem swatch="bg-neutral" name="Mənbədəki boşluq doldurulur, bildirilmir">
-            Sənəd göndərmək uydurmanı dayandırmır. Sənədin əhatə etmədiyi sual, prompt əvəzində nə etməli olduğunu
+            Sənəd göndərmək mənbəsiz cavabları dayandırmır. Sənədin əhatə etmədiyi sual, prompt əvəzində nə etməli olduğunu
             demirsə, eyni inandırıcı template-i alır.
           </KeyItem>
           <KeyItem swatch="bg-micro" name="Çıxış yolu və yoxlama">
@@ -88,7 +88,7 @@ export function ArticleAz() {
             rəqəmlərin, sitatların və id-lərin mənbədə olduğunu yoxlamaq sızanı tutur.
           </KeyItem>
           <KeyItem swatch="bg-stack" name="Daxili “əmin deyiləm” yoxdur">
-            API confidence balı yox, mətn və <Code>stop_reason</Code> qaytarır. Cavabdakı ehtiyatlı sözlər də etibarlı
+            API confidence xalı yox, mətn və <Code>stop_reason</Code> qaytarır. Cavabdakı ehtiyatlı sözlər də etibarlı
             işarə deyil (quiz 2).
           </KeyItem>
         </KeyList>
@@ -126,7 +126,7 @@ export function ArticleAz() {
             .
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunədəki model simulyasiyadır (bir neçə qayda: uyğun cümləni sitat gətir, qaydaya əməl et, yoxsa template-i
+            Nümunədəki model təqliddir (bir neçə qayda: uyğun cümləni sitat gətir, qaydaya əməl et, yoxsa template-i
             doldur), ona görə output hər run-da eynidir. Prompt-un qurulması və grounding yoxlaması realdır.{' '}
             <Code>@anthropic-ai/sdk</Code> ilə real çağırış qaydanı və ayrılmış mənbəni system prompt-a qoyur:{' '}
             <Code>
@@ -145,14 +145,14 @@ export function ArticleAz() {
             question="Grounding yoxlaması Pro plan haqqında suala verilmiş dörd cavab üzərində işləyir. Hər biri üçün nə bildirir?"
             code={quizzes[0].code}
             answer={quizzes[0].answer}
-            explanation="O, yalnız rəqəmləri müqayisə edir. 20 və 3 mənbədədir; 25 və 30 yoxdur və işarələnir. Sonuncu cavab pulsuz telefon dəstəyi uydurur, amma rəqəmi yoxdur, ona görə keçir: yoxlama uydurmanın bir növünü tutur, hamısını yox."
+            explanation="O, yalnız rəqəmləri müqayisə edir. 20 və 3 mənbədədir; 25 və 30 yoxdur və işarələnir. Sonuncu cavab pulsuz telefon dəstəyi uydurur, amma rəqəmi yoxdur, ona görə keçir: yoxlama mənbəsiz cavabın bir növünü tutur, hamısını yox."
           />
           <Quiz
             filename="predict.js"
             question="Bu pull request-i approve edərdinmi? O, dəstək suallarına sənədlərdən cavab verir və model əmin olmayanda insana ötürür. Hər sual nə alır?"
             code={quizzes[1].code}
             answer={quizzes[1].answer}
-            explanation="Xeyr. Refund sənədi yoxdur, ona görə model boş <doc> alır və yenə cavab verir, eyni inamlı tonla, uydurma 5 günlə. O heç vaxt “unsure” demir, ona görə ötürmə heç vaxt baş vermir. Retrieval heç nə tapmayanda kodda ötür; aldığı sənədlərdəki boşluqlar üçün isə modelə dəqiq çıxış yolu ver."
+            explanation="Xeyr. Refund sənədi yoxdur, ona görə model boş <doc> alır və yenə cavab verir, eyni inamlı tonla, mənbəsiz 5 günlə. O heç vaxt “unsure” demir, ona görə ötürmə heç vaxt baş vermir. Retrieval heç nə tapmayanda kodda ötür; aldığı sənədlərdəki boşluqlar üçün isə modelə dəqiq çıxış yolu ver."
           />
           <Quiz
             filename="predict.js"

@@ -23,13 +23,25 @@ function dayShuffle<T>(items: T[], seed: string) {
   return a
 }
 
+/** Which cards the gym draws from: every lesson quiz, or only the "would you approve this?" reviews. Kept per browser. */
+type Mode = 'all' | 'reviews'
+const MODE_KEY = 'iso.gym.mode'
+const readMode = (): Mode => {
+  try {
+    return localStorage.getItem(MODE_KEY) === 'reviews' ? 'reviews' : 'all'
+  } catch {
+    return 'all'
+  }
+}
+const poolFor = (mode: Mode) => (mode === 'reviews' ? reviews.filter((r) => r.kind === 'review') : reviews)
+
 /** The next set: due cards first (most overdue first), then new ones in today's order. Graded cards drop out. */
-function pickSet(cards: Record<string, Card>, now = Date.now()) {
-  const due = reviews
+function pickSet(pool: Review[], cards: Record<string, Card>, now = Date.now()) {
+  const due = pool
     .filter((r) => cards[cardId(r)] && cards[cardId(r)].due <= now)
     .sort((a, b) => cards[cardId(a)].due - cards[cardId(b)].due)
   const fresh = dayShuffle(
-    reviews.filter((r) => !cards[cardId(r)]),
+    pool.filter((r) => !cards[cardId(r)]),
     today(),
   )
   return [...due, ...fresh].slice(0, SET)
@@ -38,8 +50,8 @@ function pickSet(cards: Record<string, Card>, now = Date.now()) {
 const copy = {
   title: { en: 'Review gym', az: 'Review gym' },
   intro: {
-    en: 'Five code reviews a day, taken from the lessons. Read the code, decide what happens, then open the answer and be honest: missed ones come back in two days, ones you got come back in a week, then less often.',
-    az: 'Gündə beş code review, dərslərdən götürülüb. Kodu oxu, nə olacağına qərar ver, sonra cavabı aç və dürüst ol: səhv etdiklərin iki gün sonra, bildiklərin bir həftə sonra, sonra daha seyrək qayıdır.',
+    en: 'Five questions a day from every lesson: reviews (would you approve this?) and predictions (what does this print?). Read the code, decide, then open the answer and be honest: missed ones come back in two days, ones you got come back in a week, then less often.',
+    az: 'Hər dərsdən gündə beş sual: review-lar (bunu approve edərdinmi?) və təxminlər (bu nə çap edir?). Kodu oxu, qərar ver, sonra cavabı aç və dürüst ol: səhv etdiklərin iki gün sonra, bildiklərin bir həftə sonra, sonra daha seyrək qayıdır.',
   },
   of: { en: 'of', az: '/' },
   from: { en: 'From', az: 'Mənbə' },
@@ -53,11 +65,16 @@ const copy = {
   },
   more: { en: 'Five more', az: 'Daha beş' },
   allDone: {
-    en: 'You have seen every review that is due. New ones appear as lessons are added.',
-    az: 'Vaxtı çatan bütün review-ları görmüsən. Dərslər əlavə olunduqca yeniləri çıxır.',
+    en: 'You have seen every card that is due. New ones appear as lessons are added.',
+    az: 'Vaxtı çatan bütün kartları görmüsən. Dərslər əlavə olunduqca yeniləri çıxır.',
   },
   streakLabel: { en: 'day streak', az: 'gün ardıcıl' },
-  seenLabel: { en: 'reviews seen', az: 'review görülüb' },
+  seenLabel: { en: 'cards seen', az: 'kart görülüb' },
+  modeLabel: { en: 'Questions', az: 'Suallar' },
+  modeAll: { en: 'Everything', az: 'Hamısı' },
+  modeReviews: { en: 'Reviews only', az: 'Yalnız review-lar' },
+  kindReview: { en: 'Review', az: 'Review' },
+  kindPredict: { en: 'Predict', az: 'Təxmin et' },
   dueLabel: { en: 'due now', az: 'indi vaxtıdır' },
   reset: { en: 'Reset the gym', az: 'Gym-i sıfırla' },
   storage: {
@@ -71,17 +88,30 @@ export function GymPage() {
   const lang = useLang()
   const progress = useProgress()
   const [round, setRound] = useState(0)
+  const [mode, setModeState] = useState<Mode>(readMode)
+  const pool = useMemo(() => poolFor(mode), [mode])
   // The set is fixed when a round starts, so grading a card doesn't reshuffle the cards still to come.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const set = useMemo(() => pickSet(progress.cards), [round])
+  const set = useMemo(() => pickSet(pool, progress.cards), [round, pool])
   const [at, setAt] = useState(0)
   const [revealed, setRevealed] = useState(false)
 
   const now = Date.now()
-  const seen = Object.keys(progress.cards).length
-  const due = reviews.filter((r) => progress.cards[cardId(r)]?.due <= now).length
+  const seen = pool.filter((r) => progress.cards[cardId(r)]).length
+  const due = pool.filter((r) => progress.cards[cardId(r)]?.due <= now).length
   const card = set[at]
   useDocTitle(t(copy.title))
+  const setMode = (m: Mode) => {
+    try {
+      localStorage.setItem(MODE_KEY, m)
+    } catch {
+      // Private mode: the choice lasts for this visit.
+    }
+    setModeState(m)
+    setRevealed(false)
+    setAt(0)
+    setRound((r) => r + 1)
+  }
 
   const answer = (hit: boolean) => {
     grade(cardId(card), hit)
@@ -113,7 +143,27 @@ export function GymPage() {
         ))}
       </dl>
 
-      <div className="mt-10">
+      <div role="radiogroup" aria-label={t(copy.modeLabel)} className="mt-8 inline-flex rounded-[var(--radius-md)] border border-line p-1">
+        {([
+          ['all', copy.modeAll],
+          ['reviews', copy.modeReviews],
+        ] as const).map(([m, label]) => (
+          <button
+            key={m}
+            type="button"
+            role="radio"
+            aria-checked={mode === m}
+            onClick={() => setMode(m)}
+            className={`h-10 rounded-[calc(var(--radius-md)-4px)] px-4 text-sm transition-colors duration-150 ${
+              mode === m ? 'bg-ink text-bg' : 'text-muted hover:text-ink'
+            }`}
+          >
+            {t(label)}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-8">
         {card ? (
           <GymCard
             key={cardId(card)}
@@ -134,7 +184,7 @@ export function GymPage() {
             ) : (
               <p className="text-muted">{t(copy.allDone)}</p>
             )}
-            {pickSet(progress.cards).length > 0 && (
+            {pickSet(pool, progress.cards).length > 0 && (
               <button
                 type="button"
                 onClick={() => {
@@ -185,6 +235,9 @@ function GymCard({
     <div>
       <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted">
         <span className="text-stack">{position}</span>
+        <span className={review.kind === 'review' ? 'text-webapi' : 'text-macro'}>
+          {t(review.kind === 'review' ? copy.kindReview : copy.kindPredict)}
+        </span>
         <span>
           {t(copy.from)}:{' '}
           <LangLink

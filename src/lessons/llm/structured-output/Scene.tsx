@@ -38,7 +38,7 @@ export function Scene({ step }: { step: Step }) {
       aria-label={`Replies: ${names(replies)}. Checks: ${names(checks)}. Result: ${names(result)}.`}
     >
       <IsoGrid cols={COLS} rows={ROWS} />
-      <IsoPad x={REPLIES.x} y={REPLIES.y} w={3.5} d={3} tone="macro" label="replies" active={replies.some((r) => r.state === 'focus')} />
+      <IsoPad x={REPLIES.x} y={REPLIES.y} w={3.6} d={3} tone="macro" label="replies" active={replies.some((r) => r.state === 'focus')} />
       <IsoPad x={CHECKS.x} y={CHECKS.y} w={3.6} d={4.6} tone="stack" label="checks" active={checks.some((c) => c.state === 'focus')} />
       <IsoPad x={RESULT.x} y={RESULT.y} w={3.6} d={4.2} tone="micro" label="result" active={result.length > 0} />
 
@@ -85,8 +85,8 @@ export function Scene({ step }: { step: Step }) {
       {replies.map((r, i) => (
         <IsoBlock
           key={r.id}
-          at={{ x: REPLIES.x + 0.15 + (i % 2) * 1.7, y: REPLIES.y + 0.3 + Math.floor(i / 2) * 0.9, z: 0 }}
-          w={1.55}
+          at={{ x: REPLIES.x + 0.15 + (i % 2) * 1.75, y: REPLIES.y + 0.3 + Math.floor(i / 2) * 0.9, z: 0 }}
+          w={1.65}
           d={0.6}
           h={r.state === 'bad' ? 0.3 : 0.2}
           tone={TONE[r.state]}

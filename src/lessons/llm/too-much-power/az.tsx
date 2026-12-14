@@ -35,7 +35,7 @@ export const steps: StepCopy = [
       'Scope-lu delete_file /drafts/-dan kənar hər path-i rədd edir və bunu tool_result-da deyir. Model eyni üç silməni istədi; yalnız draft-lar getdi.',
   },
   {
-    title: 'Scope niyyət deyil',
+    title: 'Scope niyyəti bilmir',
     caption:
       'Scope sərt limitdir, amma onun içində tool yenə hər şeyi silir. /drafts/-da hələ lazım olan draft da gedərdi. Geri qaytarıla bilməyən işlərə bir insan “hə” deməlidir.',
   },
@@ -130,7 +130,7 @@ export function ArticleAz() {
             konkret et.
           </Trap>
           <Trap title="Console nə göstərir">
-            Model simulyasiyadır: “old drafts”-ı “içində old olan hər path” kimi oxuyan bir qayda, disk isə yaddaşdakı
+            Model təqliddir: “old drafts”-ı “içində old olan hər path” kimi oxuyan bir qayda, disk isə yaddaşdakı
             Set-dir. Təsdiq edən insan bir sətirlik funksiyadır. <Code>@anthropic-ai/sdk</Code> ilə hər raund{' '}
             <LessonLink course="llm" slug="tool-loop">tool çağırma dövrü</LessonLink> dərsindəki loop-da{' '}
             <Code>client.messages.create(&#123; model: 'claude-opus-5-5', max_tokens, tools, messages &#125;)</Code>-dır;

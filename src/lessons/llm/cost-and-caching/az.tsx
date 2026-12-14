@@ -12,7 +12,7 @@ export const steps: StepCopy = [
   {
     title: 'Hər token-in qiyməti var',
     caption:
-      'API növünə görə token başına pul alır: input, output və iki cache növü. Bu qiymətlər uydurmadır, amma real qiymətlərə bənzəyir: output input-dan 5× baha, cache write 1.25×, cache read 0.1×.',
+      'API növünə görə token başına pul alır: input, output və iki cache növü. Bu qiymətlər şərtidir, amma real qiymətlərə bənzəyir: output input-dan 5× baha, cache write 1.25×, cache read 0.1×.',
   },
   {
     title: 'Hər request-də bir təlimat kitabçası',
@@ -136,7 +136,7 @@ export function ArticleAz() {
             <LessonLink course="conc" slug="retries-backoff">retry və backoff</LessonLink> dərsinə bax.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunədəki API simulyasiyadır: token-i JSON-un dörd simvolu kimi sayır, yuxarıda elan olunmuş uydurma
+            Nümunədəki API təqliddir: token-i JSON-un dörd simvolu kimi sayır, yuxarıda elan olunmuş şərti
             qiymətləri işlədir və dəqiq serialize olunmuş prefix-i cache-ləyir; model həmişə 100 token-lə cavab verir.
             usage sahələrinin adları realdır. <Code>@anthropic-ai/sdk</Code> ilə real çağırış belədir:{' '}
             <Code>
@@ -155,7 +155,7 @@ export function ArticleAz() {
             question="Hər write və ya read-in daha beş dəqiqə canlı saxladığı 5 dəqiqəlik cache. Bir istifadəçi bu dəqiqələrdə request göndərir. Hansılar write, hansılar read-dir?"
             code={quizzes[0].code}
             answer={quizzes[0].answer}
-            explanation="0-cı dəqiqə yazır. 2 və 4 oxuyur, hər read bitmə vaxtını 9-a çəkir. 11-ci dəqiqə ondan sonradır: write. 13 oxuyur. 30 xeyli sonradır: write. Partlayışlarla gələn trafik yaxşı cache-lənir; on dəqiqədə bir request isə heç vaxt oxumur."
+            explanation="0-cı dəqiqə yazır. 2 və 4 oxuyur, hər read bitmə vaxtını 9-a çəkir. 11-ci dəqiqə ondan sonradır: write. 13 oxuyur. 30 xeyli sonradır: write. Sıx dalğalarla gələn trafik yaxşı cache-lənir; on dəqiqədə bir request isə heç vaxt oxumur."
           />
           <Quiz
             filename="predict.js"

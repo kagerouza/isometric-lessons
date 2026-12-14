@@ -15,7 +15,7 @@ export const steps: StepCopy = [
       'Modeldən {"total": number, "status": "paid" və ya "due"} istənib. Cavabların çoxu buna uyğundur. Bu altısı real log-ları dolduran növlərdir: təmiz, string kimi "42", fence-li, çatışmayan field, səhv hərf ölçüsü, yarıda kəsilmiş.',
   },
   {
-    title: 'Sadəlövh yol: parse et və işlət',
+    title: 'Sadə yol: parse et və işlət',
     caption:
       'JSON.parse(text).total, düz cəmə. 0-cı cavab üçün işləyir: cəm 42-dir. Belə kod hər demo-dan keçir, çünki demo-dakı cavab təmiz olanıdır.',
   },
@@ -32,7 +32,7 @@ export const steps: StepCopy = [
   {
     title: 'Səssizcə səhv: 4242undefined5',
     caption:
-      'Çatışmayan total undefined sözünü əlavə edir, "Paid" keçir, çünki status-u heç kim yoxlamır, kəsilmiş cavab isə throw edir. İki crash şanslı hissə idi: cəm heç bir xətasız zibildir.',
+      'Çatışmayan total undefined sözünü əlavə edir, "Paid" keçir, çünki status-u heç kim yoxlamır, kəsilmiş cavab isə throw edir. İki crash şanslı hissə idi: cəm heç bir xəta vermədən yanlışdır.',
   },
   {
     title: 'Əvvəlcə: niyə dayandı?',
@@ -57,7 +57,7 @@ export const steps: StepCopy = [
   {
     title: 'Bir dəfə, xəta ilə retry et',
     caption:
-      'Rədd edilən hər cavab xəta mesajı ilə bir dəfə geri gedir və saxta model təmiz cavab verir. Dövrdə yox, bir dəfə retry et və yenə fail olanı log et. 97 hər həddi yoxlanmış cəmdir.',
+      'Rədd edilən hər cavab xəta mesajı ilə bir dəfə geri gedir və saxta model təmiz cavab verir. Dövrdə yox, bir dəfə retry et və yenə fail olanı log et. 97 elə cəmdir ki, hər toplananı yoxlanıb.',
   },
 ]
 
@@ -79,7 +79,7 @@ export function ArticleAz() {
           Cavaba sisteminin xaricindən gələn istənilən input kimi yanaş: kodun yoxlayana qədər o <Term>untrusted</Term>-dir.
         </p>
         <KeyList>
-          <KeyItem swatch="bg-webapi" name="Sadəlövh istifadə səssiz sınır">
+          <KeyItem swatch="bg-webapi" name="Yoxlamasız istifadə səssiz sınır">
             <Code>JSON.parse(text).total</Code> mətndə və kəsilmiş JSON-da throw edir, bu da yaxşı haldır. Daha pisi:{' '}
             <Code>42 + "42"</Code> <Code>"4242"</Code>-dir, çatışmayan field <Code>undefined</Code>-dır və heç nə throw
             etmir.
@@ -132,7 +132,7 @@ export function ArticleAz() {
             qədər data-dır.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunədəki model simulyasiyadır: altı hazır cavab cədvəli və retry-da təmiz cavab, ona görə output hər dəfə
+            Nümunədəki model təqliddir: altı hazır cavab cədvəli və retry-da təmiz cavab, ona görə output hər dəfə
             eynidir. <Code>@anthropic-ai/sdk</Code> ilə real çağırış belədir:{' '}
             <Code>
               client.messages.create(&#123; model: 'claude-opus-5-5', max_tokens: 1024, messages, output_config: &#123;

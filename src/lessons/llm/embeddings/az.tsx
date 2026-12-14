@@ -42,7 +42,7 @@ export const steps: StepCopy = [
   {
     title: 'Demək olar bərabər',
     caption:
-      '"Late parcel delivery, money?" üçün lost 0.91, tracking 0.90 alır. Bu qədər kiçik fərq hökm yox, səs-küydür. Modelə yalnız birincini yox, ilk bir neçəsini ver ki, özü oxusun.',
+      '"Late parcel delivery, money?" üçün lost 0.91, tracking 0.90 alır. Bu qədər kiçik fərq hökm yox, təsadüfdür. Modelə yalnız birincini yox, ilk bir neçəsini ver ki, özü oxusun.',
   },
   {
     title: 'Query üçün yeni model',
@@ -50,14 +50,14 @@ export const steps: StepCopy = [
       'Kimsə query-lər üçün modeli yeniləyir, saxlanmış vector-ları isə saxlayır. v2 də dörd rəqəm qaytarır, ona görə heç nə xəta atmır. Sadəcə mövqelər başqa şey bildirir: pul indi üçüncü rəqəmdir.',
   },
   {
-    title: 'İnamlı cəfəngiyat',
+    title: 'İnamlı, amma mənasız',
     caption:
       'Ödəniş sualı indi password məqaləsinə mükəmməl 1.00 ilə uyğun gəlir. İki modelin, ya da bir modelin iki versiyasının vector-ları fərqli fəzalarda yaşayır: onları müqayisə etmək məna yox, rəqəm verir.',
   },
   {
     title: 'Modeli vector-larla birlikdə saxla',
     caption:
-      'Düzəliş uçotdur. Hər vector-un yanında modelin adını saxla, fərqli modellər arasında müqayisədən imtina et və model dəyişəndə bütün məqalələri yenidən embed et. Hər iki tərəfdə eyni model, 40-cı sətirdəki kimi.',
+      'Düzəliş sadə qeyd aparmaqdır. Hər vector-un yanında modelin adını saxla, fərqli modellər arasında müqayisədən imtina et və model dəyişəndə bütün məqalələri yenidən embed et. Hər iki tərəfdə eyni model, 40-cı sətirdəki kimi.',
   },
 ]
 
@@ -89,13 +89,13 @@ export function ArticleAz() {
             Sənədlər bir dəfə embed olunur və saxlanılır, adətən vector database-də və ya <Code>vector</Code> sütununda.
             Hər request-də yalnız query embed olunur.
           </KeyItem>
-          <KeyItem swatch="bg-stack" name="Bal nisbidir">
-            0.91-ə qarşı 0.90 bərabərlikdir. Bal namizədləri sıralayır, “düzdür” demir. İlk bir neçəsini modelə ver ki,
+          <KeyItem swatch="bg-stack" name="Xal nisbidir">
+            0.91-ə qarşı 0.90 bərabərlikdir. Xal namizədləri sıralayır, “düzdür” demir. İlk bir neçəsini modelə ver ki,
             oxusun.
           </KeyItem>
           <KeyItem swatch="bg-webapi" name="Hər fəzaya bir model">
             Vector yalnız eyni modelin və versiyanın vector-ları yanında məna daşıyır. Qarışdırsan, rəqəmlər yenə çıxır,
-            heç bir xəta olmadan, və cəfəngiyatı birinci sıralayır.
+            heç bir xəta olmadan, və mənasız nəticəni birinci sıralayır.
           </KeyItem>
           <KeyItem swatch="bg-neutral" name="Tapılmayıb">
             Kəsimdən aşağı qalan heç vaxt modelə çatmır. Cavab orada olsa belə, model ondan istifadə edə bilməz.
@@ -109,8 +109,8 @@ export function ArticleAz() {
             'Sənədləri və query-ləri eyni model və versiya ilə embed et. Hər vector-un yanında modelin adını saxla və fərqli modellər arasında müqayisədən imtina et.',
             'Embedding modelini dəyişəndə hər şeyi yenidən embed et. Yarımçıq yeniləmə yoxdur.',
             'Cosine similarity işlət, və ya dot product-u yalnız uzunluğu 1-ə normalize etdiyin vector-larda işlət (çox provider onları normalize olunmuş qaytarır: güman etmə, yoxla).',
-            'Birincini yox, ilk bir neçəsini götür. Demək olar bərabər nəticələr tez-tez olur və onların arasındakı sıra səs-küydür.',
-            'Keyword search-ü də saxla. Dəqiq id-lər, xəta kodları və məhsul adları embedding-lərin ən zəif yeridir; çox sistem iki balı birləşdirir (hybrid search).',
+            'Birincini yox, ilk bir neçəsini götür. Demək olar bərabər nəticələr tez-tez olur və onların arasındakı sıra təsadüfidir.',
+            'Keyword search-ü də saxla. Dəqiq id-lər, xəta kodları və məhsul adları embedding-lərin ən zəif yeridir; çox sistem iki xalı birləşdirir (hybrid search).',
             'Boş query-lərdən qorun: tam sıfır vector NaN verir, NaN isə sort-u sındırır.',
           ]}
         />
@@ -133,7 +133,7 @@ export function ArticleAz() {
             tapır; qərarı onları oxuyan model və ya kodundakı yoxlama verir.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunədəki embedding modeli simulyasiyadır: o, əl ilə seçilmiş dörd konsepsiya oxunda tanıdığı sözləri sayır,
+            Nümunədəki embedding modeli təqliddir: o, əl ilə seçilmiş dörd konsepsiya oxunda tanıdığı sözləri sayır,
             ona görə output hər dəfə eynidir. Real modellər adı olmayan təxminən min ox öyrənir. Cosine similarity və
             sıralama real koddur. Anthropic-in embedding endpoint-i yoxdur, ona görə Claude işlədən tətbiq vector-lar üçün
             ayrı embedding provider-ini çağırır, sonra tapılan mətni <Code>@anthropic-ai/sdk</Code> ilə Claude-a göndərir:{' '}
@@ -163,7 +163,7 @@ export function ArticleAz() {
             question="Hər cüt üçün, o cümlədən modelin tanıdığı heç bir söz olmayan query üçün cosine similarity nə çap edir?"
             code={quizzes[2].code}
             answer={quizzes[2].answer}
-            explanation="[2, 4] ikiqat [1, 2]-dir: eyni istiqamət, 1.00. Perpendikulyar vector-lar 0.00, əks olanlar -1.00 verir. Tam sıfır vector-un uzunluğu 0-dır, ona görə bölmə 0 / 0, yəni NaN olur, NaN balları müqayisə edən sort isə nəticələri təsadüfi sıraya qoyur. Sıralamadan əvvəl bunu yoxla."
+            explanation="[2, 4] ikiqat [1, 2]-dir: eyni istiqamət, 1.00. Perpendikulyar vector-lar 0.00, əks olanlar -1.00 verir. Tam sıfır vector-un uzunluğu 0-dır, ona görə bölmə 0 / 0, yəni NaN olur, NaN xalları müqayisə edən sort isə nəticələri təsadüfi sıraya qoyur. Sıralamadan əvvəl bunu yoxla."
           />
         </div>
       </Section>

@@ -8,8 +8,8 @@ import { CourseMenus } from './CourseMenu'
 export function Layout() {
   const t = useT()
   const { pathname } = useLocation()
-  // The practice pages (paths, gym, concepts) belong to no course.
-  const practice = /^(\/az)?\/(paths|gym|concepts)(\/|$)/.test(pathname)
+  // The practice pages (paths, gym, concepts) and the front page listing every course.
+  const practice = /^(\/az)?\/(paths|gym|concepts)(\/|$)/.test(pathname) || /^(\/az)?\/?$/.test(pathname)
   const course = courseFromPath(pathname)
   const suffix = practice ? '' : courseInfo[course].suffix
   return (
@@ -40,12 +40,14 @@ export function Layout() {
           </LangLink>
           <nav aria-label={t(ui.navMain)} className="ml-auto flex items-center gap-1 sm:gap-3">
             <CourseMenus course={practice ? null : course} />
-            <LangLink
-              to={coursePath(course, '/?section=lessons')}
-              className="hidden h-11 items-center px-2 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex"
-            >
-              {t(ui.navLessons)}
-            </LangLink>
+            {!practice && (
+              <LangLink
+                to={coursePath(course, '/?section=lessons')}
+                className="hidden h-11 items-center px-2 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex"
+              >
+                {t(ui.navLessons)}
+              </LangLink>
+            )}
           </nav>
           <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             <Search />

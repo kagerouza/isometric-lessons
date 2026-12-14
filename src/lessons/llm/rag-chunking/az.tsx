@@ -20,9 +20,9 @@ export const steps: StepCopy = [
       'Retrieval chunk-larla işləyir, ona görə sənəd əvvəlcə kəsilir. Hər 13 söz sadə və kordur: chunk 1 "Laptops can be returned within" ilə bitir, chunk 2 isə sadəcə "14 days."-dir.',
   },
   {
-    title: 'Hər chunk-a bal ver',
+    title: 'Hər chunk-a xal ver',
     caption:
-      'Hər chunk sualla müqayisə olunub bal alır. Burada ortaq sözlər sayılır; production-da isə əvvəlki dərsdəki kimi embedding-lər arasındakı cosine. Chunk 2 yalnız "14 days" deyir, ona görə 1 bal alır.',
+      'Hər chunk sualla müqayisə olunub xal alır. Burada ortaq sözlər sayılır; production-da isə əvvəlki dərsdəki kimi embedding-lər arasındakı cosine. Chunk 2 yalnız "14 days" deyir, ona görə 1 xal alır.',
   },
   {
     title: 'Ən yaxşı ikisini saxla',
@@ -32,7 +32,7 @@ export const steps: StepCopy = [
   {
     title: 'Rahat və səhv',
     caption:
-      'Model ona veriləni oxuyur. Gün sayı olan yeganə sətir "Most items can be returned within 30 days"-dir, ona görə 30 days cavabını verir. Pipeline-da heç nə səs-küylə fail olmadı.',
+      'Model ona veriləni oxuyur. Gün sayı olan yeganə sətir "Most items can be returned within 30 days"-dir, ona görə 30 days cavabını verir. Pipeline-da heç nə açıq-aşkar fail olmadı.',
   },
   {
     title: 'Əvəzində heading-lərdən kəs',
@@ -42,7 +42,7 @@ export const steps: StepCopy = [
   {
     title: 'k = 1 azdır',
     caption:
-      'FAQ heading-i sualın öz sözlərini təkrarlayır, ona görə laptop qaydasının 3 balına qarşı 4 bal alır və yeganə yeri tutur. Onda rəqəmli sətir yoxdur: model "I don\'t know" deyir.',
+      'FAQ heading-i sualın öz sözlərini təkrarlayır, ona görə laptop qaydasının 3 xalına qarşı 4 xal alır və yeganə yeri tutur. Onda rəqəmli sətir yoxdur: model "I don\'t know" deyir.',
   },
   {
     title: 'k = 2: düzgün chunk gəlir',
@@ -84,7 +84,7 @@ export function ArticleAz() {
         <KeyList>
           <KeyItem swatch="bg-webapi" name="Səhv yerdən kəsmək">
             Hər 13 sözdən böl, “Laptops can be returned within” bir chunk-ı bitirir, “14 days.” isə ayrıca chunk olur.
-            Rəqəm mövzusunu itirib, aşağı bal alır və heç vaxt tapılmır.
+            Rəqəm mövzusunu itirib, aşağı xal alır və heç vaxt tapılmır.
           </KeyItem>
           <KeyItem swatch="bg-micro" name="Struktura görə kəsmək">
             Heading-lərdən böl, hər qayda bütöv qalır, heading-i də üstündə. Suala cavab verən chunk həm də suala uyğun
@@ -119,7 +119,7 @@ export function ArticleAz() {
 
       <Section title="Bilməyə dəyən tələlər">
         <Traps>
-          <Trap title="Heading-lər səs-küy kimi görünür">
+          <Trap title="Heading-lər artıq yük kimi görünür">
             Token qənaəti üçün heading-ləri silmək ikisi də “Returns: within N days.” deyən iki chunk qoyur. Retrieval artıq
             telefonu laptop-dan ayıra bilmir (quiz 2). Heading-lər ucuzdur və mövzunu daşıyır.
           </Trap>
@@ -132,7 +132,7 @@ export function ArticleAz() {
             addımı aid olduğu şeydən ayırır. Onları bir vahid kimi saxla və ya başlığı hər chunk-da təkrarla.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunədəki model simulyasiyadır: o, tapılan sətirlərdən suala ən çox uyğun gələn və gün sayı olanı oxuyur, ona
+            Nümunədəki model təqliddir: o, tapılan sətirlərdən suala ən çox uyğun gələn və gün sayı olanı oxuyur, ona
             görə output hər dəfə eynidir. Nümunə qısa qalsın deyə retrieval embedding-ləri müqayisə etmək əvəzinə ortaq
             sözləri sayır; chunking fail-ləri hər iki halda eynidir. Real tətbiq tapılan chunk-ları prompt-a qoyur və
             modeli <Code>@anthropic-ai/sdk</Code> ilə çağırır:{' '}
@@ -153,7 +153,7 @@ export function ArticleAz() {
           />
           <Quiz
             filename="predict.js"
-            question="Bu pull request-i approve edərdinmi? O, token qənaəti üçün retrieval-dan əvvəl chunk-lardan heading sətirlərini silir. Chunk-lar hansı balı alır və model laptop haqqında nə cavab verir?"
+            question="Bu pull request-i approve edərdinmi? O, token qənaəti üçün retrieval-dan əvvəl chunk-lardan heading sətirlərini silir. Chunk-lar hansı xalı alır və model laptop haqqında nə cavab verir?"
             code={quizzes[1].code}
             answer={quizzes[1].answer}
             explanation="Xeyr. “# Laptops” olmadan hər iki chunk sualla yalnız “returns” və “days” sözlərini bölüşür, ona görə hər ikisi 2 alır. Bərabərlikdə birinci chunk, yəni telefon qaydası qalib gəlir və model laptop üçün 30 days cavabını verir. Heading-ləri chunk-ları ilə birlikdə saxla."

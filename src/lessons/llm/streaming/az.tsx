@@ -50,9 +50,9 @@ export const steps: StepCopy = [
       'Şəbəkədə stream byte-lardır. "ş" UTF-8-də iki byte-dır, C5 9F, burada kəsik onların arasına düşür: birinci chunk yarım hərflə bitir.',
   },
   {
-    title: 'Hər chunk-ı ayrıca decode et: zibil',
+    title: 'Hər chunk-ı ayrıca decode et: xarab mətn',
     caption:
-      'naive += p hər chunk-ı təkbaşına string-ə çevirir. Yarım hərf decode oluna bilmir, ona görə hər yarı əvəzləmə simvoluna çevrilir: "Sifari�� hazırdır". Xəta yoxdur, sadəcə xarab mətn.',
+      'naive += p hər chunk-ı təkbaşına string-ə çevirir. Yarım hərf decode oluna bilmir, ona görə hər yarı � simvoluna çevrilir: "Sifari�� hazırdır". Xəta yoxdur, sadəcə xarab mətn.',
   },
   {
     title: 'stream: true ilə TextDecoder',
@@ -128,7 +128,7 @@ export function ArticleAz() {
             <LessonLink course="conc" slug="timeouts">timeout-lar</LessonLink>.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunədəki model simulyasiyadır: hazır chunk-lar üzərində saxta saatlı async generator, ona görə vaxtlar
+            Nümunədəki model təqliddir: hazır chunk-lar üzərində saxta saatlı async generator, ona görə vaxtlar
             təsviri xarakter daşıyır və hər dəfə eynidir. <Code>@anthropic-ai/sdk</Code> ilə real stream:{' '}
             <Code>
               const stream = client.messages.stream(&#123; model: 'claude-opus-5-5', max_tokens: 1024, messages &#125;)
@@ -161,7 +161,7 @@ export function ArticleAz() {
             question="şəkər 5 hərf və 8 byte-dır, hər chunk-da 3 byte göndərilir. Neçə chunk var, hər decode olunmuş string nə uzunluqdadır və TextDecoder versiyası düzdürmü?"
             code={quizzes[2].code}
             answer={quizzes[2].answer}
-            explanation="3-lük chunk-larla 8 byte 3 chunk edir. Hər chunk-ı ayrıca decode etmək hər yarım hərfi əvəzləmə simvoluna çevirir: 7 simvol zibil. Streaming decoder ə-nin birinci byte-ını növbəti chunk onu tamamlayana qədər saxlayır, ona görə dəqiq şəkər qurur, 5 simvol."
+            explanation="3-lük chunk-larla 8 byte 3 chunk edir. Hər chunk-ı ayrıca decode etmək hər yarım hərfi � simvoluna çevirir: 7 xarab simvol. Streaming decoder ə-nin birinci byte-ını növbəti chunk onu tamamlayana qədər saxlayır, ona görə dəqiq şəkər qurur, 5 simvol."
           />
         </div>
       </Section>

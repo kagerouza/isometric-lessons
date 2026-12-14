@@ -1,56 +1,106 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { courseInfo, coursePath, type CourseId } from '../courses'
+import { COURSE_GROUPS, courseInfo, coursePath, type CourseId } from '../courses'
 import { localePath, useLang, useT } from '../i18n'
-import { lessons, tracks, type LessonMeta } from '../lessons/registry'
+import { lessons, tracks } from '../lessons/registry'
+import { concepts } from '../learn/concepts'
+import { paths } from '../learn/paths'
+
+type T = { en: string; az: string }
+type Lang = 'en' | 'az'
 
 const copy = {
-  open: { en: 'Search lessons', az: 'Dərslərdə axtar' },
+  open: { en: 'Search lessons, paths and ideas', az: 'Dərslərdə, yollarda və ideyalarda axtar' },
   close: { en: 'Close search', az: 'Axtarışı bağla' },
-  placeholder: { en: 'Search lessons…', az: 'Dərslərdə axtar…' },
-  none: { en: 'No lesson matches.', az: 'Uyğun dərs yoxdur.' },
+  placeholder: { en: 'Search…', az: 'Axtar…' },
+  none: { en: 'Nothing matches.', az: 'Uyğun nəticə yoxdur.' },
   results: { en: 'results', az: 'nəticə' },
+  scope: { en: 'Search in', az: 'Harada' },
+  all: { en: 'Everything', az: 'Hər yerdə' },
+  practice: { en: 'Paths and ideas', az: 'Yollar və ideyalar' },
+  path: { en: 'Path', az: 'Yol' },
+  concept: { en: 'Idea across courses', az: 'Kurslararası ideya' },
+  lessonsN: { en: 'lessons', az: 'dərs' },
 }
 
+/** Where to look: one course, the paths and concepts ('practice'), or everything. */
+type Scope = CourseId | 'practice' | 'all'
+
 interface Entry {
-  lesson: LessonMeta
-  course: CourseId
-  /** Lowercased English and Azerbaijani title, summary and topic, plus the course name. */
+  key: string
+  scope: CourseId | 'practice'
+  /** App path without the language prefix. */
+  to: string
+  title: T
+  /** The grey line under the title. */
+  sub: (lang: Lang) => string
+  /** Lowercased English and Azerbaijani text to match. */
   text: string
-  title: string
+  /** Lowercased titles in both languages, for ranking. */
+  titles: string
 }
 
 const courseOfTrack = new Map(tracks.map((t) => [t.id, t.course]))
 const low = (s: string) => s.toLocaleLowerCase('en')
-const index: Entry[] = lessons.flatMap((l) => {
+const pick = (x: T, lang: Lang) => (lang === 'az' ? x.az : x.en)
+const join = (parts: (string | undefined)[]) => low(parts.filter(Boolean).join(' \n '))
+
+const lessonEntries: Entry[] = lessons.flatMap((l) => {
   const course = courseOfTrack.get(l.track)
   if (!course || !l.Component) return []
-  const parts = [l.title, l.summary, l.topic, l.az?.title, l.az?.summary, l.az?.topic, courseInfo[course].label]
   return [
     {
-      lesson: l,
-      course,
-      text: low(parts.filter(Boolean).join(' \n ')),
-      title: low(`${l.title} ${l.az?.title ?? ''}`),
+      key: `${course}/${l.slug}`,
+      scope: course,
+      to: coursePath(course, `/lessons/${l.slug}`),
+      title: { en: l.title, az: l.az?.title ?? l.title },
+      sub: (lang: Lang) => `${courseInfo[course].label} · ${(lang === 'az' && l.az?.topic) || l.topic}`,
+      text: join([l.title, l.summary, l.topic, l.az?.title, l.az?.summary, l.az?.topic, courseInfo[course].label]),
+      titles: join([l.title, l.az?.title]),
     },
   ]
 })
 
-/** Every word must appear somewhere; title hits rank first, then the order of the courses. */
-function find(query: string) {
+const practiceEntries: Entry[] = [
+  ...paths.map((p) => ({
+    key: `path/${p.id}`,
+    scope: 'practice' as const,
+    to: `/paths/${p.id}`,
+    title: p.title,
+    sub: (lang: Lang) => `${pick(copy.path, lang)} · ${p.lessons.length} ${pick(copy.lessonsN, lang)}`,
+    text: join([p.title.en, p.title.az, p.blurb.en, p.blurb.az, 'path yol']),
+    titles: join([p.title.en, p.title.az]),
+  })),
+  ...concepts.map((c) => ({
+    key: `concept/${c.id}`,
+    scope: 'practice' as const,
+    to: `/concepts/${c.id}`,
+    title: c.title,
+    sub: (lang: Lang) => pick(copy.concept, lang),
+    text: join([c.title.en, c.title.az, c.idea.en, c.idea.az, c.takeaway.en, c.takeaway.az]),
+    titles: join([c.title.en, c.title.az]),
+  })),
+]
+
+// Paths and ideas first: on an equal score they rank above lessons.
+const index: Entry[] = [...practiceEntries, ...lessonEntries]
+
+/** Every word must appear somewhere; title hits rank first, then index order. */
+function find(query: string, scope: Scope) {
   const words = low(query).split(/\s+/).filter(Boolean)
   if (!words.length) return []
   return index
-    .filter((e) => words.every((w) => e.text.includes(w)))
-    .map((e, i) => ({ e, score: words.filter((w) => e.title.includes(w)).length * 1000 - i }))
+    .filter((e) => (scope === 'all' || e.scope === scope) && words.every((w) => e.text.includes(w)))
+    .map((e, i) => ({ e, score: words.filter((w) => e.titles.includes(w)).length * 1000 - i }))
     .sort((a, b) => b.score - a.score)
     .slice(0, 8)
     .map((r) => r.e)
 }
 
 /**
- * Navbar search over every built lesson's title, summary and topic in both languages. The magnifier (or "/" or
+ * Navbar search over every built lesson's title, summary and topic, the learning paths and the cross-course ideas,
+ * in both languages; a select above the results narrows it to one course, or to paths and ideas. The magnifier (or "/" or
  * Ctrl/⌘+K) opens a field in its place; results drop down under it and Enter opens the highlighted one. From 2xl the
  * field sits inline and the menus make room; below that it slides out over them. Esc, × or a click outside closes it.
  */
@@ -62,7 +112,8 @@ export function Search() {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
-  const results = useMemo(() => find(query), [query])
+  const [scope, setScope] = useState<Scope>('all')
+  const results = useMemo(() => find(query, scope), [query, scope])
   const box = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const button = useRef<HTMLButtonElement>(null)
@@ -112,7 +163,7 @@ export function Search() {
     }
   }, [open])
 
-  const go = (e: Entry) => navigate(localePath(lang, coursePath(e.course, `/lessons/${e.lesson.slug}`)))
+  const go = (e: Entry) => navigate(localePath(lang, e.to))
   const showList = open && query.trim().length > 0
 
   return (
@@ -199,16 +250,39 @@ export function Search() {
       </AnimatePresence>
       {showList && (
         <div className="absolute right-0 top-[calc(100%+0.75rem)] z-40 w-[min(26rem,calc(100vw-1.5rem))] overflow-hidden rounded-[var(--radius-md)] border border-line bg-bg/95 shadow-2xl backdrop-blur max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.25rem] max-sm:w-auto">
+          <label className="flex items-center gap-2 border-b border-line px-3 py-2 text-xs text-muted">
+            {t(copy.scope)}
+            <select
+              value={scope}
+              onChange={(e) => {
+                setScope(e.target.value as Scope)
+                setActive(0)
+                input.current?.focus()
+              }}
+              className="h-9 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-bg px-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-stack"
+            >
+              <option value="all">{t(copy.all)}</option>
+              <option value="practice">{t(copy.practice)}</option>
+              {COURSE_GROUPS.map((g) => (
+                <optgroup key={g.id} label={t(g.title)}>
+                  {(g.courses as readonly CourseId[]).map((c) => (
+                    <option key={c} value={c}>
+                      {courseInfo[c].label}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
           <p className="sr-only" aria-live="polite">
             {results.length} {t(copy.results)}
           </p>
           {results.length ? (
             <ul id={listId} role="listbox" aria-label={t(copy.open)} className="max-h-[70vh] overflow-y-auto p-1.5">
               {results.map((r, i) => {
-                const az = lang === 'az'
                 return (
                   <li
-                    key={`${r.course}/${r.lesson.slug}`}
+                    key={r.key}
                     id={`${listId}-${i}`}
                     role="option"
                     aria-selected={i === active}
@@ -220,10 +294,10 @@ export function Search() {
                     }`}
                   >
                     <span className="block text-sm font-medium text-ink">
-                      {(az && r.lesson.az?.title) || r.lesson.title}
+                      {pick(r.title, lang)}
                     </span>
                     <span className="mt-0.5 block truncate font-mono text-xs text-muted">
-                      {courseInfo[r.course].label} · {(az && r.lesson.az?.topic) || r.lesson.topic}
+                      {r.sub(lang)}
                     </span>
                   </li>
                 )

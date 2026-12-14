@@ -10,8 +10,8 @@ const STEP_MS = 2200
  * Play / pause / step through a fixed number of steps.
  * Keyboard: ← → step, space toggles play, Home resets (ignored while typing in a field).
  */
-export function useStepper(count: number) {
-  const [index, setIndex] = useState(0)
+export function useStepper(count: number, start = 0) {
+  const [index, setIndex] = useState(() => Math.min(Math.max(start, 0), Math.max(count - 1, 0)))
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState<Speed>(1)
 

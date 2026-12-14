@@ -41,8 +41,8 @@ export const PRACTICE = [
     label: { en: 'Review gym', az: 'Review gym' },
     meta: { en: '5 a day', az: 'gündə 5' },
     blurb: {
-      en: 'Five "would you approve this?" reviews a day from every course, coming back until they stick.',
-      az: 'Hər kursdan gündə beş "bunu approve edərdinmi?" review-u, yadda qalana qədər geri qayıdır.',
+      en: 'Five questions a day from every lesson, reviews and predictions, coming back until they stick.',
+      az: 'Hər dərsdən gündə beş sual, review-lar və təxminlər, yadda qalana qədər geri qayıdır.',
     },
   },
   {
@@ -93,7 +93,7 @@ export function CourseMenus({ course }: { course: CourseId | null }) {
       current: bare === p.to || bare.startsWith(p.to + '/'),
     })),
   }
-  const here = practice.links.find((l) => l.current)?.label ?? (course ? courseInfo[course].label : '')
+  const here = practice.links.find((l) => l.current)?.label ?? (course ? courseInfo[course].label : t(ui.navCourses))
   return (
     <>
       <div className="flex items-center gap-1.5 xl:hidden">

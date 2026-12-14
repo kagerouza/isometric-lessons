@@ -137,7 +137,7 @@ export function ArticleAz() {
             case-ləri saxla və yeni real case-lər əlavə etməyə davam et.
           </Trap>
           <Trap title="Console nə göstərir">
-            Model simulyasiyadır: prompt-un qaydalarını yuxarıdan aşağı oxuyur və birinci uyğunluğu götürür, ona görə
+            Model təqliddir: prompt-un qaydalarını yuxarıdan aşağı oxuyur və birinci uyğunluğu götürür, ona görə
             yuxarıdakı sətrin təsirini görmək asandır. Real modellər daha az proqnozlaşdırılandır, eval da məhz buna görə
             var. Set, grader və runner real koddur; <Code>@anthropic-ai/sdk</Code> ilə runner hər case üçün{' '}
             <Code>

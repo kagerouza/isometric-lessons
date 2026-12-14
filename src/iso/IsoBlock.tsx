@@ -60,6 +60,10 @@ export function IsoBlock({ at, w, d, h, tone, label, labelOn = 'front', enterFro
     { x: 0, y: d, z: 0 },
     { x: 0, y: d, z: h },
   ])
+  // A label that would run past the face shrinks to fit (JetBrains Mono advances 0.6 em, plus a margin; one x unit is ~35.8 px
+  // along the face), never below 9 px. Scenes should still size plates for their labels; this catches the stragglers.
+  const room = (w - 0.2) * 35.78 - 3
+  const fontSize = label ? Math.max(9, Math.min(11.5, room / ([...label].length * 0.62))) : 11.5
   const labelAt = labelOn === 'top' ? toIso({ x: 0.2, y: d / 2, z: h }) : toIso({ x: 0.22, y: d, z: h / 2 })
 
   return (
@@ -90,7 +94,7 @@ export function IsoBlock({ at, w, d, h, tone, label, labelOn = 'front', enterFro
             transform={labelOn === 'top' ? FLOOR_TEXT_X : FACE_TEXT_X}
             fill={s.ink}
             fontFamily="var(--font-mono)"
-            fontSize={11.5}
+            fontSize={fontSize}
             fontWeight={600}
             dominantBaseline="central"
           >

@@ -50,7 +50,7 @@ export const steps: StepCopy = [
       'Dördüncü cəhd uğurludur və düzəldilmiş kod mətni oxumazdan əvvəl stop_reason-u oxuyur. "max_tokens" cavabın kəsildiyi deməkdir: uğurlu status, natamam cavab.',
   },
   {
-    title: 'Yenidən yox, yer istə',
+    title: 'Təkrar yox, daha çox yer ver',
     caption:
       'Eyni request-i yenidən göndərsən, eyni yerdən kəsiləcək. Düzəliş max_tokens-i 6-ya qaldırır və cavab stop_reason "end_turn" ilə bütöv gəlir.',
   },
@@ -132,7 +132,7 @@ export function ArticleAz() {
             çaşdırıcı syntax error atır. Əvvəl <Code>stop_reason</Code>-u yoxla, xəta nə baş verdiyini desin.
           </Trap>
           <Trap title="Console nə göstərir">
-            API simulyasiyadır: sabit ardıcıllıqla fail olur, sonra cavab verir, max_tokens çox kiçik olanda kəsilir
+            API təqliddir: sabit ardıcıllıqla fail olur, sonra cavab verir, max_tokens çox kiçik olanda kəsilir
             (burada bir söz bir token sayılır). Vaxt fake clock-dur, ona görə 12 saniyə əslində keçmir, jitter isə seed-li
             generator-dan gəlir. <Code>@anthropic-ai/sdk</Code>-da retry qatı daxildir:{' '}
             <Code>new Anthropic(&#123; maxRetries: 2, timeout: 60_000 &#125;)</Code>, sonra{' '}
@@ -156,7 +156,7 @@ export function ArticleAz() {
             question="Bu pull request-i approve edərdinmi? Nəsə fail olsa bütün agent run-ı retry edir. Modelin ikinci çağırışı bir dəfə timeout olur. İstifadəçi nə görür və neçə email getdi?"
             code={quizzes[1].code}
             answer={quizzes[1].answer}
-            explanation="Xeyr. Birinci run email-i göndərdi, sonra model çağırışı timeout oldu. withRetry bütün run-ı istifadəçinin sualından yenidən başlatdı, model yenə send_email istədi və Ana faktura-nı iki dəfə aldı. Cavab qaydasında görünür. Yalnız fail olan model çağırışını history saxlanılmış halda retry et və send_email-ə idempotency key ver."
+            explanation="Xeyr. Birinci run email-i göndərdi, sonra model çağırışı timeout oldu. withRetry bütün run-ı istifadəçinin sualından yenidən başlatdı, model yenə send_email istədi və Ana hesab-fakturanı iki dəfə aldı. Cavab qaydasında görünür. Yalnız fail olan model çağırışını history saxlanılmış halda retry et və send_email-ə idempotency key ver."
           />
           <Quiz
             filename="predict.js"

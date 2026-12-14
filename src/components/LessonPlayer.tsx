@@ -1,5 +1,5 @@
 import { MotionConfig } from 'motion/react'
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
 import { useStepper } from '../iso'
@@ -12,6 +12,7 @@ import { lessonKey, markDone, readProgress, saveStep } from '../learn/progress'
 import { NextLessonLink } from './NextLesson'
 import { PhoneStepBar } from './PhoneStepBar'
 import { useSceneCrop } from './useSceneCrop'
+import { SceneZoom } from './SceneZoom'
 
 /** The fields every lesson step must have; lessons add their own zone state on top. */
 export interface BaseStep {
@@ -57,7 +58,14 @@ export function LessonPlayer<S extends BaseStep>({
   az,
   renderScene,
 }: LessonPlayerProps<S>) {
-  const stepper = useStepper(steps.length)
+  // A link can open a lesson at a step: #/lessons/x?step=6 (1-based). The address follows the step as you move,
+  // so copying it shares the step you are on.
+  const { pathname, search } = useLocation()
+  const [linked] = useState(() => {
+    const n = Number(new URLSearchParams(search).get('step'))
+    return Number.isInteger(n) && n > 1 && n <= steps.length ? n - 1 : 0
+  })
+  const stepper = useStepper(steps.length, linked)
   const step = steps[stepper.index]
   const lang = useLang()
   const t = useT()
@@ -72,7 +80,6 @@ export function LessonPlayer<S extends BaseStep>({
 
   // Finishing = reaching the last step after seeing most of them (at least 60%), so jumping straight to the end
   // on the step track doesn't count. Paths, course menus and lesson cards tick finished lessons.
-  const { pathname } = useLocation()
   const atEnd = stepper.index === steps.length - 1
   const slug = pathname.split('/').pop() ?? ''
   const activeCode = step.line ? code.split('\n')[step.line - 1]?.trim() : undefined
@@ -87,7 +94,7 @@ export function LessonPlayer<S extends BaseStep>({
   const [resumeAt, setResumeAt] = useState(() => {
     const p = readProgress()
     const at = p.at[key] ?? 0
-    return !p.done[key] && at > 0 && at < steps.length ? at : 0
+    return !linked && !p.done[key] && at > 0 && at < steps.length ? at : 0
   })
   useEffect(() => saveStep(key, stepper.index), [key, stepper.index])
   const resume = () => {
@@ -102,6 +109,16 @@ export function LessonPlayer<S extends BaseStep>({
   const player = useRef<HTMLElement>(null)
   const controls = useRef<HTMLDivElement>(null)
   const crop = useSceneCrop(probe, `${filename}:${steps.length}`)
+  const [zoomed, setZoomed] = useState(false)
+  const closeZoom = useCallback(() => setZoomed(false), [])
+  useEffect(() => {
+    if (linked) player.current?.scrollIntoView({ block: 'start' })
+  }, [linked])
+  useEffect(() => {
+    const [path] = window.location.hash.split('?')
+    const hash = stepper.index > 0 ? `${path}?step=${stepper.index + 1}` : path
+    if (hash !== window.location.hash) window.history.replaceState(window.history.state, '', hash)
+  }, [stepper.index])
   useLayoutEffect(() => {
     if (crop.box) frame.current?.querySelector('svg[viewBox]')?.setAttribute('viewBox', crop.box)
   })
@@ -126,6 +143,18 @@ export function LessonPlayer<S extends BaseStep>({
             </ul>
           )}
           <div ref={frame}>{renderScene(step, stepper.index)}</div>
+          {/* Phones: open the scene full screen. */}
+          <button
+            type="button"
+            onClick={() => setZoomed(true)}
+            aria-label={t(ui.sceneEnlarge)}
+            title={t(ui.sceneEnlarge)}
+            className="absolute bottom-2 right-2 inline-flex size-11 items-center justify-center rounded-[var(--radius-md)] border border-line bg-bg/80 text-muted backdrop-blur hover:text-ink lg:hidden"
+          >
+            <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}>
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
           {!crop.measured && (
             // Every step, drawn once without motion so the crop can be measured; removed right after.
             <div
@@ -182,6 +211,15 @@ export function LessonPlayer<S extends BaseStep>({
           </button>
         )}
         {atEnd && <NextLessonLink course={courseFromPath(pathname)} slug={slug} />}
+        <SceneZoom
+          open={zoomed}
+          onClose={closeZoom}
+          scene={renderScene(step, stepper.index)}
+          viewBox={crop.box}
+          heading={`${String(stepper.index + 1).padStart(2, '0')} · ${titles[stepper.index]}`}
+          caption={caption}
+          controls={<StepControls stepper={stepper} titles={titles} />}
+        />
       </div>
 
       {/* From lg up, code and console share one screen-high column: the code scrolls inside itself, the console stays whole. */}

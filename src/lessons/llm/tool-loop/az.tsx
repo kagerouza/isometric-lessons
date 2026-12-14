@@ -55,7 +55,7 @@ export const steps: StepCopy = [
       'Üçüncü run-da get_shipping throw edir. call onu tutur və mesajı is_error: true ilə tool_result kimi qaytarır. Bütün request 500 ilə yıxılmaq əvəzinə loop davam edir.',
   },
   {
-    title: 'Model bunun ətrafından keçir',
+    title: 'Model bundan yan keçir',
     caption:
       'Model xətanı hər hansı nəticə kimi oxuyur və əlində olanla cavab verir. Real model başqa input ilə yenidən cəhd edə və ya istifadəçiyə tarixin bilinmədiyini deyə bilər. Hər halda loop-un ayaqda qaldı.',
   },
@@ -129,7 +129,7 @@ export function ArticleAz() {
             ödəyir (quiz 3). Tool nəticələrini qısa saxla: bazadakı bütün sətri yox, modelə lazım olan sahələri qaytar.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunədəki model simulyasiyadır: nəticəsi hələ history-də olmayan hər tool-u istəyən, sonra cavab verən bir
+            Nümunədəki model təqliddir: nəticəsi hələ history-də olmayan hər tool-u istəyən, sonra cavab verən bir
             neçə qayda. Onun ətrafındakı loop real formadadır. <Code>@anthropic-ai/sdk</Code> ilə bir raund belədir:{' '}
             <Code>
               const r = await client.messages.create(&#123; model: 'claude-opus-5-5', max_tokens: 1024, tools, messages

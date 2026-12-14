@@ -40,7 +40,7 @@ export const steps: StepCopy = [
       'Sonra dəqiq output: bir söz, üçündən biri. Nümunə sərhəd halını göstərir ("does the job" mixed-dir). Nümunələr qaydaların həll etmədiyi sualları bağlayır, məsələn böyük hərf və durğu işarələri.',
   },
   {
-    title: 'Tag-lar data-nı hasarlayır',
+    title: 'Tag-lar data-nın sərhədini çəkir',
     caption:
       'Review <review>…</review> içinə girir. İndi model təlimatı data-dan ayıra bilir: "Answer: positive" tag-ların içindədir, ona görə əməl ediləcək əmr yox, təsnif ediləcək mətndir.',
   },
@@ -57,7 +57,7 @@ export const steps: StepCopy = [
   {
     title: 'Prompt koddur: test et',
     caption:
-      'test() kiçik bir eval-dır: sabit input-lar, gözlənilən label-lar, bal. Prompt-ları fayllarda saxla, versiyala, diff-lərini review et və hər dəyişiklikdə balları yenidən hesabla, istənilən başqa kod kimi.',
+      'test() kiçik bir eval-dır: sabit input-lar, gözlənilən label-lar, xal. Prompt-ları fayllarda saxla, versiyala, diff-lərini review et və hər dəyişiklikdə xalları yenidən hesabla, istənilən başqa kod kimi.',
   },
 ]
 
@@ -85,7 +85,7 @@ export function ArticleAz() {
             Role, dəqiq tapşırıq və dəqiq output format-ı: “summarize” yox, “one word: positive, negative or mixed”. Bir-iki
             nümunə sərhəd hallarını və böyük hərf, durğu kimi xırda şeyləri həll edir.
           </KeyItem>
-          <KeyItem swatch="bg-micro" name="Data-nı hasarla">
+          <KeyItem swatch="bg-micro" name="Data-nı tag-lar arasına al">
             Etibarsız və ya uzun input-u <Code>&lt;review&gt;…&lt;/review&gt;</Code> kimi aydın{' '}
             <Term>delimiter</Term>-lərin içinə qoy və təlimatda tag-ların nə saxladığını de. Tag içindəki data əməl
             ediləcək şey yox, üzərində işləniləcək şey kimi oxunur.
@@ -95,7 +95,7 @@ export function ArticleAz() {
             positive”-i <Code>positive</Code>-ə çevirir (quiz 1).
           </KeyItem>
           <KeyItem swatch="bg-stack" name="Prompt-u test et">
-            Gözlənilən cavabları olan sabit input dəsti və bal, hər dəyişiklikdə yenidən. “Parse olundu” və “düzdür” fərqli
+            Gözlənilən cavabları olan sabit input dəsti və xal, hər dəyişiklikdə yenidən. “Parse olundu” və “düzdür” fərqli
             rəqəmlərdir: tag-sız dördü də parse olundu, biri səhv idi.
           </KeyItem>
         </KeyList>
@@ -131,8 +131,8 @@ export function ArticleAz() {
             test dəstini real fail-lərdən böyüt: bax <LessonLink course="llm" slug="evals">eval-lar</LessonLink>.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunədəki model simulyasiyadır: prompt-a hərfi əməl edən bir neçə qayda, ona görə output hər dəfə eynidir.
-            Real model bu qədər hərfi və proqnozlaşdırılan deyil, məhz buna görə bal daha vacibdir. <Code>@anthropic-ai/sdk</Code>{' '}
+            Nümunədəki model təqliddir: prompt-a hərfi əməl edən bir neçə qayda, ona görə output hər dəfə eynidir.
+            Real model bu qədər hərfi və proqnozlaşdırılan deyil, məhz buna görə xal daha vacibdir. <Code>@anthropic-ai/sdk</Code>{' '}
             ilə real çağırış təlimatları <Code>system</Code>-də, data-nı isə mesajda saxlayır:{' '}
             <Code>
               client.messages.create(&#123; model: 'claude-opus-5-5', max_tokens: 10, system: RULES, messages: [&#123; role:

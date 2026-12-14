@@ -10,44 +10,44 @@ import { quizzes } from './quizzes'
 
 export const steps: StepCopy = [
   {
-    title: 'Hər söz üçün bal',
+    title: 'Hər söz üçün xal',
     caption:
-      '"Your order is" verildikdə model söz qaytarmır. O, bildiyi hər söz üçün bal qaytarır. Burada siyahıda üçü var: ready 2, late 1, lost 0.',
+      '"Your order is" verildikdə model söz qaytarmır. O, bildiyi hər söz üçün xal qaytarır. Burada siyahıda üçü var: ready 2, late 1, lost 0.',
   },
   {
-    title: 'Ballar ehtimala çevrilir',
+    title: 'Xallar ehtimala çevrilir',
     caption:
-      'Softmax e-ni hər bala qüvvətə yüksəldir və cəmə bölür. Ballar cəmi 1 olan ehtimallara çevrilir: ready 0.67, late 0.24, lost 0.09. "lost" az ehtimallıdır, mümkünsüz deyil.',
+      'Softmax hər xalı e-nin qüvvəti kimi götürür və cəmə bölür. Xallar cəmi 1 olan ehtimallara çevrilir: ready 0.67, late 0.24, lost 0.09. "lost" az ehtimallıdır, mümkünsüz deyil.',
   },
   {
-    title: 'Sonra çəkiliş',
+    title: 'Sonra seçim',
     caption:
       'Sampler 0 ilə 1 arasında təsadüfi ədəd götürür və siyahı boyu gedib hər ehtimalı çıxır. İlk ədəd 0.012-dir: "ready"-nin içində tükənir, ona görə söz ready olur.',
   },
   {
     title: 'Eyni prompt, başqa cavablar',
     caption:
-      'Eyni siyahıdan səkkiz çəkiliş. Üçüncü ədəd 0.977-dir, ready və late-i keçir (0.91), ona görə sifariş lost olur. Təsadüfi ədəddən başqa heç nə dəyişməyib.',
+      'Eyni siyahıdan səkkiz seçim. Üçüncü ədəd 0.977-dir, ready və late-i keçir (0.91), ona görə sifariş lost olur. Təsadüfi ədəddən başqa heç nə dəyişməyib.',
   },
   {
-    title: 'Temperature balları bölür',
+    title: 'Temperature xalları bölür',
     caption:
-      'Softmax-dan əvvəl hər bal temperature-a bölünür. 0.2-də ballar 10, 5 və 0 olur, aralarındakı fərqlər beş dəfə genişlənir.',
+      'Softmax-dan əvvəl hər xal temperature-a bölünür. 0.2-də xallar 10, 5 və 0 olur, aralarındakı fərqlər beş dəfə genişlənir.',
   },
   {
     title: 'Aşağı temperature: demək olar greedy',
     caption:
-      'ready 0.99 alır və səkkiz çəkilişin hamısı ready-dir. Sabit görünür, amma late-in hər çağırışda yenə 150-də 1 şansı var. Aşağı temperature dəyişkənliyi nadir edir, yox etmir.',
+      'ready 0.99 alır və səkkiz seçimin hamısı ready-dir. Sabit görünür, amma late-in hər çağırışda yenə 150-də 1 şansı var. Aşağı temperature dəyişkənliyi nadir edir, yox etmir.',
   },
   {
     title: 'Yüksək temperature: daha yastı',
     caption:
-      '3-də ballar 0.67, 0.33 və 0-a kiçilir, ehtimallar bir-birinə yaxınlaşır: 0.45, 0.32, 0.23. Az ehtimallı sözlər xeyli ehtimallı olur.',
+      '3-də xallar 0.67, 0.33 və 0-a kiçilir, ehtimallar bir-birinə yaxınlaşır: 0.45, 0.32, 0.23. Az ehtimallı sözlər xeyli ehtimallı olur.',
   },
   {
     title: 'Daha çox sürpriz',
     caption:
-      'Temperature 3-də səkkiz çəkiliş: iki dəfə lost, bir dəfə late. Kodun bunların hər birini eyni inamla alır.',
+      'Temperature 3-də səkkiz seçim: iki dəfə lost, bir dəfə late. Kodun bunların hər birini eyni inamla alır.',
   },
   {
     title: 'Cari Claude temperature-u rədd edir',
@@ -62,7 +62,7 @@ export const steps: StepCopy = [
 ]
 
 export const legend = [
-  'diqqətdəki çəkiliş və ya parametr',
+  'diqqətdəki seçim və ya parametr',
   'prompt və ehtimallar',
   'ən ehtimallı söz',
   'az ehtimallı söz / 400',
@@ -74,25 +74,25 @@ export function ArticleAz() {
     <Article>
       <Section title="Zehni model">
         <p>
-          Cavabın hər mövqeyi üçün model öz lüğətindəki hər token-ə bal (<Term>logit</Term>) verir.{' '}
-          <Term>Softmax</Term> balları ehtimallara çevirir, <Term>sampler</Term> isə təsadüfi ədədlə o siyahıdan bir
-          token çəkir. Token əlavə olunur və növbəti token üçün hər şey yenidən işləyir. <Term>Temperature</Term> balları
+          Cavabın hər mövqeyi üçün model öz lüğətindəki hər token-ə xal (<Term>logit</Term>) verir.{' '}
+          <Term>Softmax</Term> xalları ehtimallara çevirir, <Term>sampler</Term> isə təsadüfi ədədlə o siyahıdan bir
+          token çəkir. Token əlavə olunur və növbəti token üçün hər şey yenidən işləyir. <Term>Temperature</Term> xalları
           softmax-dan əvvəl bölür: 1-dən aşağı olanda siyahını ən yaxşı seçimə doğru itiləşdirir, 1-dən yuxarı olanda
-          yastılaşdırır. Aldığın cavab mümkün olan çoxlu cavablardan bir çəkilişdir.
+          yastılaşdırır. Aldığın cavab mümkün olan çoxlu cavablardan bir seçimdir.
         </p>
         <KeyList>
           <KeyItem swatch="bg-macro" name="Model ehtimal qaytarır">
-            Söz yox: hər mümkün növbəti token üçün ehtimal. Eyni prompt eyni ehtimalları verir; dəyişən çəkilişdir.
+            Söz yox: hər mümkün növbəti token üçün ehtimal. Eyni prompt eyni ehtimalları verir; dəyişən seçimdir.
           </KeyItem>
           <KeyItem swatch="bg-micro" name="Ehtimallı demək qəti demək deyil">
-            0.67-lik favorit üç çəkilişdən birini uduzur. Uzun cavabda kiçik şanslar toplanır: hər token-in ən yaxşı
+            0.67-lik favorit üç seçimdən birini uduzur. Uzun cavabda kiçik şanslar toplanır: hər token-in ən yaxşı
             seçiminin 0.99 şansı varsa, 200 token-lik cavabın hamısının onu seçmə şansı təxminən 0.13-dür.
           </KeyItem>
-          <KeyItem swatch="bg-webapi" name="Az ehtimallı çəkiliş eyni görünür">
-            0.09-luq söz heç bir işarəsiz gəlir. Kodun mətnə baxaraq nadir çəkilişi adi çəkilişdən ayıra bilmir, sonrakı
+          <KeyItem swatch="bg-webapi" name="Az ehtimallı seçim eyni görünür">
+            0.09-luq söz heç bir işarəsiz gəlir. Kodun mətnə baxaraq nadir seçimi adi seçimdən ayıra bilmir, sonrakı
             hər token isə onun üstündə qurulur.
           </KeyItem>
-          <KeyItem swatch="bg-stack" name="Temperature formanı dəyişir, sabitləmir">
+          <KeyItem swatch="bg-stack" name="Temperature paylanmanı dəyişir, nəticəyə zəmanət vermir">
             Aşağı temperature ən yaxşı seçimi üstün edir, yüksək temperature ehtimalları yayır. Cari Claude modelləri
             (Opus 5.5, Sonnet 5.5…) <Code>temperature</Code>, <Code>top_p</Code> və <Code>top_k</Code>-nı 400 ilə rədd
             edir; sampling yenə hər çağırışda baş verir.
@@ -131,17 +131,17 @@ export function ArticleAz() {
             kimi.
           </Trap>
           <Trap title="“Temperature 0 deterministik deməkdir”">
-            Onu qəbul edən modellərdə belə bu “ən yaxşı seçimi götür” deməkdir, ballar isə paylaşılan hardware-də run-lar
+            Onu qəbul edən modellərdə belə bu “ən yaxşı seçimi götür” deməkdir, xallar isə paylaşılan hardware-də run-lar
             arasında azca tərpənə bilər. Bayt-bayt eyni output-a güvənən kod ən gec model yenilənəndə sınır.
           </Trap>
           <Trap title="Cavabı fərz edən cache">
-            Cavabı prompt-a görə cache-ləmək qənaət üçün normaldır, amma bir çəkilişi dondurur. Təzə cavabı cache-dəki ilə
+            Cavabı prompt-a görə cache-ləmək qənaət üçün normaldır, amma bir seçimi dondurur. Təzə cavabı cache-dəki ilə
             yoxlayan və ya fərqli cavabı xəta sayan kod heç vaxt sabit olmamış output-a mərc gəlir.
           </Trap>
           <Trap title="Console nə göstərir">
             Nümunədəki model üç baldan ibarət sabit cədvəldir, təsadüfi ədədlər isə seed-li generator-dan gəlir, ona görə
             output hər run-da eynidir; real model təxminən 100 000 token-lik siyahıdan çəkir. Softmax, temperature və
-            çəkiliş real hesabdır. <Code>@anthropic-ai/sdk</Code> ilə real çağırış{' '}
+            seçim real hesabdır. <Code>@anthropic-ai/sdk</Code> ilə real çağırış{' '}
             <Code>client.messages.create(&#123; model: 'claude-opus-5-5', max_tokens: 1024, messages &#125;)</Code>{' '}
             olur, temperature-suz: <Code>temperature: 0</Code> əlavə etsən, cari modellər 400 ilə cavab verir.
           </Trap>
@@ -162,11 +162,11 @@ export function ArticleAz() {
             question="Bu pull request-i approve edərdinmi? O, botun çatdırılma cavabını yoxlayan test əlavə edir. CI dörd run-da nə çap edir?"
             code={quizzes[1].code}
             answer={quizzes[1].answer}
-            explanation="Xeyr. Cavab çəkilişdir: üç ifadədən ikisi düzdür, amma dəqiq müqayisədən keçmir, ona görə test keçir, keçir, sonra heç nəyi dəyişməyən commit-də fail olur. Hər yaxşı cavabda olanı test et (order 42 və “today” var), ya da structured output istə və sahələri müqayisə et."
+            explanation="Xeyr. Cavab seçimdir: üç ifadədən ikisi düzdür, amma dəqiq müqayisədən keçmir, ona görə test keçir, keçir, sonra heç nəyi dəyişməyən commit-də fail olur. Hər yaxşı cavabda olanı test et (order 42 və “today” var), ya da structured output istə və sahələri müqayisə et."
           />
           <Quiz
             filename="predict.js"
-            question="İki seçimin balı 1 və 0-dır. Ən yaxşısı hər temperature-da hansı ehtimalı alır və nə vaxtsa dəqiq 1 olurmu?"
+            question="İki seçimin xalı 1 və 0-dır. Ən yaxşısı hər temperature-da hansı ehtimalı alır və nə vaxtsa dəqiq 1 olurmu?"
             code={quizzes[2].code}
             answer={quizzes[2].answer}
             explanation="Kiçik temperature-a bölmək fərqi genişləndirir: e/(e+1) 0.73-dür, e²/(e²+1) 0.88, 0.1-də isə 0.99995-dir və 1.00 kimi çap olunur. O heç vaxt dəqiq 1 deyil, ona görə digər seçim yenə çəkilə bilər."

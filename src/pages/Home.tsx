@@ -9,130 +9,9 @@ import { lessonsFor, lessonText, trackText, tracksFor, type LessonMeta } from '.
 import { builtLessons, doneCount } from '../learn/lessonRef'
 import { lessonKey, useProgress } from '../learn/progress'
 import { HeroScene } from './HeroScene'
-import { PRACTICE } from '../components/CourseMenu'
+import { PracticeStrip } from '../components/PracticeStrip'
+import { hero } from './courseHero'
 
-const hero = {
-  js: { kicker: ui.heroKicker, title: ui.heroTitle, body: ui.heroBody, scene: ui.heroSceneLabel, blocks: undefined },
-  react: {
-    kicker: ui.reactKicker,
-    title: ui.reactTitle,
-    body: ui.reactBody,
-    scene: ui.reactSceneLabel,
-    blocks: ['<App/>', 'render', 'commit', 'effect', 'setState'],
-  },
-  typescript: {
-    kicker: ui.tsKicker,
-    title: ui.tsTitle,
-    body: ui.tsBody,
-    scene: ui.tsSceneLabel,
-    blocks: ['string', 'T', 'never', 'keyof', 'infer'],
-  },
-  node: {
-    kicker: ui.nodeKicker,
-    title: ui.nodeTitle,
-    body: ui.nodeBody,
-    scene: ui.nodeSceneLabel,
-    blocks: ['timers', 'poll', 'check', 'nextTick', 'Buffer'],
-  },
-  next: {
-    kicker: ui.nextKicker,
-    title: ui.nextTitle,
-    body: ui.nextBody,
-    scene: ui.nextSceneLabel,
-    blocks: ['layout', 'page', 'use cache', 'proxy', 'RSC'],
-  },
-  css: {
-    kicker: ui.cssKicker,
-    title: ui.cssTitle,
-    body: ui.cssBody,
-    scene: ui.cssSceneLabel,
-    blocks: ['@layer', 'z-index', 'flex', 'layout', 'paint'],
-  },
-  dsa: {
-    kicker: ui.dsaKicker,
-    title: ui.dsaTitle,
-    body: ui.dsaBody,
-    scene: ui.dsaSceneLabel,
-    blocks: ['O(n)', 'Map', 'heap', 'BFS', 'sort'],
-  },
-  web: {
-    kicker: ui.webKicker,
-    title: ui.webTitle,
-    body: ui.webBody,
-    scene: ui.webSceneLabel,
-    blocks: ['DNS', 'TLS', 'HTTP/2', 'worker', '#shadow'],
-  },
-  debug: {
-    kicker: ui.debugKicker,
-    title: ui.debugTitle,
-    body: ui.debugBody,
-    scene: ui.debugSceneLabel,
-    blocks: ['at main', 'flame', 'heap', 'retainer', 'leak'],
-  },
-  pg: {
-    kicker: ui.pgKicker,
-    title: ui.pgTitle,
-    body: ui.pgBody,
-    scene: ui.pgSceneLabel,
-    blocks: ['B-tree', 'xmin', 'lock', 'MVCC', 'plan'],
-  },
-  conc: {
-    kicker: ui.concKicker,
-    title: ui.concTitle,
-    body: ui.concBody,
-    scene: ui.concSceneLabel,
-    blocks: ['await', 'mutex', 'retry', 'key', 'outbox'],
-  },
-  sec: {
-    kicker: ui.secKicker,
-    title: ui.secTitle,
-    body: ui.secBody,
-    scene: ui.secSceneLabel,
-    blocks: ['OR 1=1', '<script>', 'scrypt', 'SameSite', 'PKCE'],
-  },
-  testing: {
-    kicker: ui.testingKicker,
-    title: ui.testingTitle,
-    body: ui.testingBody,
-    scene: ui.testingSceneLabel,
-    blocks: ['✔ pass', 'await', 'mock', 'expect', '✖ fail'],
-  },
-  git: {
-    kicker: ui.gitKicker,
-    title: ui.gitTitle,
-    body: ui.gitBody,
-    scene: ui.gitSceneLabel,
-    blocks: ['blob', 'tree', 'commit', 'HEAD', 'main'],
-  },
-  ship: {
-    kicker: ui.shipKicker,
-    title: ui.shipTitle,
-    body: ui.shipBody,
-    scene: ui.shipSceneLabel,
-    blocks: ['build', 'v1', 'v2', 'p99', 'deploy'],
-  },
-  electron: {
-    kicker: ui.electronKicker,
-    title: ui.electronTitle,
-    body: ui.electronBody,
-    scene: ui.electronSceneLabel,
-    blocks: ['main', 'preload', 'page', 'ipc', 'app'],
-  },
-  rn: {
-    kicker: ui.rnKicker,
-    title: ui.rnTitle,
-    body: ui.rnBody,
-    scene: ui.rnSceneLabel,
-    blocks: ['JS', 'UI', 'View', 'FlatList', 'Hermes'],
-  },
-  llm: {
-    kicker: ui.llmKicker,
-    title: ui.llmTitle,
-    body: ui.llmBody,
-    scene: ui.llmSceneLabel,
-    blocks: ['prompt', 'token', 'tool', 'cache', 'eval'],
-  },
-} as const
 
 export function Home({ course }: { course: CourseId }) {
   const reduce = useReducedMotion()
@@ -217,28 +96,7 @@ export function Home({ course }: { course: CourseId }) {
         </motion.div>
       </section>
 
-      {/* The cross-course practice pages, also in the navbar's Practice menu. */}
-      <section aria-labelledby="practice-title" className="mx-auto max-w-[1240px] px-5 pb-16 sm:px-8">
-        <h2 id="practice-title" className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-stack">
-          {t(ui.navPractice)}
-        </h2>
-        <ul className="grid gap-4 md:grid-cols-3">
-          {PRACTICE.map((p) => (
-            <li key={p.to}>
-              <LangLink
-                to={p.to}
-                className="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-surface p-5 transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-stack/50"
-              >
-                <span className="flex items-baseline justify-between gap-3">
-                  <span className="font-display text-lg font-semibold text-ink">{t(p.label)}</span>
-                  <span className="shrink-0 font-mono text-xs text-muted">{t(p.meta)}</span>
-                </span>
-                <span className="mt-2 text-[15px] text-muted">{t(p.blurb)}</span>
-              </LangLink>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <PracticeStrip />
 
       <section id="lessons" className="mx-auto max-w-[1240px] scroll-mt-8 px-5 pb-28 sm:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-14">
