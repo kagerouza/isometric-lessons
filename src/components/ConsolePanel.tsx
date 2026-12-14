@@ -6,8 +6,26 @@ import { ui } from '../i18n/ui'
 /**
  * A fake devtools console that prints lines as the lesson steps forward. Spaces are kept (route tables
  * and aligned columns), and a long log scrolls inside the panel, always showing the newest line.
+ * The lines this step printed (those not in `prev`, the previous step's output) are marked amber with a bar; a step
+ * that printed nothing marks nothing.
  */
-export function ConsolePanel({ lines, title = 'console' }: { lines: string[]; title?: string }) {
+export function ConsolePanel({
+  lines,
+  prev,
+  title = 'console',
+  fit = false,
+}: {
+  lines: string[]
+  prev?: string[]
+  title?: string
+  /** Lesson player: shorter from lg up, so the code panel above keeps most of the column. */
+  fit?: boolean
+}) {
+  let fresh = lines.length - 1
+  if (prev) {
+    fresh = 0
+    while (fresh < lines.length && fresh < prev.length && lines[fresh] === prev[fresh]) fresh++
+  }
   const reduce = useReducedMotion()
   const t = useT()
   const list = useRef<HTMLOListElement>(null)
@@ -25,7 +43,7 @@ export function ConsolePanel({ lines, title = 'console' }: { lines: string[]; ti
         ref={list}
         tabIndex={0}
         aria-label={title}
-        className="max-h-[26rem] min-h-[7.5rem] overflow-y-auto px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-stack"
+        className={`max-h-[26rem] min-h-[7.5rem] overflow-y-auto ${fit ? 'lg:max-h-[min(26rem,30dvh)]' : ''} px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-stack`}
         aria-live="polite"
       >
         <AnimatePresence initial={false}>
@@ -36,14 +54,14 @@ export function ConsolePanel({ lines, title = 'console' }: { lines: string[]; ti
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, transition: { duration: 0.1 } }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="flex gap-3 py-0.5"
+              className={`-mx-2 flex gap-3 rounded-[var(--radius-sm)] px-2 py-0.5 transition-colors duration-200 ${
+                i >= fresh ? 'bg-stack/10 shadow-[inset_2px_0_0_var(--color-stack)]' : ''
+              }`}
             >
-              <span className="text-muted" aria-hidden="true">
+              <span className={i >= fresh ? 'text-stack' : 'text-muted'} aria-hidden="true">
                 ›
               </span>
-              <span
-                className={`min-w-0 whitespace-pre-wrap break-words ${i === lines.length - 1 ? 'text-stack' : 'text-ink'}`}
-              >
+              <span className={`min-w-0 whitespace-pre-wrap break-words ${i >= fresh ? 'text-stack' : 'text-ink'}`}>
                 {l}
               </span>
             </motion.li>

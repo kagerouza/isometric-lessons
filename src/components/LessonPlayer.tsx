@@ -71,6 +71,7 @@ export function LessonPlayer<S extends BaseStep>({
   // Reaching the last step counts as finishing the lesson (paths and course menus tick it).
   const { pathname } = useLocation()
   const atEnd = stepper.index === steps.length - 1
+  const activeCode = step.line ? code.split('\n')[step.line - 1]?.trim() : undefined
   useEffect(() => {
     if (atEnd) markDone(lessonKey(courseFromPath(pathname), pathname.split('/').pop() ?? ''))
   }, [atEnd, pathname])
@@ -123,12 +124,25 @@ export function LessonPlayer<S extends BaseStep>({
           </p>
           <p className="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-ink/90">{caption}</p>
         </div>
+        {/* Below lg the code panel is far down the page: show this step's line here. */}
+        {activeCode && (
+          <p
+            aria-hidden="true"
+            className="-mt-2 flex gap-3 overflow-hidden rounded-[var(--radius-sm)] border-l-2 border-stack bg-stack/10 py-1.5 pl-2 pr-3 font-mono text-[13px] text-ink lg:hidden"
+          >
+            <span className="shrink-0 text-muted">{step.line}</span>
+            <span className="truncate whitespace-pre">{activeCode}</span>
+          </p>
+        )}
         <StepControls stepper={stepper} titles={titles} />
       </div>
 
-      <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-        <CodePanel code={code} activeLine={step.line} title={filename} />
-        <ConsolePanel lines={step.out} title={outputTitle} />
+      {/* From lg up, code and console share one screen-high column: the code scrolls inside itself, the console stays whole. */}
+      <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:self-start">
+        <CodePanel code={code} activeLine={step.line} title={filename} fit />
+        <div className="shrink-0">
+          <ConsolePanel lines={step.out} prev={steps[stepper.index - 1]?.out ?? []} title={outputTitle} fit />
+        </div>
       </div>
     </section>
   )
