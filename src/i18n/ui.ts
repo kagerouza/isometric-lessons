@@ -113,6 +113,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, əmr-əmr keçdiyin izometrik səhnədir: blob, tree və commit-lər blok kimi, branch-lar onlara işarə edən etiket kimi, panel isə real git-in nə çap etdiyini göstərir.',
   },
   gitSceneLabel: { en: 'Isometric blocks around a git repository', az: 'Git repository ətrafında izometrik bloklar' },
+  shipKicker: { en: 'Shipping, visualised', az: 'Shipping, vizual şəkildə' },
+  shipTitle: { en: 'Merged is not shipped. See what happens between.', az: 'Merge olunmaq göndərilmək deyil. Arada nə baş verdiyini gör.' },
+  shipBody: {
+    en: 'Each lesson is an isometric scene you step through one line at a time: a secret baked into a bundle, two versions serving traffic at once, a rollback that can\'t undo a migration, and the panel prints what the real servers and builds did.',
+    az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: bundle-a yazılmış secret, eyni anda trafikə xidmət edən iki versiya, migration-ı geri qaytara bilməyən rollback, panel isə real server və build-lərin nə etdiyini göstərir.',
+  },
+  shipSceneLabel: { en: 'Isometric blocks around a deploy', az: 'Deploy ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

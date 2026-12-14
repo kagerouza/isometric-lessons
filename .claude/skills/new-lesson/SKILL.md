@@ -58,6 +58,10 @@ real node:test suites, checked with `check-pg.mjs`, which prints them through `s
 Follow `src/lessons/git/objects-and-hashes/` and the Git course section of CLAUDE.md: samples are bash scripts run with
 real git by `scripts/check-git.mjs` (fresh repo, fixed names and clock, so ids are stable).
 
+**Shipping lessons** go in `src/lessons/ship/<slug>/` and register in `src/lessons/ship/registry.ts`.
+Follow `src/lessons/ship/secrets-in-the-build/` and the Shipping course section of CLAUDE.md: Node samples checked with
+`check-pg.mjs`, production pieces (load balancer, CDN, signals, clock) modelled inside the sample and said so.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses (short labels, full name as the link's title and aria-label; on phones the switcher takes its own full-width row,
   which scrolls sideways on its own below ~370 px).
@@ -436,3 +436,33 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   a row of commit blocks along +x (oldest at the left), parents joined with `IsoLink`, branches and HEAD as thin plates
   in front of the commit they point to. Keep each object's id stable (its short hash) so it doesn't reappear when it
   moves. Thin plates hold about 13 characters at w=2.8 and 15 at w=3.2.
+
+## Shipping course (shipping to production)
+
+- Lessons: `src/lessons/ship/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/ship/registry.ts`, served at `/shipping/lessons/<slug>` (and `/az/shipping/…`); CourseId `ship`.
+  Reference lesson: `src/lessons/ship/secrets-in-the-build/`. Tracks: build and run, changing a live system, knowing
+  what's happening. One of each lesson's three quizzes is a "would you approve this?" review of a deploy change.
+  Link instead of repeating: Node `graceful-shutdown` and `async-local-storage`, PostgreSQL `safe-migrations`,
+  Debugging `structured-logs`, Web `caching`, Security `secrets`, Concurrency `timeouts` / `retries-backoff`.
+- Samples are Node scripts checked with `node scripts/check-pg.mjs sample.js|.mjs` (fresh database per run when
+  PostgreSQL is part of it; `esbuild`, `vite` and `pg` resolve) and `node scripts/check-pg-lesson.mjs
+  src/lessons/ship/<slug>`; browser samples with `check-web.mjs` / `check-web-lesson.mjs`. Run three times; only show
+  output that holds.
+- Model the production pieces inside the sample and say so in the article: a load balancer is a small round-robin
+  proxy, two versions are two local `http` servers (or two functions), a CDN is a caching proxy, flags come from an
+  in-memory store. **Signals:** Node on Windows never runs a `SIGTERM` handler (the process just dies), so samples
+  deliver the orchestrator's signal with `process.emit('SIGTERM')`, which runs the real handler; say on Linux it
+  arrives from the orchestrator. Time and latency: a fake clock and seeded latencies, never real timings; count
+  requests (served, dropped, failed) instead of measuring them.
+- `filename` is `<slug>.js`, `.mjs` or `.html` (quizzes `predict.js` / `predict.mjs` / `predict.html`);
+  `outputTitle` is `node` or `browser`. At most ~52 characters per line and ~45 lines.
+- Colours: amber (`stack`) = the deploy step, build step or request in flight; sky (`macro`) = a running version,
+  config or data at rest, a value that stays on the server; green (`micro`) = healthy, served, compatible, safe to
+  ship, the fix; coral (`webapi`) = a dropped or failed request, a leak, an incompatible change, an alert firing;
+  slate (`neutral`, swatch `bg-neutral`) = stopped, drained, idle, a rule doing nothing. What failed or leaked
+  gets `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: where a request or change starts on
+  the left (a client, the build machine, the old version), what handles it in the middle (the build, the load
+  balancer, the migration), and where it lands on the right (the bundle, the servers, the database). A deploy over
+  time runs along +x (old version → new version). Thin plates hold about 13 characters at w=2.8 and 15 at w=3.2.

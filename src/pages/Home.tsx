@@ -101,6 +101,13 @@ const hero = {
     scene: ui.gitSceneLabel,
     blocks: ['blob', 'tree', 'commit', 'HEAD', 'main'],
   },
+  ship: {
+    kicker: ui.shipKicker,
+    title: ui.shipTitle,
+    body: ui.shipBody,
+    scene: ui.shipSceneLabel,
+    blocks: ['build', 'v1', 'v2', 'p99', 'deploy'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {
