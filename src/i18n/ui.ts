@@ -120,6 +120,13 @@ export const ui = {
     az: 'Hər dərs addım-addım, sətir-sətir keçdiyin izometrik səhnədir: bundle-a yazılmış secret, eyni anda trafikə xidmət edən iki versiya, migration-ı geri qaytara bilməyən rollback, panel isə real server və build-lərin nə etdiyini göstərir.',
   },
   shipSceneLabel: { en: 'Isometric blocks around a deploy', az: 'Deploy ətrafında izometrik bloklar' },
+  electronKicker: { en: 'Electron, visualised', az: 'Electron, vizual şəkildə' },
+  electronTitle: { en: 'A desktop app is two kinds of process and a bridge.', az: 'Desktop tətbiqi iki növ process və bir körpüdür.' },
+  electronBody: {
+    en: 'Watch main, preload and page talk over IPC, see what the bridge lets through, and ship an app that a single bad link can’t take over.',
+    az: 'Main, preload və səhifənin IPC üzərindən necə danışdığını izlə, körpünün nəyi buraxdığını gör və bir pis linkin ələ keçirə bilmədiyi tətbiq göndər.',
+  },
+  electronSceneLabel: { en: 'Isometric blocks around an Electron app', az: 'Electron tətbiqi ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

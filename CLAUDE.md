@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar switches courses (short labels, full name as the link's title and aria-label; on phones the switcher takes its own full-width row,
   which scrolls sideways on its own below ~370 px).
@@ -466,3 +466,35 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   the left (a client, the build machine, the old version), what handles it in the middle (the build, the load
   balancer, the migration), and where it lands on the right (the bundle, the servers, the database). A deploy over
   time runs along +x (old version → new version). Thin plates hold about 13 characters at w=2.8 and 15 at w=3.2.
+
+## Electron course (desktop apps from the inside)
+
+- Lessons: `src/lessons/electron/<slug>/` (same five files; imports go up three levels), registered in
+  `src/lessons/electron/registry.ts`, served at `/electron/lessons/<slug>` (and `/az/electron/…`); CourseId `electron`.
+  Reference lesson: `src/lessons/electron/what-crosses-ipc/`. Tracks: two processes and the bridge, security, shipping the
+  app. One of each lesson's three quizzes is a "would you approve this?" review. Link instead of repeating: Security
+  `xss` / `dom-xss`, Web `csp` and `web-workers`, Node `worker-threads`.
+- Electron 39 is a dev dependency (40+ needs Node 22 to install; this machine has Node 20). A sample is one listing: the
+  part before any marker is `main.js`; a column-0 `// @file: preload.js` (or `index.html`, `work.js`…) line starts
+  another file in the same folder. **Verify for real:** `node scripts/check-electron.mjs sample.js` runs it as an app with
+  every `BrowserWindow` hidden, userData in a throwaway folder and no error dialogs; it prints main's console as
+  `main · `, each page's as `page · `, a utilityProcess's stdout as `utility · `, in arrival order, drops stack frames
+  and Electron's security warnings, keeps only the first line of a handler's thrown error, and shows paths as `<app>` /
+  `<userData>`. The sample must `app.quit()` itself (usually on an `ipcMain.on('done')` the page sends); the checker kills
+  it by PID after 30 s. `node scripts/check-electron-lesson.mjs src/lessons/electron/<slug>` re-runs the lesson's
+  `code` and quizzes. Run three times; only show output that holds. Quiz answers are the printed lines without the
+  `page · ` / `main · ` / `utility · ` prefixes, joined with ` · `; the console keeps the prefixes.
+- Attacks (XSS reaching Node, a hostile frame, a malicious link) run against the sample's own pages, `data:` URLs or a
+  local `http` server on 127.0.0.1, and prove the hole with something harmless (`typeof require`, reading the sample's
+  own file, `process.versions.electron`); never launch programs or touch real sites. Navigation is shown by blocking it
+  and printing what was blocked. Packaging and auto-update are modelled in the sample (a fake feed, a fake asar path)
+  and the article says so.
+- `filename` is `<slug>.js` (quizzes `predict.js`); `outputTitle="electron"`. At most ~52 characters per line and
+  ~50 lines (three files share one listing).
+- Colours: amber (`stack`) = the message or call crossing now, the step in focus; sky (`macro`) = held in a process,
+  main's state, a privilege at rest; green (`micro`) = arrived intact, allowed, isolated, the fix; coral (`webapi`) =
+  lost, refused, blocked, leaked, a hole an attacker can use; slate (`neutral`, swatch `bg-neutral`) = idle, closed,
+  unused. What leaked or failed gets `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: main on the left, the bridge in the
+  middle (IPC, the preload, the clone, a protocol handler), the page or renderer on the right. Thin plates hold about 13
+  characters at w=2.8 and 15 at w=3.2.

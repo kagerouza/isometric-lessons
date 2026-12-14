@@ -108,6 +108,13 @@ const hero = {
     scene: ui.shipSceneLabel,
     blocks: ['build', 'v1', 'v2', 'p99', 'deploy'],
   },
+  electron: {
+    kicker: ui.electronKicker,
+    title: ui.electronTitle,
+    body: ui.electronBody,
+    scene: ui.electronSceneLabel,
+    blocks: ['main', 'preload', 'page', 'ipc', 'app'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {
