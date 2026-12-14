@@ -6,6 +6,7 @@ export const ui = {
   skip: { en: 'Skip to content', az: 'Məzmuna keç' },
   navLessons: { en: 'Lessons', az: 'Dərslər' },
   navCourses: { en: 'Courses', az: 'Kurslar' },
+  navCourse: { en: 'Course', az: 'Kurs' },
   navMain: { en: 'Main', az: 'Əsas menyu' },
   footerTagline: {
     en: 'isometric · JavaScript, React, TypeScript, Node.js, Next.js and CSS, one moving part at a time',

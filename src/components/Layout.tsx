@@ -1,23 +1,12 @@
-import { useEffect, useRef } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
-import { COURSES, courseFromPath, courseInfo, coursePath } from '../courses'
+import { courseFromPath, courseInfo, coursePath } from '../courses'
 import { LangLink, LangSwitch, useT } from '../i18n'
 import { ui } from '../i18n/ui'
+import { CourseMenu } from './CourseMenu'
 
 export function Layout() {
   const t = useT()
   const course = courseFromPath(useLocation().pathname)
-  const courseRow = useRef<HTMLUListElement>(null)
-
-  // On narrow phones the course row scrolls sideways: keep the current course in view.
-  useEffect(() => {
-    const row = courseRow.current
-    const active = row?.querySelector<HTMLElement>('[aria-current]')
-    if (!row || !active || row.scrollWidth <= row.clientWidth) return
-    const left = active.offsetLeft - row.offsetLeft
-    if (left < row.scrollLeft || left + active.offsetWidth > row.scrollLeft + row.clientWidth)
-      row.scrollLeft = left + active.offsetWidth / 2 - row.clientWidth / 2
-  }, [course])
   return (
     <div className="flex min-h-dvh flex-col">
       {/* Hash routing owns the URL fragment, so the skip link moves focus itself. */}
@@ -31,40 +20,21 @@ export function Layout() {
       >
         {t(ui.skip)}
       </a>
-      <header className="border-b border-line">
-        {/* Phones: logo and language on the first row, the course switcher across the full second row. */}
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-y-1.5 px-2 py-2 sm:h-16 sm:flex-nowrap sm:gap-3 sm:px-8 sm:py-0">
+      <header className="relative z-30 border-b border-line">
+        {/* One row at every width: logo, the course menu and Lessons link, the language switch. */}
+        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
           <LangLink
             to={coursePath(course)}
             aria-label={`isometric${courseInfo[course].suffix}`}
-            className="order-1 flex h-11 items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight"
+            className="flex h-11 shrink-0 items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight"
           >
             <Mark />
-            <span className="sm:hidden lg:inline">
+            <span className="hidden sm:inline">
               isometric<span className="text-stack">{courseInfo[course].suffix}</span>
             </span>
           </LangLink>
-          <nav aria-label={t(ui.navMain)} className="order-3 flex w-full items-center gap-3 sm:order-2 sm:ml-auto sm:w-auto">
-            <ul
-              ref={courseRow}
-              aria-label={t(ui.navCourses)}
-              className="flex min-w-0 flex-1 overflow-x-auto rounded-[var(--radius-md)] border border-line p-0.5 [scrollbar-width:none] sm:flex-none">
-              {COURSES.map((c) => (
-                <li key={c} className="flex-1 sm:flex-none">
-                  <LangLink
-                    to={coursePath(c)}
-                    aria-current={c === course ? 'true' : undefined}
-                    aria-label={courseInfo[c].label}
-                    title={courseInfo[c].label}
-                    className={`flex h-10 min-w-11 items-center justify-center rounded-[var(--radius-sm)] px-1.5 text-sm font-medium sm:px-3 transition-colors duration-150 ${
-                      c === course ? 'bg-stack/15 text-ink shadow-[inset_0_-2px_0_var(--color-stack)]' : 'text-muted hover:text-ink'
-                    }`}
-                  >
-                    {courseInfo[c].short}
-                  </LangLink>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label={t(ui.navMain)} className="ml-auto flex items-center gap-1 sm:gap-3">
+            <CourseMenu course={course} />
             <LangLink
               to={coursePath(course, '/?section=lessons')}
               className="hidden h-11 items-center px-2 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex"
@@ -72,7 +42,7 @@ export function Layout() {
               {t(ui.navLessons)}
             </LangLink>
           </nav>
-          <div className="order-2 sm:order-3">
+          <div className="shrink-0">
             <LangSwitch />
           </div>
         </div>

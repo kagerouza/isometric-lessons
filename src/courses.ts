@@ -6,7 +6,7 @@
 export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron'
 export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next', 'css', 'dsa', 'web', 'debug', 'pg', 'conc', 'sec', 'testing', 'git', 'ship', 'electron']
 
-/** `short` is the navbar label on phones, where the full names don't fit. */
+/** `label` is the course's name in the navbar's course menu. `short` is a compact label, not shown in the navbar since the menu replaced the tabs. */
 export const courseInfo: Record<CourseId, { label: string; short: string; suffix: string; docTitle: string }> = {
   js: { label: 'JavaScript', short: 'JS', suffix: '.js', docTitle: 'Isometric JS: advanced JavaScript, visualised' },
   react: { label: 'React', short: 'React', suffix: '.jsx', docTitle: 'Isometric React: how React really renders, visualised' },
@@ -25,6 +25,36 @@ export const courseInfo: Record<CourseId, { label: string; short: string; suffix
   debug: { label: 'Debugging', short: 'Debug', suffix: '.debug', docTitle: 'Isometric Debugging: stack traces, profiles and memory leaks, visualised' },
   dsa: { label: 'Algorithms', short: 'Algo', suffix: '.algo', docTitle: 'Isometric Algorithms: data structures and algorithms in JavaScript, visualised' },
 }
+
+/**
+ * The course menu in the navbar shows every course in these groups, in this order. A new course goes into one of
+ * them (the check-groups line below fails the type check if one is left out).
+ */
+export const COURSE_GROUPS = [
+  {
+    id: 'lang',
+    title: { en: 'Language and frameworks', az: 'Dil və framework-lər' },
+    courses: ['js', 'react', 'typescript', 'node', 'next', 'css'],
+  },
+  {
+    id: 'how',
+    title: { en: 'How things work', az: 'Necə işləyir' },
+    courses: ['dsa', 'web', 'pg', 'conc'],
+  },
+  {
+    id: 'real',
+    title: { en: 'Building for real', az: 'Real layihə qurmaq' },
+    courses: ['debug', 'testing', 'git', 'sec', 'ship'],
+  },
+  {
+    id: 'platforms',
+    title: { en: 'Platforms', az: 'Platformalar' },
+    courses: ['electron'],
+  },
+] as const satisfies readonly { id: string; title: { en: string; az: string }; courses: readonly CourseId[] }[]
+// check-groups: every course must sit in a group. If this line errors, add the new course to COURSE_GROUPS.
+type Grouped = (typeof COURSE_GROUPS)[number]['courses'][number]
+export const everyCourseGrouped: Exclude<CourseId, Grouped> extends never ? true : never = true
 
 const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next', css: '/css', dsa: '/dsa', web: '/web', debug: '/debug', pg: '/pg', conc: '/concurrency', sec: '/security', testing: '/testing', git: '/git', ship: '/shipping', electron: '/electron' }
 
