@@ -27,13 +27,15 @@ export interface Card {
 interface Store {
   /** "course/slug" → when the lesson's last step was reached. */
   done: Record<string, number>
+  /** "course/slug" → the step (0-based) the reader was last on, for lessons started but not finished. */
+  at: Record<string, number>
   /** "course/slug#n" → schedule. */
   cards: Record<string, Card>
   /** Days the gym was finished on, as local yyyy-mm-dd, newest last (capped). */
   days: string[]
 }
 
-const empty: Store = { done: {}, cards: {}, days: [] }
+const empty: Store = { done: {}, at: {}, cards: {}, days: [] }
 let cache: Store | null = null
 const listeners = new Set<() => void>()
 
@@ -41,7 +43,7 @@ function read(): Store {
   if (cache) return cache
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<Store> | null
-    cache = { done: s?.done ?? {}, cards: s?.cards ?? {}, days: s?.days ?? [] }
+    cache = { done: s?.done ?? {}, at: s?.at ?? {}, cards: s?.cards ?? {}, days: s?.days ?? [] }
   } catch {
     cache = empty
   }
@@ -72,14 +74,17 @@ function subscribe(l: () => void) {
   }
 }
 
+/** The store as it is now, outside React (for reading once on mount). */
+export const readProgress = (): Store => read()
+
 export function useProgress(): Store {
   return useSyncExternalStore(subscribe, read, () => empty)
 }
 
 export const lessonKey = (course: string, slug: string) => `${course}/${slug}`
 
-/** Forget finished lessons (the gym keeps its schedule). */
-export const resetLessons = () => write({ ...read(), done: {} })
+/** Forget finished and started lessons (the gym keeps its schedule). */
+export const resetLessons = () => write({ ...read(), done: {}, at: {} })
 
 /** Forget the gym: every card new again, no streak (finished lessons stay). */
 export const resetGym = () => write({ ...read(), cards: {}, days: [] })
@@ -87,7 +92,16 @@ export const resetGym = () => write({ ...read(), cards: {}, days: [] })
 export function markDone(key: string) {
   const s = read()
   if (s.done[key]) return
-  write({ ...s, done: { ...s.done, [key]: Date.now() } })
+  const at = { ...s.at }
+  delete at[key]
+  write({ ...s, done: { ...s.done, [key]: Date.now() }, at })
+}
+
+/** Remember where the reader is in a lesson they haven't finished (step 0 and finished lessons aren't kept). */
+export function saveStep(key: string, step: number) {
+  const s = read()
+  if (s.done[key] || step <= 0 || s.at[key] === step) return
+  write({ ...s, at: { ...s.at, [key]: step } })
 }
 
 const DAY = 86_400_000

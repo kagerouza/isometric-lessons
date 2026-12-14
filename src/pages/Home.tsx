@@ -277,7 +277,9 @@ export function Home({ course }: { course: CourseId }) {
 
 function LessonCard({ lesson: l, index, course }: { lesson: LessonMeta; index: number; course: CourseId }) {
   const [hover, setHover] = useState(false)
-  const done = Boolean(useProgress().done[lessonKey(course, l.slug)])
+  const progress = useProgress()
+  const done = Boolean(progress.done[lessonKey(course, l.slug)])
+  const started = !done && (progress.at[lessonKey(course, l.slug)] ?? 0) > 0
   const t = useT()
   const text = lessonText(l, useLang())
   const ready = !!l.Component
@@ -295,6 +297,12 @@ function LessonCard({ lesson: l, index, course }: { lesson: LessonMeta; index: n
           </span>
           {!ready && <span className="ml-auto rounded-full border border-line px-2 py-0.5">{t(ui.planned)}</span>}
           {done && <span className="ml-auto text-micro">✓ {t(ui.doneMark)}</span>}
+          {started && (
+            <span className="ml-auto inline-flex items-center gap-1.5 text-stack">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-stack" />
+              {t(ui.inProgress)}
+            </span>
+          )}
         </p>
         <h4 className="mt-3 font-display text-lg font-semibold leading-snug tracking-tight text-ink">{text.title}</h4>
         <p className="mt-2 text-[15px] text-muted">{text.summary}</p>

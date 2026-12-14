@@ -1,5 +1,5 @@
 import { MotionConfig } from 'motion/react'
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
 import { useStepper } from '../iso'
@@ -8,7 +8,7 @@ import { ConsolePanel } from './ConsolePanel'
 import { StepControls } from './StepControls'
 import { useLocation } from 'react-router-dom'
 import { courseFromPath } from '../courses'
-import { lessonKey, markDone } from '../learn/progress'
+import { lessonKey, markDone, readProgress, saveStep } from '../learn/progress'
 import { NextLessonLink } from './NextLesson'
 import { PhoneStepBar } from './PhoneStepBar'
 import { useSceneCrop } from './useSceneCrop'
@@ -78,9 +78,23 @@ export function LessonPlayer<S extends BaseStep>({
   const activeCode = step.line ? code.split('\n')[step.line - 1]?.trim() : undefined
   const seen = useRef(new Set<number>())
   seen.current.add(stepper.index)
+  const key = lessonKey(courseFromPath(pathname), slug)
   useEffect(() => {
-    if (atEnd && seen.current.size >= Math.ceil(steps.length * 0.6)) markDone(lessonKey(courseFromPath(pathname), slug))
-  }, [atEnd, pathname, slug, steps.length])
+    if (atEnd && seen.current.size >= Math.ceil(steps.length * 0.6)) markDone(key)
+  }, [atEnd, key, steps.length])
+
+  // A lesson left part-way offers to pick up at that step (read once, when the lesson opens).
+  const [resumeAt, setResumeAt] = useState(() => {
+    const p = readProgress()
+    const at = p.at[key] ?? 0
+    return !p.done[key] && at > 0 && at < steps.length ? at : 0
+  })
+  useEffect(() => saveStep(key, stepper.index), [key, stepper.index])
+  const resume = () => {
+    for (let i = 0; i <= resumeAt; i++) seen.current.add(i)
+    stepper.setIndex(resumeAt)
+    setResumeAt(0)
+  }
 
   // Crop the empty floor above and below the scene: measured once over every step, then applied to the live svg.
   const probe = useRef<HTMLDivElement>(null)
@@ -147,6 +161,26 @@ export function LessonPlayer<S extends BaseStep>({
         <div ref={controls}>
           <StepControls stepper={stepper} titles={titles} />
         </div>
+        {resumeAt > 0 && stepper.index === 0 && (
+          <button
+            type="button"
+            onClick={resume}
+            className="inline-flex min-h-11 items-center gap-2 self-start text-sm text-stack hover:underline"
+          >
+            {t(ui.resumeAt)} {resumeAt + 1}: {titles[resumeAt]}
+            <svg
+              viewBox="0 0 24 24"
+              width={16}
+              height={16}
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        )}
         {atEnd && <NextLessonLink course={courseFromPath(pathname)} slug={slug} />}
       </div>
 

@@ -140,6 +140,8 @@ export const ui = {
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroContinue: { en: 'Continue', az: 'Davam et' },
   doneMark: { en: 'done', az: 'bitib' },
+  inProgress: { en: 'in progress', az: 'davam edir' },
+  resumeAt: { en: 'Resume at step', az: 'Davam et: addım' },
   nextLesson: { en: 'Next lesson', az: 'Növbəti dərs' },
   lastLesson: { en: 'That was the last lesson in this course.', az: 'Bu, kursun son dərsi idi.' },
   tryPaths: { en: 'See the paths across courses', az: 'Kurslar arası yollara bax' },

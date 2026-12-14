@@ -5,8 +5,9 @@ import { ui } from '../i18n/ui'
 import type { Stepper } from '../iso'
 
 /**
- * Phones and tablets (below lg): while the player is on screen but its own controls are not (reading the code or the
- * console under it, or the scene above them), a compact bar pinned to the bottom of the screen steps the lesson.
+ * Phones and tablets (below lg): once the reader has scrolled past the player's own controls (reading the code or the
+ * console under them) and the player is still on screen, a compact bar pinned to the bottom of the screen steps the
+ * lesson. Not before: while the title and scene are in view, the controls are just below.
  */
 export function PhoneStepBar({
   stepper: s,
@@ -20,20 +21,30 @@ export function PhoneStepBar({
   controls: RefObject<HTMLElement | null>
 }) {
   const t = useT()
-  const [inPlayer, setInPlayer] = useState(false)
-  const [controlsSeen, setControlsSeen] = useState(true)
+  const [show, setShow] = useState(false)
 
+  // Checked on scroll and resize (an observer misses a jump from below the screen straight to above it).
   useEffect(() => {
-    const p = player.current
-    const c = controls.current
-    if (!p || !c) return
-    const a = new IntersectionObserver(([e]) => setInPlayer(e.isIntersecting))
-    const b = new IntersectionObserver(([e]) => setControlsSeen(e.isIntersecting), { threshold: 0.5 })
-    a.observe(p)
-    b.observe(c)
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const p = player.current?.getBoundingClientRect()
+      const c = controls.current?.getBoundingClientRect()
+      if (!p || !c) return
+      const past = c.top + c.height / 2 < 0
+      const inPlayer = p.bottom > 0 && p.top < window.innerHeight
+      setShow(past && inPlayer)
+    }
+    const queue = () => {
+      if (!frame) frame = requestAnimationFrame(check)
+    }
+    check()
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
     return () => {
-      a.disconnect()
-      b.disconnect()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
     }
   }, [player, controls])
 
@@ -41,7 +52,7 @@ export function PhoneStepBar({
     'inline-flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-line bg-surface-2 text-ink active:scale-95 disabled:opacity-40'
   return (
     <AnimatePresence>
-      {inPlayer && !controlsSeen && (
+      {show && (
         <motion.div
           role="group"
           aria-label={t(ui.steps)}

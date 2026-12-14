@@ -6,6 +6,8 @@ import { ui } from '../i18n/ui'
 import { findLesson, lessonText, trackText, tracksFor } from '../lessons/registry'
 import { NextLessonCard } from '../components/NextLesson'
 
+const crumb = 'inline-flex min-h-9 items-center hover:text-ink sm:min-h-11'
+
 export function LessonPage({ course }: { course: CourseId }) {
   const { slug } = useParams()
   const lesson = findLesson(course, slug)
@@ -39,34 +41,33 @@ export function LessonPage({ course }: { course: CourseId }) {
     <div className="mx-auto max-w-[1240px] px-5 pb-28 pt-10 sm:px-8">
       {/* Lessons / Course – Track title (Track n) – Topic; each part but the topic links back. */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 font-mono text-xs text-muted">
-        <LangLink
-          to={coursePath(course, '/?section=lessons')}
-          className="inline-flex min-h-9 items-center hover:text-ink sm:min-h-11"
-        >
+        <LangLink to={coursePath(course, '/?section=lessons')} className={crumb}>
           {t(ui.breadcrumbLessons)}
         </LangLink>
-        <span aria-hidden="true">/</span>
-        <LangLink to={coursePath(course)} className="inline-flex min-h-9 items-center hover:text-ink sm:min-h-11">
-          {courseInfo[course].label}
-        </LangLink>
+        {/* Each separator stays on the same line as the part after it, so a wrapped line never ends in a dash. */}
+        <span className="inline-flex items-center gap-2">
+          <span aria-hidden="true">/</span>
+          <LangLink to={coursePath(course)} className={crumb}>
+            {courseInfo[course].label}
+          </LangLink>
+        </span>
         {track && (
-          <>
+          <span className="inline-flex items-center gap-2">
             <span aria-hidden="true">–</span>
-            <LangLink
-              to={coursePath(course, `/?section=track-${track.id}`)}
-              className="inline-flex min-h-9 items-center hover:text-ink sm:min-h-11"
-            >
+            <LangLink to={coursePath(course, `/?section=track-${track.id}`)} className={crumb}>
               {trackText(track, lang).title} ({t(ui.track)} {trackNo})
             </LangLink>
-          </>
+          </span>
         )}
-        <span aria-hidden="true">–</span>
-        <span className="text-ink" aria-current="page">
-          {text.topic}
+        <span className="inline-flex min-h-9 items-center gap-2 sm:min-h-11">
+          <span aria-hidden="true">–</span>
+          <span className="text-ink" aria-current="page">
+            {text.topic}
+          </span>
         </span>
       </nav>
       <header className="mb-10 mt-2 max-w-[60ch]">
-        <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.025em]">
+        <h1 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.025em]">
           {text.title}
         </h1>
         <p className="mt-4 text-lg text-muted">{text.summary}</p>
