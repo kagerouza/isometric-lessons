@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { courseFromPath, courseInfo, coursePath } from '../courses'
 import { LangLink, LangSwitch, useT } from '../i18n'
+import { Search } from './Search'
 import { ui } from '../i18n/ui'
 import { CourseMenus } from './CourseMenu'
 
@@ -41,12 +42,13 @@ export function Layout() {
             <CourseMenus course={practice ? null : course} />
             <LangLink
               to={coursePath(course, '/?section=lessons')}
-              className="hidden h-11 items-center px-2 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex lg:hidden xl:inline-flex"
+              className="hidden h-11 items-center px-2 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex"
             >
               {t(ui.navLessons)}
             </LangLink>
           </nav>
-          <div className="shrink-0">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+            <Search />
             <LangSwitch />
           </div>
         </div>

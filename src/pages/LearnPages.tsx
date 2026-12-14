@@ -6,7 +6,8 @@ import { LangLink, useLang, useT } from '../i18n'
 import { concepts } from '../learn/concepts'
 import { findLesson, lessonPath, type LessonRef } from '../learn/lessonRef'
 import { paths } from '../learn/paths'
-import { lessonKey, useDocTitle, useProgress } from '../learn/progress'
+import { lessonKey, resetLessons, useDocTitle, useProgress } from '../learn/progress'
+import { ResetProgress } from '../components/ResetProgress'
 
 const copy = {
   paths: { en: 'Paths', az: 'Yollar' },
@@ -25,6 +26,7 @@ const copy = {
   minutes: { en: 'min', az: 'dəq' },
   carry: { en: 'What carries over', az: 'Nə keçir' },
   notFound: { en: 'Nothing here.', az: 'Burada heç nə yoxdur.' },
+  reset: { en: 'Clear finished lessons', az: 'Bitmiş dərsləri sil' },
   storage: { en: 'Ticks are saved in this browser only.', az: 'İşarələr yalnız bu brauzerdə saxlanır.' },
   stepsLeft: { en: 'left', az: 'qalıb' },
 }
@@ -111,7 +113,7 @@ export function PathsIndex() {
           )
         })}
       </ul>
-      <p className="mt-8 text-sm text-muted">{t(copy.storage)}</p>
+      <ResetProgress note={copy.storage} label={copy.reset} onReset={resetLessons} />
     </div>
   )
 }
@@ -194,7 +196,7 @@ export function PathPage() {
           )
         })}
       </ol>
-      <p className="mt-8 text-sm text-muted">{t(copy.storage)}</p>
+      <ResetProgress note={copy.storage} label={copy.reset} onReset={resetLessons} />
     </div>
   )
 }

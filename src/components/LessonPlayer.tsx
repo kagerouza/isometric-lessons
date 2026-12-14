@@ -70,14 +70,17 @@ export function LessonPlayer<S extends BaseStep>({
   const caption = copy?.[stepper.index]?.caption ?? step.caption
   const legendLabel = (i: number, en: string) => (lang === 'az' ? (az?.legend?.[i] ?? en) : en)
 
-  // Reaching the last step counts as finishing the lesson (paths and course menus tick it).
+  // Finishing = reaching the last step after seeing most of them (at least 60%), so jumping straight to the end
+  // on the step track doesn't count. Paths, course menus and lesson cards tick finished lessons.
   const { pathname } = useLocation()
   const atEnd = stepper.index === steps.length - 1
   const slug = pathname.split('/').pop() ?? ''
   const activeCode = step.line ? code.split('\n')[step.line - 1]?.trim() : undefined
+  const seen = useRef(new Set<number>())
+  seen.current.add(stepper.index)
   useEffect(() => {
-    if (atEnd) markDone(lessonKey(courseFromPath(pathname), slug))
-  }, [atEnd, pathname, slug])
+    if (atEnd && seen.current.size >= Math.ceil(steps.length * 0.6)) markDone(lessonKey(courseFromPath(pathname), slug))
+  }, [atEnd, pathname, slug, steps.length])
 
   // Crop the empty floor above and below the scene: measured once over every step, then applied to the live svg.
   const probe = useRef<HTMLDivElement>(null)

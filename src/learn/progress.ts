@@ -78,6 +78,12 @@ export function useProgress(): Store {
 
 export const lessonKey = (course: string, slug: string) => `${course}/${slug}`
 
+/** Forget finished lessons (the gym keeps its schedule). */
+export const resetLessons = () => write({ ...read(), done: {} })
+
+/** Forget the gym: every card new again, no streak (finished lessons stay). */
+export const resetGym = () => write({ ...read(), cards: {}, days: [] })
+
 export function markDone(key: string) {
   const s = read()
   if (s.done[key]) return
@@ -86,7 +92,7 @@ export function markDone(key: string) {
 
 const DAY = 86_400_000
 
-/** Grade a review card: a hit doubles the gap (1 → 2 → 4 … days, at most 60), a miss brings it back in 2 days. */
+/** Grade a review card: a first hit brings it back in a week, later hits double the gap (at most 60 days); a miss brings it back in 2 days. */
 export function grade(id: string, hit: boolean, now = Date.now()) {
   const s = read()
   const c = s.cards[id] ?? { interval: 0, due: now, seen: 0, missed: 0 }

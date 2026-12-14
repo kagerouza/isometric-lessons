@@ -31,18 +31,34 @@ export const PRACTICE = [
     to: '/paths',
     label: { en: 'Paths by role', az: 'Rola görə yollar' },
     meta: { en: `${paths.length} paths`, az: `${paths.length} yol` },
+    blurb: {
+      en: 'Frontend, backend, mobile and desktop, or reviewing AI-written code: lessons from several courses in order.',
+      az: 'Frontend, backend, mobil və desktop, ya da AI-ın yazdığı kodu review etmək: bir neçə kursdan dərslər ardıcıllıqla.',
+    },
   },
-  { to: '/gym', label: { en: 'Review gym', az: 'Review gym' }, meta: { en: '5 a day', az: 'gündə 5' } },
+  {
+    to: '/gym',
+    label: { en: 'Review gym', az: 'Review gym' },
+    meta: { en: '5 a day', az: 'gündə 5' },
+    blurb: {
+      en: 'Five "would you approve this?" reviews a day from every course, coming back until they stick.',
+      az: 'Hər kursdan gündə beş "bunu approve edərdinmi?" review-u, yadda qalana qədər geri qayıdır.',
+    },
+  },
   {
     to: '/concepts',
     label: { en: 'One idea, many runtimes', az: 'Bir ideya, çox runtime' },
     meta: { en: `${concepts.length} ideas`, az: `${concepts.length} ideya` },
+    blurb: {
+      en: 'One thread, stale copies, identity, races, boundaries: the same idea in the browser, Node, React Native and more.',
+      az: 'Bir thread, köhnəlmiş surətlər, identity, race-lər, sərhədlər: eyni ideya brauzerdə, Node-da, React Native-də və s.',
+    },
   },
 ] as const
 
 /**
- * The navbar's menus. From lg up, one menu per group of COURSE_GROUPS plus Practice, the button marked when the current
- * page is in it; below lg, one menu showing where you are that holds every group (five buttons don't fit).
+ * The navbar's menus. From xl up, one menu per group of COURSE_GROUPS plus Practice, the button marked when the current
+ * page is in it; below xl, one menu showing where you are that holds every group (five buttons and search fit only from 1280 px).
  * `course` is null on the practice pages.
  */
 export function CourseMenus({ course }: { course: CourseId | null }) {
@@ -80,7 +96,7 @@ export function CourseMenus({ course }: { course: CourseId | null }) {
   const here = practice.links.find((l) => l.current)?.label ?? (course ? courseInfo[course].label : '')
   return (
     <>
-      <div className="flex items-center gap-1.5 lg:hidden">
+      <div className="flex items-center gap-1.5 xl:hidden">
         <CourseMenu
           groups={[...groups, practice]}
           label={
@@ -91,7 +107,7 @@ export function CourseMenus({ course }: { course: CourseId | null }) {
           }
         />
       </div>
-      <div className="hidden items-center gap-1.5 lg:flex">
+      <div className="hidden items-center gap-1.5 xl:flex">
         {[...groups, practice].map((g) => (
           <CourseMenu key={g.id} groups={[g]} label={g.title} current={g.links.some((l) => l.current)} />
         ))}

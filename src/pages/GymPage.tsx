@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Quiz } from '../components/Quiz'
+import { ResetProgress } from '../components/ResetProgress'
 import { courseInfo } from '../courses'
 import { LangLink, useLang, useT } from '../i18n'
 import { findLesson, lessonPath } from '../learn/lessonRef'
-import { useDocTitle, finishDay, grade, streak, today, useProgress, type Card } from '../learn/progress'
+import { useDocTitle, finishDay, grade, streak, today, useProgress, type Card, resetGym } from '../learn/progress'
 import { reviews, type Review } from '../learn/reviews.gen'
 
 const SET = 5
@@ -58,6 +59,7 @@ const copy = {
   streakLabel: { en: 'day streak', az: 'gün ardıcıl' },
   seenLabel: { en: 'reviews seen', az: 'review görülüb' },
   dueLabel: { en: 'due now', az: 'indi vaxtıdır' },
+  reset: { en: 'Reset the gym', az: 'Gym-i sıfırla' },
   storage: {
     en: 'Progress is saved in this browser only.',
     az: 'İrəliləyiş yalnız bu brauzerdə saxlanır.',
@@ -147,7 +149,15 @@ export function GymPage() {
           </div>
         )}
       </div>
-      <p className="mt-8 text-sm text-muted">{t(copy.storage)}</p>
+      <ResetProgress
+        note={copy.storage}
+        label={copy.reset}
+        onReset={() => {
+          resetGym()
+          setRound((r) => r + 1)
+          setAt(0)
+        }}
+      />
     </div>
   )
 }

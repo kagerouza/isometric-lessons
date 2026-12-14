@@ -1,7 +1,8 @@
 /**
  * Collects every lesson's "would you approve this?" review quiz into src/learn/reviews.gen.ts for the review gym.
  *
- *   node scripts/gen-gym.mjs
+ *   node scripts/gen-gym.mjs           write it
+ *   node scripts/gen-gym.mjs --check   fail if it is out of date (run by npm run lint)
  *
  * A review is the <Quiz> in a lesson's index.tsx whose English question mentions "approve"; its Azerbaijani question
  * and explanation are the <Quiz> with the same quizzes[N] in az.tsx. Code and answer stay in each lesson's quizzes.ts
@@ -100,5 +101,15 @@ export const reviews: Review[] = [
 ${entries.join('\n')}
 ]
 `
-writeFileSync('src/learn/reviews.gen.ts', out)
-console.log(`${entries.length} reviews from ${imports.length} lessons`)
+const target = 'src/learn/reviews.gen.ts'
+if (process.argv.includes('--check')) {
+  const current = existsSync(target) ? readFileSync(target, 'utf8').replace(/\r\n/g, '\n') : ''
+  if (current !== out) {
+    console.error(`${target} is out of date: run node scripts/gen-gym.mjs and commit the result.`)
+    process.exit(1)
+  }
+  console.log(`gym up to date: ${entries.length} reviews`)
+} else {
+  writeFileSync(target, out)
+  console.log(`${entries.length} reviews from ${imports.length} lessons`)
+}
