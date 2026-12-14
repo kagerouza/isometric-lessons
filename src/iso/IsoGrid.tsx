@@ -16,7 +16,7 @@ export function IsoGrid({ cols, rows }: IsoGridProps) {
     lines.push(<polyline key={`y${y}`} points={pts([{ x: 0, y }, { x: cols, y }])} />)
   }
   return (
-    <g aria-hidden="true">
+    <g aria-hidden="true" data-iso-floor="">
       <polygon
         points={pts([
           { x: 0, y: 0 },

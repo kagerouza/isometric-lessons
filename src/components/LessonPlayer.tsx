@@ -1,10 +1,12 @@
-import type { ReactNode } from 'react'
+import { MotionConfig } from 'motion/react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
 import { useStepper } from '../iso'
 import { CodePanel } from './CodePanel'
 import { ConsolePanel } from './ConsolePanel'
 import { StepControls } from './StepControls'
+import { useSceneCrop } from './useSceneCrop'
 
 /** The fields every lesson step must have; lessons add their own zone state on top. */
 export interface BaseStep {
@@ -41,7 +43,15 @@ interface LessonPlayerProps<S extends BaseStep> {
  * The interactive half of a lesson: isometric scene, step caption, transport controls,
  * highlighted code and console. Layout: scene left, code right (stacked on mobile).
  */
-export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend, outputTitle, az, renderScene }: LessonPlayerProps<S>) {
+export function LessonPlayer<S extends BaseStep>({
+  code,
+  filename,
+  steps,
+  legend,
+  outputTitle,
+  az,
+  renderScene,
+}: LessonPlayerProps<S>) {
   const stepper = useStepper(steps.length)
   const step = steps[stepper.index]
   const lang = useLang()
@@ -55,6 +65,14 @@ export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend
   const caption = copy?.[stepper.index]?.caption ?? step.caption
   const legendLabel = (i: number, en: string) => (lang === 'az' ? (az?.legend?.[i] ?? en) : en)
 
+  // Crop the empty floor above and below the scene: measured once over every step, then applied to the live svg.
+  const probe = useRef<HTMLDivElement>(null)
+  const frame = useRef<HTMLDivElement>(null)
+  const crop = useSceneCrop(probe, `${filename}:${steps.length}`)
+  useLayoutEffect(() => {
+    if (crop.box) frame.current?.querySelector('svg[viewBox]')?.setAttribute('viewBox', crop.box)
+  })
+
   return (
     <section
       aria-label={t(ui.walkthrough)}
@@ -62,9 +80,8 @@ export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend
     >
       <div className="flex min-w-0 flex-col gap-5">
         <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-line bg-[radial-gradient(120%_90%_at_50%_0%,#142033_0%,var(--bg)_70%)] p-3 sm:p-5">
-          {renderScene(step, stepper.index)}
           {legend && (
-            <ul className="pointer-events-none absolute left-4 right-4 top-4 hidden flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-muted sm:flex">
+            <ul className="mb-2 hidden flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-muted sm:flex">
               {legend.map(({ swatch, label }, i) => (
                 <li key={label} className="flex items-center gap-1.5 whitespace-nowrap">
                   <span className={`h-2 w-2 rounded-[2px] ${swatch}`} aria-hidden="true" />
@@ -72,6 +89,22 @@ export function LessonPlayer<S extends BaseStep>({ code, filename, steps, legend
                 </li>
               ))}
             </ul>
+          )}
+          <div ref={frame}>{renderScene(step, stepper.index)}</div>
+          {!crop.measured && (
+            // Every step, drawn once without motion so the crop can be measured; removed right after.
+            <div
+              ref={probe}
+              aria-hidden="true"
+              inert
+              className="pointer-events-none invisible absolute inset-x-0 top-0 -z-10"
+            >
+              <MotionConfig reducedMotion="always">
+                {steps.map((s, i) => (
+                  <div key={i}>{renderScene(s, i)}</div>
+                ))}
+              </MotionConfig>
+            </div>
           )}
         </div>
         <div aria-live="polite" className="min-h-[7.5rem]">
