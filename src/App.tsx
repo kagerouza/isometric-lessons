@@ -28,7 +28,7 @@ function LangRoot({ lang }: { lang: Lang }) {
 // data structures and algorithms under /dsa, the web platform under /web,
 // debugging and profiling under /debug, PostgreSQL under /pg,
 // concurrency and failure under /concurrency, security under /security,
-// testing under /testing, git under /git, shipping under /shipping, electron under /electron, react native under /react-native.
+// testing under /testing, git under /git, shipping under /shipping, electron under /electron, react native under /react-native, llm apps under /llm.
 // Every page exists under /az too.
 // Cross-course practice pages, loaded on demand (the gym imports every lesson's review quiz).
 const GymPage = lazy(() => import('./pages/GymPage').then((m) => ({ default: m.GymPage })))
@@ -74,6 +74,8 @@ const pages: RouteObject[] = [
   { path: 'electron/lessons/:slug', element: <LessonPage course="electron" /> },
   { path: 'react-native', element: <Home course="rn" /> },
   { path: 'react-native/lessons/:slug', element: <LessonPage course="rn" /> },
+  { path: 'llm', element: <Home course="llm" /> },
+  { path: 'llm/lessons/:slug', element: <LessonPage course="llm" /> },
   { path: 'paths', element: later(<PathsIndex />) },
   { path: 'paths/:id', element: later(<PathPage />) },
   { path: 'gym', element: later(<GymPage />) },

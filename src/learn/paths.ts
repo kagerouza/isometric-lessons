@@ -61,6 +61,18 @@ export const paths: LearningPath[] = [
       ship/stale-clients sec/secrets`),
   },
   {
+    id: 'llm',
+    title: { en: 'Building with LLMs', az: 'LLM ilə qurmaq' },
+    blurb: {
+      en: 'For people adding a language model to a product: what tokens and the window cost, the tool loop your code runs, output you check, and the attacks and failures to plan for.',
+      az: 'Məhsula dil modeli əlavə edənlər üçün: token-lərin və window-un qiyməti, kodunun işlətdiyi tool dövrü, yoxladığın output, planlaşdırmalı olduğun hücumlar və fail-lər.',
+    },
+    lessons: list(`
+      llm/tokens llm/context-window llm/sampling llm/grounding llm/prompts-are-code
+      llm/structured-output llm/tool-loop llm/streaming llm/embeddings llm/rag-chunking llm/cost-and-caching
+      sec/xss llm/prompt-injection llm/too-much-power conc/retries-backoff llm/failures llm/evals`),
+  },
+  {
     id: 'review',
     title: { en: 'Reviewing AI-written code', az: 'AI-ın yazdığı kodu review etmək' },
     blurb: {
@@ -72,7 +84,7 @@ export const paths: LearningPath[] = [
       conc/check-then-act conc/double-submits pg/lost-updates pg/n-plus-one
       sec/xss sec/broken-authorization sec/review-endpoint
       react/stale-closures testing/review-test-suite git/secrets-in-history git/reviewing-history
-      ship/review-deploy electron/review-electron-app rn/review-rn-screen debug/debugging-session`),
+      ship/review-deploy llm/prompt-injection electron/review-electron-app rn/review-rn-screen debug/debugging-session`),
   },
 ]
 

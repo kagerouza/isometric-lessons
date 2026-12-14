@@ -70,6 +70,10 @@ preload and page in one listing) checked with `scripts/check-electron.mjs` with 
 Follow `src/lessons/ship/secrets-in-the-build/` and the Shipping course section of CLAUDE.md: Node samples checked with
 `check-pg.mjs`, production pieces (load balancer, CDN, signals, clock) modelled inside the sample and said so.
 
+**LLM apps lessons** go in `src/lessons/llm/<slug>/` and are enabled in the `built` map of `src/lessons/llm/registry.ts`.
+Follow `src/lessons/llm/tokens/` and the LLM apps course section of CLAUDE.md: plain Node samples with a small seeded fake
+model inside (everything around it real code), checked with `check-dsa-lesson.mjs`.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

@@ -136,6 +136,13 @@ export const ui = {
     az: 'React Native-in JSX-inlə nə etdiyini gör: DOM əvəzinə native view-lar, pəncərə render edən siyahılar, JS thread-dən çıxan animasiyalar və altda işləməyə davam edən ekranlar.',
   },
   rnSceneLabel: { en: 'Isometric blocks around a React Native app', az: 'React Native tətbiqi ətrafında izometrik bloklar' },
+  llmKicker: { en: 'LLM apps, visualised', az: 'LLM tətbiqləri, vizual şəkildə' },
+  llmTitle: { en: 'The model predicts the next token. Your code does everything else.', az: 'Model növbəti token-i təxmin edir. Qalan hər şeyi sənin kodun edir.' },
+  llmBody: {
+    en: 'See what happens to your text on the way in and the answer on the way out: tokens that cost money, a window that fills up, a tool loop your code runs, and a document that gives the model new orders.',
+    az: 'Mətninin içəri gedərkən, cavabın isə çıxarkən başına nə gəldiyini gör: pul tutan token-lər, dolan window, kodunun işlətdiyi tool dövrü və modelə yeni əmrlər verən sənəd.',
+  },
+  llmSceneLabel: { en: 'Isometric blocks around a language model call', az: 'Dil modeli çağırışı ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroContinue: { en: 'Continue', az: 'Davam et' },

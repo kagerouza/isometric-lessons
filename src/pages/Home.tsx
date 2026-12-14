@@ -125,6 +125,13 @@ const hero = {
     scene: ui.rnSceneLabel,
     blocks: ['JS', 'UI', 'View', 'FlatList', 'Hermes'],
   },
+  llm: {
+    kicker: ui.llmKicker,
+    title: ui.llmTitle,
+    body: ui.llmBody,
+    scene: ui.llmSceneLabel,
+    blocks: ['prompt', 'token', 'tool', 'cache', 'eval'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {

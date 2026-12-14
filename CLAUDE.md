@@ -101,9 +101,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar (`components/CourseMenu.tsx`) has one menu per group of `COURSE_GROUPS` (`courses.ts`) from xl up (1280 px), the current course's
   group marked with an amber dot; below xl, one button showing the current course opens every group. Each course shows its lesson count.
@@ -550,3 +550,35 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   inline and the menus move left; below that it slides out over them. It searches every built lesson's title, summary
   and topic in both languages plus its course name (every word must match, title hits first); new lessons are found
   automatically. The header row spans the full width: logo far left, the language switch far right.
+
+## LLM apps course (building with language models)
+
+- Lessons: `src/lessons/llm/<slug>/` (same five files; imports go up three levels), listed in `src/lessons/llm/registry.ts`
+  (a lesson is built once its line in `built` is uncommented), served at `/llm/lessons/<slug>` (and `/az/llm/…`); CourseId
+  `llm`, navbar group "AI". Reference lesson: `src/lessons/llm/tokens/`. Tracks: what the model does with your text,
+  building on the API, shipping it safely. One of each lesson's three quizzes is a "would you approve this?" review of
+  AI-written code that calls a model. Link instead of repeating: Security `secrets` / `xss`, Concurrency `retries-backoff`
+  / `timeouts`, Testing lessons for evals, Algorithms `hash-maps` where useful.
+- **Samples are simulated, on purpose:** there is no API key on this machine, and real output changes between runs. Each
+  sample is plain CommonJS Node with no imports and a small **fake model** inside it, marked `// fake model:` (rules or
+  a seeded table, a few lines), so the output is the same on every run. Everything around the model is real code: a real
+  BPE merge loop on a tiny vocabulary, real cosine similarity, real `JSON.parse` and validation, a tool loop shaped like the
+  Anthropic Messages API (`content` blocks `text` / `tool_use { id, name, input }`, `tool_result { tool_use_id, content }`,
+  `stop_reason` `end_turn` / `tool_use` / `max_tokens`, `usage { input_tokens, output_tokens }`). Every article says the
+  model is simulated, and shows the real SDK call (`@anthropic-ai/sdk`, `client.messages.create({ model: 'claude-opus-5-5',
+  max_tokens, messages })`) in a Trap or section. Token counts from the toy tokenizer are illustrative: say so; real
+  counts come from the API's token counting endpoint. Randomness only from a seeded generator (mulberry32).
+- **Verify for real:** run the sample with `node` from the scratchpad, then `node scripts/check-dsa-lesson.mjs
+  src/lessons/llm/<slug>` re-runs the lesson's `code` and every quiz exactly as the page shows them. Copy output verbatim;
+  never write it from memory. Quiz answers join printed lines with ` · `. Async samples wrap the body in
+  `;(async () => { … })()`.
+- `filename` is `<slug>.js` (quizzes `predict.js`), `outputTitle="node"`. At most ~52 characters per line and ~45 lines.
+- Colours: amber (`stack`) = the token, request or call in flight, the step in focus; sky (`macro`) = what is held or sent
+  at rest (the prompt, history, documents, chunks, the context window); green (`micro`) = validated, grounded, retrieved and
+  relevant, a cache hit, allowed, the fix; coral (`webapi`) = cost, a made-up answer, an injected instruction, dropped,
+  invalid, a failure; slate (`neutral`, swatch `bg-neutral`) = idle, outside the window, not retrieved, ignored. What went
+  wrong gets `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: your code on the left (the prompt, the
+  messages it builds), the model call in the middle (the context window as a row or stack of token plates, the sampler,
+  the loop), what comes back or what it touches on the right (the answer, tools, documents, the bill). Thin plates hold
+  about 13 characters at w=2.8 and 15 at w=3.2.

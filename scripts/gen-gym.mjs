@@ -31,6 +31,7 @@ const courseDirs = {
   ship: 'ship',
   electron: 'electron',
   rn: 'rn',
+  llm: 'llm',
 }
 
 /** Props of each <Quiz …/> in a file: string attributes plus the quizzes index. */
