@@ -3,7 +3,7 @@ import { courseInfo, coursePath, type CourseId } from '../courses'
 import { useParams } from 'react-router-dom'
 import { LangLink, useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
-import { findLesson, lessonText } from '../lessons/registry'
+import { findLesson, lessonText, trackText, tracksFor } from '../lessons/registry'
 import { NextLessonCard } from '../components/NextLesson'
 
 export function LessonPage({ course }: { course: CourseId }) {
@@ -32,16 +32,38 @@ export function LessonPage({ course }: { course: CourseId }) {
 
   const { Component } = lesson
   const text = lessonText(lesson, lang)
+  const tracks = tracksFor(course)
+  const track = tracks.find((tr) => tr.id === lesson.track)
+  const trackNo = track ? tracks.indexOf(track) + 1 : 0
   return (
     <div className="mx-auto max-w-[1240px] px-5 pb-28 pt-10 sm:px-8">
-      <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted">
-        <LangLink to={coursePath(course)} className="inline-flex h-11 items-center hover:text-ink">
+      {/* Lessons / Course – Track title (Track n) – Topic; each part but the topic links back. */}
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 font-mono text-xs text-muted">
+        <LangLink
+          to={coursePath(course, '/?section=lessons')}
+          className="inline-flex min-h-9 items-center hover:text-ink sm:min-h-11"
+        >
           {t(ui.breadcrumbLessons)}
         </LangLink>
-        <span className="mx-2" aria-hidden="true">
-          /
+        <span aria-hidden="true">/</span>
+        <LangLink to={coursePath(course)} className="inline-flex min-h-9 items-center hover:text-ink sm:min-h-11">
+          {courseInfo[course].label}
+        </LangLink>
+        {track && (
+          <>
+            <span aria-hidden="true">–</span>
+            <LangLink
+              to={coursePath(course, `/?section=track-${track.id}`)}
+              className="inline-flex min-h-9 items-center hover:text-ink sm:min-h-11"
+            >
+              {trackText(track, lang).title} ({t(ui.track)} {trackNo})
+            </LangLink>
+          </>
+        )}
+        <span aria-hidden="true">–</span>
+        <span className="text-ink" aria-current="page">
+          {text.topic}
         </span>
-        <span className="text-ink">{text.topic}</span>
       </nav>
       <header className="mb-10 mt-2 max-w-[60ch]">
         <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.025em]">
