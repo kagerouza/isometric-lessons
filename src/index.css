@@ -42,6 +42,10 @@ body {
   outline-offset: 3px;
   border-radius: 6px;
 }
+/* The search field shows focus on its frame instead (a soft border and glow, see Search.tsx). */
+.search-input:focus-visible {
+  outline: none;
+}
 
 /* Shiki output: let our surface show through, highlight the active line */
 .code-panel pre.shiki {

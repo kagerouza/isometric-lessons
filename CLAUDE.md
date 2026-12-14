@@ -545,6 +545,8 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - Progress (`src/learn/progress.ts`) lives in localStorage only: a lesson counts as done when its last step is reached
   after at least 60% of its steps were seen (LessonPlayer marks it; jumping to the end doesn't count). Reset
   links on the Paths and Gym pages clear one part each. Gym cards come back in 2 days when missed, a week when got, then doubling up to 60 days.
-- **Search** (`components/Search.tsx`, the navbar's magnifier, `/` or Ctrl/⌘+K): every built lesson's title, summary and
-  topic in both languages plus its course name; every word must match, title hits first. New lessons are found
-  automatically.
+- **Search** (`components/Search.tsx`): the navbar's magnifier (or `/`, Ctrl/⌘+K) opens a field in its place, results
+  drop down under it, Enter opens the highlighted one; Esc, × or a click outside closes it. From 2xl the field sits
+  inline and the menus move left; below that it slides out over them. It searches every built lesson's title, summary
+  and topic in both languages plus its course name (every word must match, title hits first); new lessons are found
+  automatically. The header row spans the full width: logo far left, the language switch far right.

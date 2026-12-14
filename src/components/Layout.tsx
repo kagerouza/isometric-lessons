@@ -26,8 +26,8 @@ export function Layout() {
         {t(ui.skip)}
       </a>
       <header className="relative z-30 border-b border-line">
-        {/* One row at every width: logo, the course menu and Lessons link, the language switch. */}
-        <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
+        {/* One row at every width, edge to edge: logo on the left; menus, search and the language switch on the right. */}
+        <div className="flex h-16 items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
           <LangLink
             to="/"
             aria-label={`isometric${suffix}`}
