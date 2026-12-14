@@ -138,6 +138,11 @@ export const ui = {
   rnSceneLabel: { en: 'Isometric blocks around a React Native app', az: 'React Native tətbiqi ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
+  heroContinue: { en: 'Continue', az: 'Davam et' },
+  doneMark: { en: 'done', az: 'bitib' },
+  nextLesson: { en: 'Next lesson', az: 'Növbəti dərs' },
+  lastLesson: { en: 'That was the last lesson in this course.', az: 'Bu, kursun son dərsi idi.' },
+  tryPaths: { en: 'See the paths across courses', az: 'Kurslar arası yollara bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },
 
   lessonsTitle: { en: 'Lessons', az: 'Dərslər' },

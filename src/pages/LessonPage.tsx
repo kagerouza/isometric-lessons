@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom'
 import { LangLink, useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
 import { findLesson, lessonText } from '../lessons/registry'
+import { NextLessonCard } from '../components/NextLesson'
 
 export function LessonPage({ course }: { course: CourseId }) {
   const { slug } = useParams()
@@ -52,6 +53,7 @@ export function LessonPage({ course }: { course: CourseId }) {
         {/* key: remount on language change so step state and article reset cleanly */}
         <Component key={lang} />
       </Suspense>
+      <NextLessonCard course={course} slug={lesson.slug} />
     </div>
   )
 }

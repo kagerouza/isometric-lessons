@@ -9,6 +9,8 @@ import { StepControls } from './StepControls'
 import { useLocation } from 'react-router-dom'
 import { courseFromPath } from '../courses'
 import { lessonKey, markDone } from '../learn/progress'
+import { NextLessonLink } from './NextLesson'
+import { PhoneStepBar } from './PhoneStepBar'
 import { useSceneCrop } from './useSceneCrop'
 
 /** The fields every lesson step must have; lessons add their own zone state on top. */
@@ -71,14 +73,17 @@ export function LessonPlayer<S extends BaseStep>({
   // Reaching the last step counts as finishing the lesson (paths and course menus tick it).
   const { pathname } = useLocation()
   const atEnd = stepper.index === steps.length - 1
+  const slug = pathname.split('/').pop() ?? ''
   const activeCode = step.line ? code.split('\n')[step.line - 1]?.trim() : undefined
   useEffect(() => {
-    if (atEnd) markDone(lessonKey(courseFromPath(pathname), pathname.split('/').pop() ?? ''))
-  }, [atEnd, pathname])
+    if (atEnd) markDone(lessonKey(courseFromPath(pathname), slug))
+  }, [atEnd, pathname, slug])
 
   // Crop the empty floor above and below the scene: measured once over every step, then applied to the live svg.
   const probe = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLDivElement>(null)
+  const player = useRef<HTMLElement>(null)
+  const controls = useRef<HTMLDivElement>(null)
   const crop = useSceneCrop(probe, `${filename}:${steps.length}`)
   useLayoutEffect(() => {
     if (crop.box) frame.current?.querySelector('svg[viewBox]')?.setAttribute('viewBox', crop.box)
@@ -86,11 +91,13 @@ export function LessonPlayer<S extends BaseStep>({
 
   return (
     <section
+      ref={player}
       aria-label={t(ui.walkthrough)}
-      className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8"
+      className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-16 lg:pb-0 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8"
     >
       <div className="flex min-w-0 flex-col gap-5">
-        <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-line bg-[radial-gradient(120%_90%_at_50%_0%,#142033_0%,var(--bg)_70%)] p-3 sm:p-5">
+        {/* Below sm the scene runs edge to edge with little padding: about 15% larger on a phone. */}
+        <div className="relative -mx-5 overflow-hidden border-y border-line bg-[radial-gradient(120%_90%_at_50%_0%,#142033_0%,var(--bg)_70%)] px-1 py-2 sm:mx-0 sm:rounded-[var(--radius-lg)] sm:border sm:p-5">
           {legend && (
             <ul className="mb-2 hidden flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-muted sm:flex">
               {legend.map(({ swatch, label }, i) => (
@@ -134,7 +141,10 @@ export function LessonPlayer<S extends BaseStep>({
             <span className="truncate whitespace-pre">{activeCode}</span>
           </p>
         )}
-        <StepControls stepper={stepper} titles={titles} />
+        <div ref={controls}>
+          <StepControls stepper={stepper} titles={titles} />
+        </div>
+        {atEnd && <NextLessonLink course={courseFromPath(pathname)} slug={slug} />}
       </div>
 
       {/* From lg up, code and console share one screen-high column: the code scrolls inside itself, the console stays whole. */}
@@ -144,6 +154,7 @@ export function LessonPlayer<S extends BaseStep>({
           <ConsolePanel lines={step.out} prev={steps[stepper.index - 1]?.out ?? []} title={outputTitle} fit />
         </div>
       </div>
+      <PhoneStepBar stepper={stepper} titles={titles} player={player} controls={controls} />
     </section>
   )
 }

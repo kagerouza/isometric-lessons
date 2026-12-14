@@ -38,7 +38,8 @@ src/
       Scene.tsx        renders one Step as an isometric SVG
       index.tsx        default export: scene + controls + code + console + article
   components/          LessonPlayer (scene+controls+code+console), Prose (article parts), Quiz,
-                       CodePanel, ConsolePanel, StepControls, Layout, LessonThumb
+                       CodePanel, ConsolePanel, StepControls, Layout, LessonThumb, NextLesson (end-of-lesson
+                       card), PhoneStepBar (step bar pinned to the bottom below lg)
   pages/               Home, HeroScene, LessonPage (/lessons/:slug)
   styles/tokens.css    colours, radii, motion durations
 ```

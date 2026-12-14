@@ -1,5 +1,5 @@
 import { coursePath, type CourseId } from '../courses'
-import { lessons, tracks, type LessonMeta } from '../lessons/registry'
+import { lessons, lessonsFor, tracks, type LessonMeta } from '../lessons/registry'
 
 /** A lesson named by course and slug, for paths, concept pages and the review gym. */
 export interface LessonRef {
@@ -33,4 +33,18 @@ export function checkRefs(where: string, refs: LessonRef[]) {
 export const ref = (s: string): LessonRef => {
   const [course, slug] = s.split('/')
   return { course: course as CourseId, slug }
+}
+
+/** Built lessons of a course, in course order. */
+export const builtLessons = (course: CourseId) => lessonsFor(course).filter((l) => l.Component)
+
+/** How many of a course's built lessons are done (keys from the progress store). */
+export const doneCount = (done: Record<string, number>, course: CourseId) =>
+  builtLessons(course).filter((l) => done[`${course}/${l.slug}`]).length
+
+/** The built lesson after this one in the same course, if any. */
+export function nextLesson(course: CourseId, slug: string): LessonMeta | undefined {
+  const list = builtLessons(course)
+  const i = list.findIndex((l) => l.slug === slug)
+  return i >= 0 ? list[i + 1] : undefined
 }

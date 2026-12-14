@@ -5,7 +5,9 @@ import { COURSE_GROUPS, courseInfo, coursePath, type CourseId } from '../courses
 import { LangLink, useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
 import { concepts } from '../learn/concepts'
+import { doneCount } from '../learn/lessonRef'
 import { paths } from '../learn/paths'
+import { useProgress } from '../learn/progress'
 import { lessons, tracks } from '../lessons/registry'
 
 /** Built lessons per course, for the count next to each name. */
@@ -47,9 +49,13 @@ export function CourseMenus({ course }: { course: CourseId | null }) {
   const t = useT()
   const lang = useLang()
   const bare = useLocation().pathname.replace(/^\/az(?=\/|$)/, '')
+  const { done } = useProgress()
+  // "15 lessons", or "3/15 lessons" once some are done.
   const count = (c: CourseId) => {
-    const n = lessonCount[c] ?? 0
-    return lang === 'az' ? `${n} dərs` : `${n} ${n === 1 ? 'lesson' : 'lessons'}`
+    const total = lessonCount[c] ?? 0
+    const d = doneCount(done, c)
+    const n = d ? `${d}/${total}` : total
+    return lang === 'az' ? `${n} dərs` : `${n} ${total === 1 ? 'lesson' : 'lessons'}`
   }
   const groups: MenuGroup[] = COURSE_GROUPS.map((g) => ({
     id: g.id,

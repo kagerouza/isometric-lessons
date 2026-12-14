@@ -6,6 +6,8 @@ import { ui } from '../i18n/ui'
 import { LessonThumb } from '../components/LessonThumb'
 import { courseInfo, coursePath, type CourseId } from '../courses'
 import { lessonsFor, lessonText, trackText, tracksFor, type LessonMeta } from '../lessons/registry'
+import { builtLessons, doneCount } from '../learn/lessonRef'
+import { lessonKey, useProgress } from '../learn/progress'
 import { HeroScene } from './HeroScene'
 
 const hero = {
@@ -132,6 +134,11 @@ export function Home({ course }: { course: CourseId }) {
   const copy = hero[course]
   const tracks = tracksFor(course)
   const lessons = lessonsFor(course)
+  const { done } = useProgress()
+  const built = builtLessons(course)
+  const finished = doneCount(done, course)
+  // Once something is done, the main button picks up at the first lesson not done yet.
+  const resume = finished > 0 ? built.find((l) => !done[lessonKey(course, l.slug)]) : undefined
 
   useEffect(() => {
     document.title = courseInfo[course].docTitle
@@ -169,11 +176,19 @@ export function Home({ course }: { course: CourseId }) {
           </motion.p>
           <motion.div {...enter(0.18)} className="mt-9 flex flex-wrap gap-3">
             <LangLink
-              to={coursePath(course, `/lessons/${lessons[0].slug}`)}
+              to={coursePath(course, `/lessons/${(resume ?? lessons[0]).slug}`)}
               className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-md)] bg-stack px-5 font-medium text-[#1c1203] transition-[transform,background-color] duration-150 hover:bg-[#fbbf24] active:scale-[0.97]"
             >
-              {t(ui.heroCta)}
-              <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2}>
+              {resume ? `${t(ui.heroContinue)}: ${lessonText(resume, lang).title}` : t(ui.heroCta)}
+              <svg
+                viewBox="0 0 24 24"
+                width={18}
+                height={18}
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
                 <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </LangLink>
@@ -196,29 +211,38 @@ export function Home({ course }: { course: CourseId }) {
 
       <section id="lessons" className="mx-auto max-w-[1240px] scroll-mt-8 px-5 pb-28 sm:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-14">
-          <h2 className="font-display text-3xl font-semibold tracking-tight">{t(ui.lessonsTitle)}</h2>
+          <div>
+            <h2 className="font-display text-3xl font-semibold tracking-tight">{t(ui.lessonsTitle)}</h2>
+            {finished > 0 && (
+              <p className="mt-2 font-mono text-xs text-micro">
+                {finished} / {built.length} {t(ui.doneMark)}
+              </p>
+            )}
+          </div>
           <p className="max-w-[44ch] text-muted">{t(ui.lessonsIntro)}</p>
         </div>
         <div className="space-y-16">
           {tracks.map((tr, ti) => {
             const tt = trackText(tr, lang)
             return (
-            <section key={tr.id} aria-labelledby={`track-${tr.id}`}>
-              <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="font-mono text-xs text-stack">{t(ui.track)} {ti + 1}</span>
-                <h3 id={`track-${tr.id}`} className="font-display text-xl font-semibold tracking-tight">
-                  {tt.title}
-                </h3>
-                <p className="w-full text-muted sm:w-auto">{tt.blurb}</p>
-              </div>
-              <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-                {lessons
-                  .filter((l) => l.track === tr.id)
-                  .map((l) => (
-                    <LessonCard key={l.slug} lesson={l} index={lessons.indexOf(l)} course={course} />
-                  ))}
-              </ul>
-            </section>
+              <section key={tr.id} aria-labelledby={`track-${tr.id}`}>
+                <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <span className="font-mono text-xs text-stack">
+                    {t(ui.track)} {ti + 1}
+                  </span>
+                  <h3 id={`track-${tr.id}`} className="font-display text-xl font-semibold tracking-tight">
+                    {tt.title}
+                  </h3>
+                  <p className="w-full text-muted sm:w-auto">{tt.blurb}</p>
+                </div>
+                <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                  {lessons
+                    .filter((l) => l.track === tr.id)
+                    .map((l) => (
+                      <LessonCard key={l.slug} lesson={l} index={lessons.indexOf(l)} course={course} />
+                    ))}
+                </ul>
+              </section>
             )
           })}
         </div>
@@ -229,6 +253,7 @@ export function Home({ course }: { course: CourseId }) {
 
 function LessonCard({ lesson: l, index, course }: { lesson: LessonMeta; index: number; course: CourseId }) {
   const [hover, setHover] = useState(false)
+  const done = Boolean(useProgress().done[lessonKey(course, l.slug)])
   const t = useT()
   const text = lessonText(l, useLang())
   const ready = !!l.Component
@@ -245,6 +270,7 @@ function LessonCard({ lesson: l, index, course }: { lesson: LessonMeta; index: n
             {l.minutes} {t(ui.minutes)}
           </span>
           {!ready && <span className="ml-auto rounded-full border border-line px-2 py-0.5">{t(ui.planned)}</span>}
+          {done && <span className="ml-auto text-micro">✓ {t(ui.doneMark)}</span>}
         </p>
         <h4 className="mt-3 font-display text-lg font-semibold leading-snug tracking-tight text-ink">{text.title}</h4>
         <p className="mt-2 text-[15px] text-muted">{text.summary}</p>
