@@ -17,7 +17,7 @@
  * default is 5 s); the whole run is killed by PID after 60 s.
  */
 import { spawn, execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 
@@ -67,7 +67,9 @@ writeFileSync(
   transformIgnorePatterns: ['node_modules/(?!((jest-)?react-native|@react-native(-community)?|@testing-library)/)'],
   setupFiles: [${JSON.stringify(`${rn}/jest/setup.js`)}, ${JSON.stringify(`${d}/setup.js`)}],
   testEnvironment: ${JSON.stringify(`${rn}/jest/react-native-env.js`)},
-  cacheDirectory: ${JSON.stringify(`${nm}/.cache/check-rn-jest`)},
+  // Inside this run's temp folder: Jest keys its cache by rootDir, which is new every run, so a shared cache
+  // was never reused and grew by ~4 MB a run.
+  cacheDirectory: ${JSON.stringify(`${d}/.jest-cache`)},
 }
 `,
 )
