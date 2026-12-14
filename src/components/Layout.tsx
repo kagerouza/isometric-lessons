@@ -2,7 +2,7 @@ import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { courseFromPath, courseInfo, coursePath } from '../courses'
 import { LangLink, LangSwitch, useT } from '../i18n'
 import { ui } from '../i18n/ui'
-import { CourseMenu } from './CourseMenu'
+import { CourseMenus } from './CourseMenu'
 
 export function Layout() {
   const t = useT()
@@ -24,7 +24,7 @@ export function Layout() {
         {/* One row at every width: logo, the course menu and Lessons link, the language switch. */}
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
           <LangLink
-            to={coursePath(course)}
+            to="/"
             aria-label={`isometric${courseInfo[course].suffix}`}
             className="flex h-11 shrink-0 items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight"
           >
@@ -34,7 +34,7 @@ export function Layout() {
             </span>
           </LangLink>
           <nav aria-label={t(ui.navMain)} className="ml-auto flex items-center gap-1 sm:gap-3">
-            <CourseMenu course={course} />
+            <CourseMenus course={course} />
             <LangLink
               to={coursePath(course, '/?section=lessons')}
               className="hidden h-11 items-center px-2 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex"

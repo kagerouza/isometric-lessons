@@ -14,14 +14,62 @@ const lessonCount = lessons.reduce<Partial<Record<CourseId, number>>>((acc, l) =
   return acc
 }, {})
 
+type Group = (typeof COURSE_GROUPS)[number]
+
 /**
- * The navbar's course switcher: a disclosure button showing the current course, opening a panel with every course
- * in its group. Escape, a click outside or picking a course closes it; focus goes to the current course on open and
- * back to the button on Escape. On phones the panel spans the screen under the header.
+ * The navbar's course menus. From lg up, one menu per group of COURSE_GROUPS, its button marked when the current
+ * course is in it; below lg, one menu showing the current course that holds every group (four buttons don't fit).
  */
-export function CourseMenu({ course }: { course: CourseId }) {
+export function CourseMenus({ course }: { course: CourseId }) {
   const t = useT()
   const lang = useLang()
+  return (
+    <>
+      <div className="flex items-center gap-1.5 lg:hidden">
+        <CourseMenu
+          course={course}
+          groups={COURSE_GROUPS}
+          label={
+            <>
+              <span className="sr-only">{t(ui.navCourse)}: </span>
+              {courseInfo[course].label}
+            </>
+          }
+        />
+      </div>
+      <div className="hidden items-center gap-1.5 lg:flex">
+        {COURSE_GROUPS.map((g) => (
+          <CourseMenu
+            key={g.id}
+            course={course}
+            groups={[g]}
+            label={g.title[lang]}
+            current={(g.courses as readonly CourseId[]).includes(course)}
+          />
+        ))}
+      </div>
+    </>
+  )
+}
+
+/**
+ * One disclosure button and its panel of courses, by group. Escape, a click outside or picking a course closes it;
+ * focus goes to the current course (or the first) on open and back to the button on Escape. On phones the panel spans
+ * the screen under the header.
+ */
+function CourseMenu({
+  course,
+  groups,
+  label,
+  current = false,
+}: {
+  course: CourseId
+  groups: readonly Group[]
+  label: React.ReactNode
+  current?: boolean
+}) {
+  const lang = useLang()
+  const single = groups.length === 1
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -33,7 +81,8 @@ export function CourseMenu({ course }: { course: CourseId }) {
 
   useEffect(() => {
     if (!open) return
-    panel.current?.querySelector<HTMLElement>('[aria-current]')?.focus()
+    const links = panel.current
+    ;(links?.querySelector<HTMLElement>('[aria-current]') ?? links?.querySelector<HTMLElement>('a'))?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       setOpen(false)
@@ -69,14 +118,15 @@ export function CourseMenu({ course }: { course: CourseId }) {
         ref={button}
         type="button"
         aria-expanded={open}
+        aria-current={current ? 'true' : undefined}
         aria-controls={id}
         onClick={() => setOpen((o) => !o)}
         className={`flex h-11 items-center gap-2 rounded-[var(--radius-md)] border px-3 text-sm font-medium transition-colors duration-150 ${
           open ? 'border-stack/60 bg-stack/10 text-ink' : 'border-line text-ink hover:border-muted'
         }`}
       >
-        <span className="sr-only">{t(ui.navCourse)}: </span>
-        {courseInfo[course].label}
+        {current && <span aria-hidden="true" className="size-1.5 rounded-full bg-stack" />}
+        {label}
         <svg
           viewBox="0 0 16 16"
           width={14}
@@ -97,12 +147,19 @@ export function CourseMenu({ course }: { course: CourseId }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-line bg-bg/95 px-4 py-4 shadow-2xl backdrop-blur sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.5rem)] sm:w-[min(44rem,calc(100vw-4rem))] sm:rounded-[var(--radius-md)] sm:border sm:p-5"
+            className={`absolute inset-x-0 top-full z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-line bg-bg/95 px-4 py-4 shadow-2xl backdrop-blur sm:inset-x-auto sm:top-[calc(100%+0.5rem)] sm:rounded-[var(--radius-md)] sm:border sm:p-5 ${
+              single ? 'sm:left-0 sm:w-72' : 'sm:right-0 sm:w-[min(44rem,calc(100vw-4rem))]'
+            }`}
           >
-            <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-              {COURSE_GROUPS.map((g) => (
+            <div className={single ? '' : 'grid gap-x-6 gap-y-5 sm:grid-cols-2'}>
+              {groups.map((g) => (
                 <section key={g.id} aria-labelledby={`${id}-${g.id}`}>
-                  <h2 id={`${id}-${g.id}`} className="mb-1.5 px-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                  <h2
+                    id={`${id}-${g.id}`}
+                    className={
+                      single ? 'sr-only' : 'mb-1.5 px-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted'
+                    }
+                  >
                     {g.title[lang]}
                   </h2>
                   <ul>

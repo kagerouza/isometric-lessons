@@ -104,8 +104,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 
 - `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
-  The navbar's course menu (`components/CourseMenu.tsx`) is one button showing the current course that opens a panel with every
-  course in the groups of `COURSE_GROUPS` (`courses.ts`), with its lesson count. **A new course must go into a group**: a type check
+  The navbar (`components/CourseMenu.tsx`) has one menu per group of `COURSE_GROUPS` (`courses.ts`) from lg up, the current course's
+  group marked with an amber dot; below lg, one button showing the current course opens every group. Each course shows its lesson count.
+  The logo always goes to the home page (`/`). **A new course must go into a group**: a type check
   in `courses.ts` fails until it does. On phones the panel spans the screen under the header.
   Pass `coursePath(...)` results to `LangLink`.
 - React lessons: `src/lessons/react/<slug>/` (same five files as JS lessons, imports go up three levels),
