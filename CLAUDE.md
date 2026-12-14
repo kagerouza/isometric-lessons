@@ -100,9 +100,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps the original URLs (`/`, `/lessons/x`); React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar's course menu (`components/CourseMenu.tsx`) is one button showing the current course that opens a panel with every
   course in the groups of `COURSE_GROUPS` (`courses.ts`), with its lesson count. **A new course must go into a group**: a type check
@@ -499,3 +499,33 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: main on the left, the bridge in the
   middle (IPC, the preload, the clone, a protocol handler), the page or renderer on the right. Thin plates hold about 13
   characters at w=2.8 and 15 at w=3.2.
+
+## React Native course
+
+- Lessons: `src/lessons/rn/<slug>/` (same five files; imports go up three levels), registered in `src/lessons/rn/registry.ts`,
+  served at `/react-native/lessons/<slug>` (and `/az/react-native/…`); CourseId `rn`. Reference lesson:
+  `src/lessons/rn/flatlist-tuning/`. Tracks: how React Native runs; lists, gestures and animation; data, navigation and
+  shipping. One of each lesson's three quizzes is a "would you approve this?" review. The React course teaches React's own
+  rules: link to it (`why-rerender` …) instead of repeating them.
+- React Native 0.80 (0.81+ needs Node ≥ 20.19; this machine has 20.11), `@testing-library/react-native` 13, Jest 29 and
+  `react-test-renderer` 19.3.1 (must equal the `react` version) are dev dependencies. **Verify for real:**
+  `node scripts/check-rn.mjs sample.jsx` runs React Native's real JavaScript (components, FlatList, VirtualizedList,
+  Animated, PanResponder, AppState, Keyboard, Platform, the renderer) under Jest with React Native's official test setup;
+  the native side (views on screen, native modules, the UI thread) is its mocks. There is no phone, no frame timing and no
+  UI thread: say so in every lesson, and show order and counts (renders, events, calls), never frame times. Column-0
+  `import` lines stay at the top; the rest runs inside one async test, so the sample can `await` and use `jest.useFakeTimers()`.
+  `// @platform: android` runs it as Android (default iOS). Output: `console.log` lines as they are, `warn · ` / `error · `
+  for console.warn/error (first line), and a failure as `error · <message>`. Third-party libraries (React Navigation,
+  Reanimated, Gesture Handler, AsyncStorage, Keychain, OTA services) are not installed: model them in the sample in a few
+  lines and say so. The real Hermes compiler is `node_modules/react-native/sdks/hermesc/win64-bin/hermesc.exe` (compile only,
+  no Hermes VM). `node scripts/check-rn-lesson.mjs src/lessons/rn/<slug>` re-runs the lesson's `code` and quizzes. Run three
+  times; only show output that holds.
+- `filename` is `<slug>.jsx` (quizzes `predict.jsx`); `outputTitle="react-native"`. At most ~52 characters per line and ~55
+  lines (the driver lines at the bottom are part of the listing).
+- Colours: amber (`stack`) = rendering or running now, an event in flight; sky (`macro`) = state, props or data at rest, a
+  native view; green (`micro`) = skipped, reused, done off the JS thread, the fix; coral (`webapi`) = work for nothing,
+  a blocked JS thread, dropped or late, leaked; slate (`neutral`, swatch `bg-neutral`) = idle, unmounted, not rendered.
+  What went wrong gets `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: the component or JS side on the left, the
+  piece in the middle (FlatList, the bridge or JSI, the animation driver, a navigator), what reaches the screen or the
+  native side on the right. Thin plates hold about 13 characters at w=2.8 and 15 at w=3.2.

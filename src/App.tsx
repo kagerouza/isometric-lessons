@@ -28,7 +28,7 @@ function LangRoot({ lang }: { lang: Lang }) {
 // data structures and algorithms under /dsa, the web platform under /web,
 // debugging and profiling under /debug, PostgreSQL under /pg,
 // concurrency and failure under /concurrency, security under /security,
-// testing under /testing, git under /git, shipping under /shipping, electron under /electron.
+// testing under /testing, git under /git, shipping under /shipping, electron under /electron, react native under /react-native.
 // Every page exists under /az too.
 const pages: RouteObject[] = [
   { index: true, element: <Home course="js" /> },
@@ -63,6 +63,8 @@ const pages: RouteObject[] = [
   { path: 'shipping/lessons/:slug', element: <LessonPage course="ship" /> },
   { path: 'electron', element: <Home course="electron" /> },
   { path: 'electron/lessons/:slug', element: <LessonPage course="electron" /> },
+  { path: 'react-native', element: <Home course="rn" /> },
+  { path: 'react-native/lessons/:slug', element: <LessonPage course="rn" /> },
 ]
 
 const router = createHashRouter([

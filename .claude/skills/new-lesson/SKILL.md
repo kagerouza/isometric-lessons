@@ -58,6 +58,10 @@ real node:test suites, checked with `check-pg.mjs`, which prints them through `s
 Follow `src/lessons/git/objects-and-hashes/` and the Git course section of CLAUDE.md: samples are bash scripts run with
 real git by `scripts/check-git.mjs` (fresh repo, fixed names and clock, so ids are stable).
 
+**React Native lessons** go in `src/lessons/rn/<slug>/` and register in `src/lessons/rn/registry.ts`.
+Follow `src/lessons/rn/flatlist-tuning/` and the React Native course section of CLAUDE.md: React Native's real JavaScript
+under Jest, checked with `scripts/check-rn.mjs`; no phone, so show counts and order, never frame times.
+
 **Electron lessons** go in `src/lessons/electron/<slug>/` and register in `src/lessons/electron/registry.ts`.
 Follow `src/lessons/electron/what-crosses-ipc/` and the Electron course section of CLAUDE.md: real Electron apps (main,
 preload and page in one listing) checked with `scripts/check-electron.mjs` with hidden windows.

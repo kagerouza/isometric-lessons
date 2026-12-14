@@ -128,6 +128,13 @@ export const ui = {
     az: 'Main, preload və səhifənin IPC üzərindən necə danışdığını izlə, körpünün nəyi buraxdığını gör və bir pis linkin ələ keçirə bilmədiyi tətbiq göndər.',
   },
   electronSceneLabel: { en: 'Isometric blocks around an Electron app', az: 'Electron tətbiqi ətrafında izometrik bloklar' },
+  rnKicker: { en: 'React Native, visualised', az: 'React Native, vizual şəkildə' },
+  rnTitle: { en: 'Your components run on one thread. The screen is drawn on another.', az: 'Komponentlərin bir thread-də işləyir. Ekran isə başqasında çəkilir.' },
+  rnBody: {
+    en: 'See what React Native does with your JSX: native views instead of the DOM, lists that render a window, animations that leave the JS thread, and screens that keep running underneath.',
+    az: 'React Native-in JSX-inlə nə etdiyini gör: DOM əvəzinə native view-lar, pəncərə render edən siyahılar, JS thread-dən çıxan animasiyalar və altda işləməyə davam edən ekranlar.',
+  },
+  rnSceneLabel: { en: 'Isometric blocks around a React Native app', az: 'React Native tətbiqi ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroSceneLabel: { en: 'Isometric blocks circling a loop', az: 'Dövr boyunca hərəkət edən izometrik bloklar' },

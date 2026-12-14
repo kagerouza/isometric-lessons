@@ -115,6 +115,13 @@ const hero = {
     scene: ui.electronSceneLabel,
     blocks: ['main', 'preload', 'page', 'ipc', 'app'],
   },
+  rn: {
+    kicker: ui.rnKicker,
+    title: ui.rnTitle,
+    body: ui.rnBody,
+    scene: ui.rnSceneLabel,
+    blocks: ['JS', 'UI', 'View', 'FlatList', 'Hermes'],
+  },
 } as const
 
 export function Home({ course }: { course: CourseId }) {
