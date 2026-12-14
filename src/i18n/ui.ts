@@ -7,6 +7,7 @@ export const ui = {
   navLessons: { en: 'Lessons', az: 'Dərslər' },
   navCourses: { en: 'Courses', az: 'Kurslar' },
   navCourse: { en: 'Course', az: 'Kurs' },
+  navPractice: { en: 'Practice', az: 'Təcrübə' },
   navMain: { en: 'Main', az: 'Əsas menyu' },
   footerTagline: {
     en: 'isometric · JavaScript, React, TypeScript, Node.js, Next.js and CSS, one moving part at a time',

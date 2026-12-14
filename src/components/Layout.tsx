@@ -6,7 +6,11 @@ import { CourseMenus } from './CourseMenu'
 
 export function Layout() {
   const t = useT()
-  const course = courseFromPath(useLocation().pathname)
+  const { pathname } = useLocation()
+  // The practice pages (paths, gym, concepts) belong to no course.
+  const practice = /^(\/az)?\/(paths|gym|concepts)(\/|$)/.test(pathname)
+  const course = courseFromPath(pathname)
+  const suffix = practice ? '' : courseInfo[course].suffix
   return (
     <div className="flex min-h-dvh flex-col">
       {/* Hash routing owns the URL fragment, so the skip link moves focus itself. */}
@@ -25,19 +29,19 @@ export function Layout() {
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-8">
           <LangLink
             to="/"
-            aria-label={`isometric${courseInfo[course].suffix}`}
+            aria-label={`isometric${suffix}`}
             className="flex h-11 shrink-0 items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight"
           >
             <Mark />
             <span className="hidden sm:inline">
-              isometric<span className="text-stack">{courseInfo[course].suffix}</span>
+              isometric<span className="text-stack">{suffix}</span>
             </span>
           </LangLink>
           <nav aria-label={t(ui.navMain)} className="ml-auto flex items-center gap-1 sm:gap-3">
-            <CourseMenus course={course} />
+            <CourseMenus course={practice ? null : course} />
             <LangLink
               to={coursePath(course, '/?section=lessons')}
-              className="hidden h-11 items-center px-2 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex"
+              className="hidden h-11 items-center px-2 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex lg:hidden xl:inline-flex"
             >
               {t(ui.navLessons)}
             </LangLink>

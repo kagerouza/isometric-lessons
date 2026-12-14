@@ -1,11 +1,14 @@
 import { MotionConfig } from 'motion/react'
-import { useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
 import { useStepper } from '../iso'
 import { CodePanel } from './CodePanel'
 import { ConsolePanel } from './ConsolePanel'
 import { StepControls } from './StepControls'
+import { useLocation } from 'react-router-dom'
+import { courseFromPath } from '../courses'
+import { lessonKey, markDone } from '../learn/progress'
 import { useSceneCrop } from './useSceneCrop'
 
 /** The fields every lesson step must have; lessons add their own zone state on top. */
@@ -64,6 +67,13 @@ export function LessonPlayer<S extends BaseStep>({
   const titles = steps.map((s, i) => copy?.[i]?.title ?? s.title)
   const caption = copy?.[stepper.index]?.caption ?? step.caption
   const legendLabel = (i: number, en: string) => (lang === 'az' ? (az?.legend?.[i] ?? en) : en)
+
+  // Reaching the last step counts as finishing the lesson (paths and course menus tick it).
+  const { pathname } = useLocation()
+  const atEnd = stepper.index === steps.length - 1
+  useEffect(() => {
+    if (atEnd) markDone(lessonKey(courseFromPath(pathname), pathname.split('/').pop() ?? ''))
+  }, [atEnd, pathname])
 
   // Crop the empty floor above and below the scene: measured once over every step, then applied to the live svg.
   const probe = useRef<HTMLDivElement>(null)

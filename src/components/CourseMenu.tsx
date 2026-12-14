@@ -4,6 +4,8 @@ import { useLocation } from 'react-router-dom'
 import { COURSE_GROUPS, courseInfo, coursePath, type CourseId } from '../courses'
 import { LangLink, useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
+import { concepts } from '../learn/concepts'
+import { paths } from '../learn/paths'
 import { lessons, tracks } from '../lessons/registry'
 
 /** Built lessons per course, for the count next to each name. */
@@ -14,38 +16,78 @@ const lessonCount = lessons.reduce<Partial<Record<CourseId, number>>>((acc, l) =
   return acc
 }, {})
 
-type Group = (typeof COURSE_GROUPS)[number]
+/** A titled list of links in a menu panel: a course group, or the practice pages. */
+interface MenuGroup {
+  id: string
+  title: string
+  links: { to: string; label: string; meta: string; current: boolean }[]
+}
+
+/** Cross-course pages, in the Practice menu. */
+export const PRACTICE = [
+  {
+    to: '/paths',
+    label: { en: 'Paths by role', az: 'Rola görə yollar' },
+    meta: { en: `${paths.length} paths`, az: `${paths.length} yol` },
+  },
+  { to: '/gym', label: { en: 'Review gym', az: 'Review gym' }, meta: { en: '5 a day', az: 'gündə 5' } },
+  {
+    to: '/concepts',
+    label: { en: 'One idea, many runtimes', az: 'Bir ideya, çox runtime' },
+    meta: { en: `${concepts.length} ideas`, az: `${concepts.length} ideya` },
+  },
+] as const
 
 /**
- * The navbar's course menus. From lg up, one menu per group of COURSE_GROUPS, its button marked when the current
- * course is in it; below lg, one menu showing the current course that holds every group (four buttons don't fit).
+ * The navbar's menus. From lg up, one menu per group of COURSE_GROUPS plus Practice, the button marked when the current
+ * page is in it; below lg, one menu showing where you are that holds every group (five buttons don't fit).
+ * `course` is null on the practice pages.
  */
-export function CourseMenus({ course }: { course: CourseId }) {
+export function CourseMenus({ course }: { course: CourseId | null }) {
   const t = useT()
   const lang = useLang()
+  const bare = useLocation().pathname.replace(/^\/az(?=\/|$)/, '')
+  const count = (c: CourseId) => {
+    const n = lessonCount[c] ?? 0
+    return lang === 'az' ? `${n} dərs` : `${n} ${n === 1 ? 'lesson' : 'lessons'}`
+  }
+  const groups: MenuGroup[] = COURSE_GROUPS.map((g) => ({
+    id: g.id,
+    title: g.title[lang],
+    links: g.courses.map((c) => ({
+      to: coursePath(c),
+      label: courseInfo[c].label,
+      meta: count(c),
+      current: c === course,
+    })),
+  }))
+  const practice: MenuGroup = {
+    id: 'practice',
+    title: t(ui.navPractice),
+    links: PRACTICE.map((p) => ({
+      to: p.to,
+      label: t(p.label),
+      meta: t(p.meta),
+      current: bare === p.to || bare.startsWith(p.to + '/'),
+    })),
+  }
+  const here = practice.links.find((l) => l.current)?.label ?? (course ? courseInfo[course].label : '')
   return (
     <>
       <div className="flex items-center gap-1.5 lg:hidden">
         <CourseMenu
-          course={course}
-          groups={COURSE_GROUPS}
+          groups={[...groups, practice]}
           label={
             <>
               <span className="sr-only">{t(ui.navCourse)}: </span>
-              {courseInfo[course].label}
+              {here}
             </>
           }
         />
       </div>
       <div className="hidden items-center gap-1.5 lg:flex">
-        {COURSE_GROUPS.map((g) => (
-          <CourseMenu
-            key={g.id}
-            course={course}
-            groups={[g]}
-            label={g.title[lang]}
-            current={(g.courses as readonly CourseId[]).includes(course)}
-          />
+        {[...groups, practice].map((g) => (
+          <CourseMenu key={g.id} groups={[g]} label={g.title} current={g.links.some((l) => l.current)} />
         ))}
       </div>
     </>
@@ -58,17 +100,14 @@ export function CourseMenus({ course }: { course: CourseId }) {
  * the screen under the header.
  */
 function CourseMenu({
-  course,
   groups,
   label,
   current = false,
 }: {
-  course: CourseId
-  groups: readonly Group[]
+  groups: readonly MenuGroup[]
   label: React.ReactNode
   current?: boolean
 }) {
-  const lang = useLang()
   const single = groups.length === 1
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
@@ -106,11 +145,6 @@ function CourseMenu({
       document.removeEventListener('focusin', onFocus)
     }
   }, [open])
-
-  const count = (c: CourseId) => {
-    const n = lessonCount[c] ?? 0
-    return lang === 'az' ? `${n} dərs` : `${n} ${n === 1 ? 'lesson' : 'lessons'}`
-  }
 
   return (
     <div className="sm:relative">
@@ -160,22 +194,22 @@ function CourseMenu({
                       single ? 'sr-only' : 'mb-1.5 px-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted'
                     }
                   >
-                    {g.title[lang]}
+                    {g.title}
                   </h2>
                   <ul>
-                    {g.courses.map((c) => (
-                      <li key={c}>
+                    {g.links.map((l) => (
+                      <li key={l.to}>
                         <LangLink
-                          to={coursePath(c)}
-                          aria-current={c === course ? 'true' : undefined}
+                          to={l.to}
+                          aria-current={l.current ? 'true' : undefined}
                           className={`flex min-h-11 items-center justify-between gap-3 rounded-[var(--radius-sm)] px-2 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-stack ${
-                            c === course
+                            l.current
                               ? 'bg-stack/15 font-medium text-ink shadow-[inset_2px_0_0_var(--color-stack)]'
                               : 'text-ink hover:bg-line/50'
                           }`}
                         >
-                          <span>{courseInfo[c].label}</span>
-                          <span className="font-mono text-xs text-muted">{count(c)}</span>
+                          <span>{l.label}</span>
+                          <span className="font-mono text-xs text-muted">{l.meta}</span>
                         </LangLink>
                       </li>
                     ))}

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { createHashRouter, RouterProvider, useLocation, useNavigate, type RouteObject } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { LangProvider, storedLang, type Lang } from './i18n'
@@ -30,6 +30,15 @@ function LangRoot({ lang }: { lang: Lang }) {
 // concurrency and failure under /concurrency, security under /security,
 // testing under /testing, git under /git, shipping under /shipping, electron under /electron, react native under /react-native.
 // Every page exists under /az too.
+// Cross-course practice pages, loaded on demand (the gym imports every lesson's review quiz).
+const GymPage = lazy(() => import('./pages/GymPage').then((m) => ({ default: m.GymPage })))
+const learn = () => import('./pages/LearnPages')
+const PathsIndex = lazy(() => learn().then((m) => ({ default: m.PathsIndex })))
+const PathPage = lazy(() => learn().then((m) => ({ default: m.PathPage })))
+const ConceptsIndex = lazy(() => learn().then((m) => ({ default: m.ConceptsIndex })))
+const ConceptPage = lazy(() => learn().then((m) => ({ default: m.ConceptPage })))
+const later = (el: ReactNode) => <Suspense fallback={<div className="min-h-[60vh]" />}>{el}</Suspense>
+
 const pages: RouteObject[] = [
   { index: true, element: <Home course="js" /> },
   { path: 'lessons/:slug', element: <LessonPage course="js" /> },
@@ -65,6 +74,11 @@ const pages: RouteObject[] = [
   { path: 'electron/lessons/:slug', element: <LessonPage course="electron" /> },
   { path: 'react-native', element: <Home course="rn" /> },
   { path: 'react-native/lessons/:slug', element: <LessonPage course="rn" /> },
+  { path: 'paths', element: later(<PathsIndex />) },
+  { path: 'paths/:id', element: later(<PathPage />) },
+  { path: 'gym', element: later(<GymPage />) },
+  { path: 'concepts', element: later(<ConceptsIndex />) },
+  { path: 'concepts/:id', element: later(<ConceptPage />) },
 ]
 
 const router = createHashRouter([

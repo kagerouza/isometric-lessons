@@ -6,7 +6,9 @@ import { LangLink } from '../i18n'
 
 export function Article({ children }: { children: ReactNode }) {
   return (
-    <article className="mx-auto mt-24 max-w-[68ch] space-y-14 text-[17px] leading-[1.75] text-ink/85">{children}</article>
+    <article className="mx-auto mt-24 max-w-[68ch] space-y-14 text-[17px] leading-[1.75] text-ink/85">
+      {children}
+    </article>
   )
 }
 
@@ -24,7 +26,11 @@ export function Term({ children }: { children: ReactNode }) {
 }
 
 export function Code({ children }: { children: ReactNode }) {
-  return <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] text-ink [overflow-wrap:anywhere]">{children}</code>
+  return (
+    <code className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] text-ink [overflow-wrap:anywhere]">
+      {children}
+    </code>
+  )
 }
 
 /** A bulleted list where each item has a colour swatch matching the scene. */

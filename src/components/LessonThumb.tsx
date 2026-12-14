@@ -13,7 +13,9 @@ export function LessonThumb({ tone, playing }: { tone: ShadeName; playing: boole
         <motion.g
           key={i}
           animate={animate ? { y: [0, -10, 0] } : { y: 0 }}
-          transition={animate ? { duration: 2.8, repeat: Infinity, delay: i * 0.18, ease: 'easeInOut' } : { duration: 0.3 }}
+          transition={
+            animate ? { duration: 2.8, repeat: Infinity, delay: i * 0.18, ease: 'easeInOut' } : { duration: 0.3 }
+          }
         >
           <polygon points={pts(face('side', i))} fill={s.right} />
           <polygon points={pts(face('front', i))} fill={s.left} />
@@ -25,7 +27,11 @@ export function LessonThumb({ tone, playing }: { tone: ShadeName; playing: boole
 }
 
 function face(kind: 'top' | 'front' | 'side', i: number) {
-  const x = 1, y = 1, w = 2, d = 2, h = 0.6
+  const x = 1,
+    y = 1,
+    w = 2,
+    d = 2,
+    h = 0.6
   const z = i * 0.75
   if (kind === 'top')
     return [

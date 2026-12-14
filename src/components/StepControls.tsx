@@ -35,7 +35,11 @@ export function StepControls({ stepper: s, titles }: StepControlsProps) {
           <Icon d="M9 18l6-6-6-6" />
         </button>
 
-        <div role="group" aria-label={t(ui.speed)} className="ml-auto flex rounded-[var(--radius-md)] border border-line bg-surface-2 p-1">
+        <div
+          role="group"
+          aria-label={t(ui.speed)}
+          className="ml-auto flex rounded-[var(--radius-md)] border border-line bg-surface-2 p-1"
+        >
           {SPEEDS.map((v) => (
             <button
               key={v}

@@ -10,10 +10,12 @@ interface QuizProps {
   explanation: string
   /** Title of the code panel; "predict.js" unless the snippet needs another (an .mjs module, say). */
   filename?: string
+  /** Called the first time the answer is shown (the review gym grades only after that). */
+  onReveal?: () => void
 }
 
 /** "Predict the output" card: think first, then reveal. */
-export function Quiz({ question, code, answer, explanation, filename = 'predict.js' }: QuizProps) {
+export function Quiz({ question, code, answer, explanation, filename = 'predict.js', onReveal }: QuizProps) {
   const [open, setOpen] = useState(false)
   const id = useId()
   const t = useT()
@@ -25,7 +27,10 @@ export function Quiz({ question, code, answer, explanation, filename = 'predict.
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (!open) onReveal?.()
+          setOpen((o) => !o)
+        }}
         className="mt-4 inline-flex h-11 items-center rounded-[var(--radius-md)] border border-stack/50 bg-stack/15 px-4 text-sm font-medium text-ink transition-[transform,background-color] duration-150 hover:bg-stack/25 active:scale-[0.97]"
       >
         {open ? t(ui.hideAnswer) : t(ui.showAnswer)}

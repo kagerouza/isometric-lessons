@@ -41,7 +41,11 @@ export function ConsolePanel({ lines, title = 'console' }: { lines: string[]; ti
               <span className="text-muted" aria-hidden="true">
                 ›
               </span>
-              <span className={`min-w-0 whitespace-pre-wrap break-words ${i === lines.length - 1 ? 'text-stack' : 'text-ink'}`}>{l}</span>
+              <span
+                className={`min-w-0 whitespace-pre-wrap break-words ${i === lines.length - 1 ? 'text-stack' : 'text-ink'}`}
+              >
+                {l}
+              </span>
             </motion.li>
           ))}
         </AnimatePresence>
