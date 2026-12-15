@@ -6,7 +6,7 @@
  *
  * Each script runs with bash in a fresh, empty temporary folder (its own HOME, LANG C.UTF-8, TZ UTC, a short
  * PATH, no profile or rc files), stdout and stderr merged in order, 30 s limit. The folder prints as `~` and its
- * parent as `<tmp>`. The exit status is printed only when it isn't 0, as `(exit N)`.
+ * parent as `<tmp>`; the script itself is `script.sh` (`script.sh: line 3: …`), its line numbers those of the sample. The exit status is printed only when it isn't 0, as `(exit N)`.
  *
  * --linux sends every script in one run of .github/workflows/check-shell.yml (needs `gh` signed in and the
  * workflow on the default branch) and waits for it: about 30–60 s however many scripts you pass.
@@ -26,7 +26,7 @@ export function normalise(out, root) {
   for (const p of spellings) s = s.split(`${p}/w`).join('~').split(p).join('<tmp>')
   // Git Bash also shows the folder as /tmp/shell-lesson-…
   s = s.replace(/[^\s'"=:]*shell-lesson-[A-Za-z0-9]+[\\/]w(?![\w-])/g, '~').replace(/[^\s'"=:]*shell-lesson-[A-Za-z0-9]+/g, '<tmp>')
-  return s.trimEnd()
+  return s.split('<tmp>/script.sh').join('script.sh').trimEnd()
 }
 
 export function runLocal(script) {
@@ -36,8 +36,8 @@ export function runLocal(script) {
   const work = join(root, 'w')
   mkdirSync(home)
   mkdirSync(work)
-  writeFileSync(join(root, 'sample.sh'), `exec 2>&1\n${script.replace(/\r\n/g, '\n')}\n`)
-  const r = spawnSync(bash, ['--noprofile', '--norc', join(root, 'sample.sh').replace(/\\/g, '/')], {
+  writeFileSync(join(root, 'script.sh'), `exec 2>&1; ${script.replace(/\r\n/g, '\n')}\n`)
+  const r = spawnSync(bash, ['--noprofile', '--norc', join(root, 'script.sh').replace(/\\/g, '/')], {
     cwd: work,
     env: {
       PATH: process.env.PATH,

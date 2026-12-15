@@ -42,8 +42,8 @@ jobs:
             const work = path.join(root, 'w')
             fs.mkdirSync(home)
             fs.mkdirSync(work)
-            fs.writeFileSync(path.join(root, 'sample.sh'), 'exec 2>&1\n' + script + '\n')
-            const r = spawnSync('bash', ['--noprofile', '--norc', path.join(root, 'sample.sh')], {
+            fs.writeFileSync(path.join(root, 'script.sh'), 'exec 2>&1; ' + script + '\n')
+            const r = spawnSync('bash', ['--noprofile', '--norc', path.join(root, 'script.sh')], {
               cwd: work,
               env: { PATH: '/usr/local/bin:/usr/bin:/bin', HOME: home, USER: 'ana', LANG: 'C.UTF-8', LC_ALL: 'C.UTF-8', TZ: 'UTC', TERM: 'dumb' },
               encoding: 'utf8',
