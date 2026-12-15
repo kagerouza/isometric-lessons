@@ -54,9 +54,9 @@ function any(ps) {
 ;(async () => {
   console.log(await all(make(abc)));
   console.log(await Promise.all(make(abc)));
+  console.log(await all([]), await Promise.all([]));
   await all(make(bad))
     .catch((e) => console.log('err', e.message));
-  console.log(await all([]), await Promise.all([]));
   const s = await allSettled(make(bad));
   console.log(s.map((r) => r.status));
   console.log(await race(make(abc)));
@@ -173,7 +173,7 @@ export const steps: Step[] = [
     title: 'Same as the built-in, even when empty',
     caption:
       "Promise.all prints the same array (it just doesn't log slots). With no inputs, no callback would ever count left down, so all() must resolve [] at once; the built-in does too.",
-    line: 52,
+    line: 50,
     mode: 'all([])',
     inputs: [],
     result: { label: 'resolved []', tone: 'micro' },
@@ -184,7 +184,7 @@ export const steps: Step[] = [
     title: 'First rejection wins',
     caption:
       'a fills slot 0, then x rejects at 20 and calls reject: the result is rejected with x right away. y is still running and rejects at 30, but a promise settles only once, so that call does nothing.',
-    line: 51,
+    line: 52,
     mode: 'all',
     alert: 1,
     inputs: [
