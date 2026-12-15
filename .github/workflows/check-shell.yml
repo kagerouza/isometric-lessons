@@ -1,0 +1,66 @@
+# Runs Shell course lesson samples on real Linux (Ubuntu), because Windows and Git Bash differ for
+# permissions, symlinks, signals and line endings. Started by hand from scripts/check-shell.mjs --linux;
+# it never runs on push. Only people with write access to the repo can start it.
+#
+# Input `payload`: base64 of gzipped JSON { "<name>": "<bash script>", … }.
+# Output: an artifact "result" holding result.json { "<name>": { "out": "…", "code": 0 } }.
+name: Check shell samples
+run-name: shell check ${{ inputs.id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Run id chosen by the caller, used to find this run
+        required: true
+      payload:
+        description: base64 of gzipped JSON { name: script }
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Run samples
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: |
+          cat > run.cjs <<'EOF'
+          const { spawnSync } = require('node:child_process')
+          const fs = require('node:fs')
+          const path = require('node:path')
+          const zlib = require('node:zlib')
+          const samples = JSON.parse(zlib.gunzipSync(Buffer.from(process.env.PAYLOAD, 'base64')).toString('utf8'))
+          const result = {}
+          for (const [name, script] of Object.entries(samples)) {
+            const root = fs.mkdtempSync('/tmp/shell-lesson-')
+            const home = path.join(root, 'home')
+            const work = path.join(root, 'w')
+            fs.mkdirSync(home)
+            fs.mkdirSync(work)
+            fs.writeFileSync(path.join(root, 'sample.sh'), 'exec 2>&1\n' + script + '\n')
+            const r = spawnSync('bash', ['--noprofile', '--norc', path.join(root, 'sample.sh')], {
+              cwd: work,
+              env: { PATH: '/usr/local/bin:/usr/bin:/bin', HOME: home, USER: 'ana', LANG: 'C.UTF-8', LC_ALL: 'C.UTF-8', TZ: 'UTC', TERM: 'dumb' },
+              encoding: 'utf8',
+              timeout: 30000,
+              killSignal: 'SIGKILL',
+            })
+            let out = (r.stdout || '') + (r.stderr || '')
+            if (r.error) out += '\n(' + (r.error.code === 'ETIMEDOUT' ? 'timed out after 30 s' : r.error.message) + ')'
+            result[name] = { out, code: r.status, root }
+            spawnSync('rm', ['-rf', root])
+          }
+          fs.mkdirSync('result')
+          fs.writeFileSync('result/result.json', JSON.stringify(result))
+          EOF
+          node run.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result
+          path: result/result.json
+          retention-days: 1
