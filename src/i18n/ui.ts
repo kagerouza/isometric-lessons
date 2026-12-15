@@ -152,6 +152,13 @@ export const ui = {
     az: 'Mətninin içəri gedərkən, cavabın isə çıxarkən başına nə gəldiyini gör: pul tutan token-lər, dolan window, kodunun işlətdiyi tool dövrü və modelə yeni əmrlər verən sənəd.',
   },
   llmSceneLabel: { en: 'Isometric blocks around a language model call', az: 'Dil modeli çağırışı ətrafında izometrik bloklar' },
+  shellKicker: { en: 'The shell, visualised', az: 'Shell, vizual şəkildə' },
+  shellTitle: { en: 'Bash rewrites your line before anything runs.', az: 'Bash sənin sətrini heç nə işə düşməzdən əvvəl yenidən yazır.' },
+  shellBody: {
+    en: 'See what the shell does to a command on the way in, the processes it starts, the signals and exit codes that come back, and the files, links and permissions underneath. Every sample runs on real Linux.',
+    az: 'Shell-in əmri içəri gedərkən nə etdiyini, başlatdığı process-ləri, geri qayıdan signal və exit code-ları, altdakı faylları, link-ləri və icazələri gör. Hər nümunə real Linux-da işləyir.',
+  },
+  shellSceneLabel: { en: 'Isometric blocks around a shell command line', az: 'Shell əmr sətri ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroContinue: { en: 'Continue', az: 'Davam et' },

@@ -3,8 +3,8 @@
  * links never break; every other course lives under its own prefix (/react, /react/lessons/x).
  * The language prefix (/az) always comes first: /az/react/lessons/x.
  */
-export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm'
-export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next', 'css', 'dsa', 'web', 'debug', 'pg', 'conc', 'sec', 'testing', 'git', 'ship', 'electron', 'rn', 'llm']
+export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell'
+export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next', 'css', 'dsa', 'web', 'debug', 'pg', 'conc', 'sec', 'testing', 'git', 'ship', 'electron', 'rn', 'llm', 'shell']
 
 /** `label` is the course's name in the navbar's course menu. `short` is a compact label, not shown in the navbar since the menu replaced the tabs. */
 export const courseInfo: Record<CourseId, { label: string; short: string; suffix: string; docTitle: string }> = {
@@ -18,6 +18,7 @@ export const courseInfo: Record<CourseId, { label: string; short: string; suffix
   testing: { label: 'Testing', short: 'Test', suffix: '.test', docTitle: 'Isometric Testing: what a test really proves, visualised' },
   git: { label: 'Git', short: 'Git', suffix: '.git', docTitle: 'Isometric Git: what git really stores and moves, visualised' },
   ship: { label: 'Shipping', short: 'Ship', suffix: '.ship', docTitle: 'Isometric Shipping: getting code to production safely, visualised' },
+  shell: { label: 'The shell', short: 'Shell', suffix: '.sh', docTitle: 'Isometric Shell: what bash does to your line, processes and files, visualised' },
   llm: { label: 'LLM apps', short: 'LLM', suffix: '.llm', docTitle: 'Isometric LLM apps: building with language models, visualised' },
   electron: { label: 'Electron', short: 'Elec', suffix: '.electron', docTitle: 'Isometric Electron: desktop apps from the inside, visualised' },
   rn: { label: 'React Native', short: 'RN', suffix: '.native', docTitle: 'Isometric React Native: threads, lists and native views, visualised' },
@@ -46,7 +47,7 @@ export const COURSE_GROUPS = [
   {
     id: 'real',
     title: { en: 'Building for real', az: 'Real layihə qurmaq' },
-    courses: ['debug', 'testing', 'git', 'sec', 'ship'],
+    courses: ['debug', 'testing', 'git', 'shell', 'sec', 'ship'],
   },
   {
     id: 'platforms',
@@ -63,7 +64,7 @@ export const COURSE_GROUPS = [
 type Grouped = (typeof COURSE_GROUPS)[number]['courses'][number]
 export const everyCourseGrouped: Exclude<CourseId, Grouped> extends never ? true : never = true
 
-const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next', css: '/css', dsa: '/dsa', web: '/web', debug: '/debug', pg: '/pg', conc: '/concurrency', sec: '/security', testing: '/testing', git: '/git', ship: '/shipping', electron: '/electron', rn: '/react-native', llm: '/llm' }
+const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next', css: '/css', dsa: '/dsa', web: '/web', debug: '/debug', pg: '/pg', conc: '/concurrency', sec: '/security', testing: '/testing', git: '/git', ship: '/shipping', electron: '/electron', rn: '/react-native', llm: '/llm', shell: '/shell' }
 
 /** App path inside a course ("/" = the course home). Pass the result to LangLink. */
 export function coursePath(course: CourseId, path = '/') {
@@ -95,5 +96,6 @@ export function courseFromPath(pathname: string): CourseId {
   if (/^\/electron(\/|$)/.test(bare)) return 'electron'
   if (/^\/react-native(\/|$)/.test(bare)) return 'rn'
   if (/^\/llm(\/|$)/.test(bare)) return 'llm'
+  if (/^\/shell(\/|$)/.test(bare)) return 'shell'
   return 'js'
 }

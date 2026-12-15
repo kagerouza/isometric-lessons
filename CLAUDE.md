@@ -110,9 +110,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps its lesson URLs (`/lessons/x`) but its home is `/javascript` (`coursePath('js')`); `/` is the front page listing
   every course by group with progress (`pages/Courses.tsx`, hero copy shared from `pages/courseHero.ts`; old
   `/?section=…` links redirect to `/javascript`). The navbar marks no course there. React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
@@ -595,3 +595,34 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   messages it builds), the model call in the middle (the context window as a row or stack of token plates, the sampler,
   the loop), what comes back or what it touches on the right (the answer, tools, documents, the bill). Thin plates hold
   about 13 characters at w=2.8 and 15 at w=3.2.
+
+## Shell course (the shell and your machine)
+
+- Lessons: `src/lessons/shell/<slug>/` (same five files; imports go up three levels), listed in `src/lessons/shell/registry.ts`
+  (a lesson is built once its line in `built` is uncommented), served at `/shell/lessons/<slug>` (and `/az/shell/…`); CourseId
+  `shell`, navbar group "Building for real". Reference lesson: `src/lessons/shell/quoting-and-expansion/`. Tracks: what the
+  shell does to your line, processes, files and the machine. One of each lesson's three quizzes is a "would you approve
+  this?" review of a script, a CI step or a pasted command. Link instead of repeating: Git `secrets-in-history`, Node
+  `graceful-shutdown` / `child-processes`, Shipping `containers` / `config-fails-late`, Security `path-traversal` / `dependencies` / `secrets`.
+- A sample is a bash script that teaches **Linux** behaviour. **Verify on real Linux:** `node scripts/check-shell.mjs a.sh [b.sh …]
+  --linux` sends the scripts to `.github/workflows/check-shell.yml` (GitHub Actions ubuntu-latest, via `gh`, ~20–60 s per call
+  however many scripts) and prints their output; without `--linux` they run in Git Bash here, which is fine for drafting but
+  differs for chmod (no-op), `ln -s` (copies), signals and CRLF. `node scripts/check-shell-lesson.mjs src/lessons/shell/<slug>
+  [more…] --linux` re-runs lessons' `code` and quizzes in one workflow run. Each script runs with `bash --noprofile --norc`
+  in a fresh empty folder (HOME is a sibling folder, USER ana, LANG C.UTF-8, TZ UTC, PATH /usr/local/bin:/usr/bin:/bin),
+  stdout and stderr merged in order, 30 s limit. The folder prints as `~`, its parent as `<tmp>`, the script as `script.sh`
+  with the sample's own line numbers (`script.sh: line 24: DIR: is empty`). A non-zero exit of the whole script prints as
+  `(exit N)`. Copy output verbatim; run three times; only show output that holds. Never print pids, times, sizes on disk or
+  anything else that changes per run: print relative facts (`same pid: yes`, `child alive: no`, `exit 143`).
+- Samples must be harmless: stand-ins print instead of acting (`args` prints each word it receives in brackets), nothing
+  outside the run folder is touched, servers listen on 127.0.0.1, no network fetches (`curl | sh` is shown with a local
+  file standing in for the download), no sudo. Background jobs are always killed or waited for before the script ends.
+- `filename` is `<slug>.sh` (quizzes `predict.sh`), which switches the code panel to shell highlighting;
+  `outputTitle="terminal"`. At most ~52 characters per line and ~40 lines.
+- Colours: amber (`stack`) = the line, command or process in focus; sky (`macro`) = a variable, file, process or setting at
+  rest; green (`micro`) = arrived as meant, allowed, cleaned up, the fix; coral (`webapi`) = split, leaked, killed, denied,
+  dangerous, an error; slate (`neutral`, swatch `bg-neutral`) = literal, ignored, gone, idle. What went wrong gets
+  `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: what you typed or the parent on the left,
+  bash or the kernel's view in the middle (the rule that fires, the process table, inodes), what the command or child
+  receives on the right (argv, env, fds, a file's bytes). Plates w=3.2 hold about 15 characters.

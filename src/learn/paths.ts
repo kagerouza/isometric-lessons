@@ -85,7 +85,7 @@ export const paths: LearningPath[] = [
       conc/check-then-act conc/double-submits pg/lost-updates pg/n-plus-one
       sec/xss sec/broken-authorization sec/review-endpoint
       react/stale-closures testing/review-test-suite git/secrets-in-history git/reviewing-history
-      ship/review-deploy llm/prompt-injection electron/review-electron-app rn/review-rn-screen debug/debugging-session`),
+      ship/review-deploy shell/reviewing-pasted-commands llm/prompt-injection electron/review-electron-app rn/review-rn-screen debug/debugging-session`),
   },
 ]
 

@@ -33,6 +33,7 @@ const courseDirs = {
   electron: 'electron',
   rn: 'rn',
   llm: 'llm',
+  shell: 'shell',
 }
 
 /** Props of each <Quiz …/> in a file: string attributes plus the quizzes index. */

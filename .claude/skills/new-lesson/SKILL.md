@@ -74,6 +74,10 @@ Follow `src/lessons/ship/secrets-in-the-build/` and the Shipping course section 
 Follow `src/lessons/llm/tokens/` and the LLM apps course section of CLAUDE.md: plain Node samples with a small seeded fake
 model inside (everything around it real code), checked with `check-dsa-lesson.mjs`.
 
+**Shell lessons** go in `src/lessons/shell/<slug>/` and are enabled in the `built` map of `src/lessons/shell/registry.ts`.
+Follow `src/lessons/shell/quoting-and-expansion/` and the Shell course section of CLAUDE.md: bash samples whose shown output
+comes from real Linux (`check-shell-lesson.mjs --linux`, a GitHub Actions run).
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

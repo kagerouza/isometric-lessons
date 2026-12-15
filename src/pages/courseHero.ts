@@ -122,4 +122,11 @@ export const hero = {
     scene: ui.llmSceneLabel,
     blocks: ['prompt', 'token', 'tool', 'cache', 'eval'],
   },
+  shell: {
+    kicker: ui.shellKicker,
+    title: ui.shellTitle,
+    body: ui.shellBody,
+    scene: ui.shellSceneLabel,
+    blocks: ['$PATH', 'pid', 'stdin', 'exit 0', 'chmod'],
+  },
 } as const
