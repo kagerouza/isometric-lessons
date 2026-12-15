@@ -14,7 +14,7 @@ on:
         description: Run id chosen by the caller, used to find this run
         required: true
       payload:
-        description: base64 of gzipped JSON { name: script }
+        description: 'base64 of gzipped JSON, name to script'
         required: true
 
 permissions:
