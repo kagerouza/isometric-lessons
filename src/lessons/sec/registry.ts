@@ -77,6 +77,17 @@ export const secLessons: LessonMeta[] = [
     Component: lazy(() => import('./path-traversal')),
   },
   {
+    slug: 'ssrf',
+    title: 'SSRF and open redirects',
+    summary: 'A preview endpoint reads your admin API: why blocklists lose, and the allow-list, address check and no-redirect fix.',
+    track: 'sec-injection',
+    topic: 'Injection',
+    minutes: 11,
+    tone: 'webapi',
+    az: { title: 'SSRF və open redirect-lər', summary: 'Preview endpoint-i admin API-ni oxuyur: blocklist-lər niyə uduzur, allow-list, ünvan yoxlaması və redirect-siz fix.', topic: 'Injection' },
+    Component: lazy(() => import('./ssrf')),
+  },
+  {
     slug: 'prototype-pollution',
     title: 'Prototype pollution',
     summary: 'A deep merge of JSON with __proto__ gives every object in the process a new property, isAdmin included.',

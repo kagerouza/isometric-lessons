@@ -68,6 +68,17 @@ export const reactLessons: LessonMeta[] = [
     az: { title: 'Component-in həyatı', summary: 'Mount, update, unmount və parent ilə child effect-lərinin hansı ardıcıllıqla işlədiyi.', topic: 'Əsaslar' },
     Component: lazy(() => import('./component-lifecycle')),
   },
+  {
+    slug: 'forms-error-boundaries',
+    title: 'Forms and error boundaries',
+    summary: 'Where an input’s value lives, and which errors a boundary catches: render errors yes, click and timer errors no.',
+    track: 'react-foundations',
+    topic: 'Basics',
+    minutes: 11,
+    tone: 'webapi',
+    az: { title: 'Formlar və error boundary-lər', summary: 'Input-un dəyəri harada yaşayır və boundary hansı xətaları tutur: render xətalarını bəli, klik və timer xətalarını yox.', topic: 'Əsaslar' },
+    Component: lazy(() => import('./forms-error-boundaries')),
+  },
   // Rendering
   {
     slug: 'render-commit',
@@ -137,6 +148,17 @@ export const reactLessons: LessonMeta[] = [
     Component: lazy(() => import('./effect-timing')),
   },
   {
+    slug: 'no-effect-needed',
+    title: 'You might not need an effect',
+    summary: 'Derived state copied in an effect costs a render and a wrong frame; compute it in render, reset with a key.',
+    track: 'react-hooks',
+    topic: 'Effects',
+    minutes: 9,
+    tone: 'macro',
+    az: { title: 'Bəlkə effect lazım deyil', summary: 'Effect-də köçürülən törənən state bir render və səhv frame-ə başa gəlir; onu render-də hesabla, key ilə sıfırla.', topic: 'Effect-lər' },
+    Component: lazy(() => import('./no-effect-needed')),
+  },
+  {
     slug: 'stale-closures',
     title: 'Stale closures and dependency arrays',
     summary: 'Every render has its own props and state; see which render an effect or callback is still reading.',
@@ -146,6 +168,17 @@ export const reactLessons: LessonMeta[] = [
     tone: 'webapi',
     az: { title: 'Köhnəlmiş closure-lar və dependency array-lər', summary: 'Hər render-in öz props və state-i var; effect və ya callback-in hələ hansı render-i oxuduğunu gör.', topic: 'Hook-lar' },
     Component: lazy(() => import('./stale-closures')),
+  },
+  {
+    slug: 'fetch-races',
+    title: 'Fetch races in effects',
+    summary: 'A slow answer for an old query lands last and overwrites the new one; fix it with an ignore flag or an AbortController.',
+    track: 'react-hooks',
+    topic: 'Effects',
+    minutes: 10,
+    tone: 'webapi',
+    az: { title: 'Effect-lərdə fetch yarışları', summary: 'Köhnə query-nin yavaş cavabı sonuncu gəlir və yenisinin üstünə yazır; bunu ignore bayrağı və ya AbortController ilə düzəlt.', topic: 'Effect-lər' },
+    Component: lazy(() => import('./fetch-races')),
   },
   {
     slug: 'refs',

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotionConfig } from 'motion/react'
 import { FACE_TEXT_X, FLOOR_TEXT_X, pts, toIso, type Point3 } from './projection'
 import { shades, type ShadeName } from './theme'
 
@@ -28,7 +28,8 @@ const spring = { type: 'spring', stiffness: 260, damping: 26, mass: 0.9 } as con
  * stack pushes) with a single spring. Use inside <AnimatePresence> with a stable key.
  */
 export function IsoBlock({ at, w, d, h, tone, label, labelOn = 'front', enterFrom, exitTo, active = false }: IsoBlockProps) {
-  const reduce = useReducedMotion()
+  // Respects MotionConfig: the app's 'user' setting, and 'always' in the player's hidden crop probe.
+  const reduce = useReducedMotionConfig()
   const s = shades[tone]
   const pos = toIso(at)
   const from = toIso({ x: at.x + (enterFrom?.x ?? 0), y: at.y + (enterFrom?.y ?? 0), z: (at.z ?? 0) + (enterFrom?.z ?? 2) })

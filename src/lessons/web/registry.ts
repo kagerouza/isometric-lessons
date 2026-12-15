@@ -24,9 +24,9 @@ export const webTracks: Track[] = [
   {
     id: 'web-components',
     course: 'web',
-    title: 'Workers and components',
-    blurb: 'Threads that talk by message, a proxy inside the browser, and elements with their own private DOM.',
-    az: { title: 'Worker-lər və komponentlər', blurb: 'Mesajla danışan thread-lər, brauzerin içində proxy və öz şəxsi DOM-u olan element-lər.' },
+    title: 'The page, workers and components',
+    blurb: 'How events travel, what assistive tech sees, threads that talk by message, a proxy inside the browser, and elements with their own private DOM.',
+    az: { title: 'Səhifə, worker-lər və komponentlər', blurb: 'Event-lər necə gəzir, köməkçi texnologiyalar nə görür, mesajla danışan thread-lər, brauzerin içində proxy və öz şəxsi DOM-u olan element-lər.' },
   },
 ]
 
@@ -122,6 +122,17 @@ export const webLessons: LessonMeta[] = [
     Component: lazy(() => import('./cookies')),
   },
   {
+    slug: 'browser-storage',
+    title: 'Storage in the browser',
+    summary: 'localStorage keeps strings and tells other tabs, IndexedDB clones objects in transactions, and only cookies reach the server.',
+    track: 'web-browser',
+    topic: 'State',
+    minutes: 10,
+    tone: 'macro',
+    az: { title: 'Brauzerdə storage', summary: 'localStorage string saxlayır və digər tab-lara xəbər verir, IndexedDB obyektləri transaction-larda clone edir, server-ə isə yalnız cookie-lər çatır.', topic: 'State' },
+    Component: lazy(() => import('./browser-storage')),
+  },
+  {
     slug: 'cors',
     title: 'CORS',
     summary: 'The same-origin policy blocks reading, not sending; preflight asks first, and response headers unlock the rest.',
@@ -164,6 +175,17 @@ export const webLessons: LessonMeta[] = [
     tone: 'stack',
     az: { title: 'Script-lərin yüklənməsi', summary: 'Adi, async, defer və module script-lər: parser-i kim bloklayır və hansı sıra ilə işləyirlər.', topic: 'Yükləmə' },
     Component: lazy(() => import('./script-loading')),
+  },
+  {
+    slug: 'web-vitals',
+    title: 'Core Web Vitals',
+    summary: 'LCP, CLS and INP measured in a real browser: late content, boxes that jump, and a click that waits for a busy handler.',
+    track: 'web-browser',
+    topic: 'Performance',
+    minutes: 10,
+    tone: 'webapi',
+    az: { title: 'Core Web Vitals', summary: 'Real brauzerdə ölçülən LCP, CLS və INP: gec gələn content, sıçrayan qutular və məşğul handler-i gözləyən click.', topic: 'Performans' },
+    Component: lazy(() => import('./web-vitals')),
   },
   // Workers and components
   {
@@ -222,6 +244,17 @@ export const webLessons: LessonMeta[] = [
     Component: lazy(() => import('./slots')),
   },
   {
+    slug: 'dom-events',
+    title: 'DOM events',
+    summary: 'Capture down, target, bubble up: delegation, and why stopPropagation and preventDefault are different switches.',
+    track: 'web-components',
+    topic: 'Events',
+    minutes: 10,
+    tone: 'stack',
+    az: { title: 'DOM event-ləri', summary: 'Aşağı capture, target, yuxarı bubble: delegation və stopPropagation ilə preventDefault-un niyə ayrı açarlar olduğu.', topic: 'Event-lər' },
+    Component: lazy(() => import('./dom-events')),
+  },
+  {
     slug: 'shadow-events',
     title: 'Events across the shadow boundary',
     summary: 'Events are retargeted to the host on the way out, and only composed events leave at all.',
@@ -231,5 +264,16 @@ export const webLessons: LessonMeta[] = [
     tone: 'webapi',
     az: { title: 'Shadow sərhədindən keçən event-lər', summary: 'Event-lər çıxarkən host-a retarget olunur və yalnız composed event-lər ümumiyyətlə çıxır.', topic: 'Komponentlər' },
     Component: lazy(() => import('./shadow-events')),
+  },
+  {
+    slug: 'accessibility-tree',
+    title: 'The accessibility tree',
+    summary: 'Roles, accessible names and focus: why a div with onclick is not a button, and how Tab picks its order.',
+    track: 'web-components',
+    topic: 'Accessibility',
+    minutes: 10,
+    tone: 'micro',
+    az: { title: 'Accessibility tree', summary: 'Role-lar, accessible name-lər və focus: onclick-li div niyə button deyil və Tab sırasını necə seçir.', topic: 'Accessibility' },
+    Component: lazy(() => import('./accessibility-tree')),
   },
 ]

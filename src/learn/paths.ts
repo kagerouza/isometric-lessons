@@ -20,12 +20,13 @@ export const paths: LearningPath[] = [
       az: 'React və Next.js ilə UI quranlar üçün: komponentlər niyə yenidən render olunur, type-lar və CSS əslində necə həll olunur, brauzer request-lərinlə nə edir.',
     },
     lessons: list(`
-      js/event-loop js/closures js/promises-internals
-      react/components-render react/why-rerender react/effect-timing react/stale-closures react/memoization
+      js/equality-coercion js/event-loop js/closures js/promises-internals js/promise-combinators js/debounce-throttle
+      react/components-render react/why-rerender react/effect-timing react/stale-closures react/fetch-races react/no-effect-needed
+      react/forms-error-boundaries react/memoization
       react/transitions react/suspense-use
-      typescript/narrowing typescript/discriminated-unions typescript/generics
+      typescript/narrowing typescript/discriminated-unions typescript/generics typescript/runtime-validation
       css/cascade-order css/stacking-contexts css/layout-thrashing
-      web/caching web/cors web/cookies
+      web/dom-events web/accessibility-tree web/web-vitals web/browser-storage web/caching web/cors web/cookies
       next/client-boundary next/static-vs-dynamic next/server-actions
       debug/network-waterfall debug/detached-dom testing/behaviour-not-implementation`),
   },
@@ -37,12 +38,12 @@ export const paths: LearningPath[] = [
       az: 'PostgreSQL üzərində Node servisləri yazanlar üçün: yük altında event loop, index-lər və transaction-lar, race-lər və retry-lar, request itirmədən deploy.',
     },
     lessons: list(`
-      node/loop-phases node/blocking-the-loop node/backpressure node/graceful-shutdown
-      pg/btree-indexes pg/reading-plans pg/n-plus-one pg/transactions pg/isolation-levels pg/lost-updates
+      node/esm-cjs-interop node/loop-phases node/blocking-the-loop node/backpressure node/graceful-shutdown
+      pg/btree-indexes pg/reading-plans pg/join-algorithms pg/window-functions pg/jsonb-gin pg/n-plus-one pg/transactions pg/isolation-levels pg/lost-updates
       pg/safe-migrations pg/connection-pooling
       conc/check-then-act conc/retries-backoff conc/idempotency-keys conc/outbox
-      sec/sql-injection sec/broken-authorization sec/password-hashing
-      ship/health-checks ship/two-versions-at-once ship/feature-flags
+      sec/sql-injection sec/ssrf sec/broken-authorization sec/password-hashing
+      ship/containers ship/health-checks ship/two-versions-at-once ship/feature-flags ship/tracing-canaries
       debug/structured-logs debug/heap-snapshots`),
   },
   {

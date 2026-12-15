@@ -78,7 +78,7 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   `iso/theme.ts` together. **No violet or lavender** anywhere.
 - Motion: springs for movement (stiffness 260, damping 26), 150–260 ms for UI, nothing loops
   unless it means "the loop is turning". Everything respects `prefers-reduced-motion`
-  (`MotionConfig reducedMotion="user"` + `useReducedMotion()` in iso parts).
+  (`MotionConfig reducedMotion="user"` + `useReducedMotionConfig()` in iso parts, so the player's hidden crop probe can force reduced motion and measure blocks where they land).
 
 ## Design rules
 

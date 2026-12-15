@@ -77,6 +77,17 @@ export const pgLessons: LessonMeta[] = [
     Component: lazy(() => import('./multicolumn-indexes')),
   },
   {
+    slug: 'jsonb-gin',
+    title: 'JSONB and GIN indexes',
+    summary: '@> containment uses a GIN index, ->> needs an expression B-tree, and 42 inside JSON is not "42".',
+    track: 'pg-storage',
+    topic: 'Indexes',
+    minutes: 10,
+    tone: 'stack',
+    az: { title: 'JSONB və GIN index-lər', summary: '@> containment GIN index-i işlədir, ->> expression B-tree istəyir, JSON içindəki 42 isə "42" deyil.', topic: 'Index-lər' },
+    Component: lazy(() => import('./jsonb-gin')),
+  },
+  {
     slug: 'reading-plans',
     title: 'Reading EXPLAIN ANALYZE',
     summary: 'Scan types, join types, estimated rows against actual rows: where a plan goes wrong.',
@@ -88,6 +99,17 @@ export const pgLessons: LessonMeta[] = [
     Component: lazy(() => import('./reading-plans')),
   },
   {
+    slug: 'join-algorithms',
+    title: 'How joins run',
+    summary: 'Nested Loop, Hash Join and Merge Join on the same two tables: what row counts and indexes make the planner switch.',
+    track: 'pg-storage',
+    topic: 'Plans',
+    minutes: 10,
+    tone: 'macro',
+    az: { title: 'Join-lər necə işləyir', summary: 'Eyni iki cədvəldə Nested Loop, Hash Join və Merge Join: hansı row sayları və index-lər planner-in seçimini dəyişir.', topic: 'Plan-lar' },
+    Component: lazy(() => import('./join-algorithms')),
+  },
+  {
     slug: 'n-plus-one',
     title: 'N+1 queries',
     summary: 'One query per row from application code against one join: count the round trips.',
@@ -97,6 +119,17 @@ export const pgLessons: LessonMeta[] = [
     tone: 'stack',
     az: { title: 'N+1 sorğular', summary: 'Tətbiq kodundan hər row üçün bir sorğu və bir join: round trip-ləri say.', topic: 'Plan-lar' },
     Component: lazy(() => import('./n-plus-one')),
+  },
+  {
+    slug: 'window-functions',
+    title: 'Window functions and CTEs',
+    summary: 'ROW_NUMBER, RANK and running totals without collapsing rows, top-N per group, and when a CTE is inlined.',
+    track: 'pg-storage',
+    topic: 'Queries',
+    minutes: 10,
+    tone: 'micro',
+    az: { title: 'Window function-lar və CTE-lər', summary: 'Row-ları birləşdirmədən ROW_NUMBER, RANK və running total, qrup üzrə top-N və CTE-nin nə vaxt inline olunduğu.', topic: 'Sorğular' },
+    Component: lazy(() => import('./window-functions')),
   },
 
   // Transactions

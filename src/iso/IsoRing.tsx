@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotionConfig } from 'motion/react'
 import { FLOOR_TEXT_X, toIso } from './projection'
 import { shades } from './theme'
 
@@ -21,7 +21,8 @@ export function IsoRing({ cx, cy, r, spinning, label, tone = 'loop' }: IsoRingPr
   const alert = tone === 'alert'
   const ink = alert ? shades.webapi.left : '#e6edf5'
   const turning = spinning && !alert
-  const reduce = useReducedMotion()
+  // Respects MotionConfig: the app's 'user' setting, and 'always' in the player's hidden crop probe.
+  const reduce = useReducedMotionConfig()
   const c = toIso({ x: cx, y: cy })
   // A floor circle of radius r tiles projects to an ellipse with these radii.
   const rx = r * Math.SQRT2 * 32

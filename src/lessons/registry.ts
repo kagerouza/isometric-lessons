@@ -49,7 +49,7 @@ export interface LessonMeta {
 }
 
 const jsTracks: Track[] = [
-  { id: 'foundations', course: 'js', title: 'Foundations refresher', blurb: 'Two quick lessons to warm up the basics before the deep end.', az: { title: 'Əsasların təkrarı', blurb: 'Dərinə getməzdən əvvəl əsasları yada salmaq üçün iki qısa dərs.' } },
+  { id: 'foundations', course: 'js', title: 'Foundations refresher', blurb: 'Short lessons to warm up the basics before the deep end.', az: { title: 'Əsasların təkrarı', blurb: 'Dərinə getməzdən əvvəl əsasları yada salmaq üçün qısa dərslər.' } },
   { id: 'runtime', course: 'js', title: 'Runtime and memory', blurb: 'Where values live, who can see them, and when they go away.', az: { title: 'Runtime və yaddaş', blurb: 'Dəyərlər harada yaşayır, onları kim görür və nə vaxt yox olurlar.' } },
   { id: 'async', course: 'js', title: 'Async in depth', blurb: 'The machinery behind callbacks, promises and cancellation.', az: { title: 'Async dərindən', blurb: 'Callback-lərin, promise-lərin və ləğvetmənin arxasındakı mexanizm.' } },
   { id: 'objects', course: 'js', title: 'Objects and metaprogramming', blurb: 'Lookups, descriptors, and hooking into the language itself.', az: { title: 'Obyektlər və metaprogramming', blurb: 'Property axtarışı, descriptor-lar və dilin özünə qoşulmaq.' } },
@@ -79,6 +79,18 @@ const jsLessons: LessonMeta[] = [
     tone: 'micro',
     az: { title: 'Array metodları və müasir sintaksis', summary: 'map, filter və reduce konveyerdəki stansiyalar kimi, üstəlik destructuring, spread və ?. bir keçiddə.', topic: 'Əsaslar' },
     Component: lazy(() => import('./array-pipelines')),
+  },
+
+  {
+    slug: 'equality-coercion',
+    title: 'Equality and coercion',
+    summary: 'Follow a value through the steps of == until it can be compared, and see why NaN, null and 0.1 + 0.2 surprise.',
+    track: 'foundations',
+    topic: 'Basics',
+    minutes: 10,
+    tone: 'stack',
+    az: { title: 'Bərabərlik və coercion', summary: 'Dəyəri == addımları boyunca müqayisə oluna bilənə qədər izlə və NaN, null və 0.1 + 0.2-nin niyə təəccübləndirdiyini gör.', topic: 'Əsaslar' },
+    Component: lazy(() => import('./equality-coercion')),
   },
 
   // Runtime and memory
@@ -152,6 +164,17 @@ const jsLessons: LessonMeta[] = [
     Component: lazy(() => import('./promises-internals')),
   },
   {
+    slug: 'promise-combinators',
+    title: 'Build Promise.all yourself',
+    summary: 'Write all, allSettled, race and any from scratch and watch slots fill in input order as promises settle.',
+    track: 'async',
+    topic: 'Promises',
+    minutes: 12,
+    tone: 'micro',
+    az: { title: 'Promise.all-u özün yaz', summary: 'all, allSettled, race və any-ni sıfırdan yaz və promise-lər settle olduqca slot-ların input sırası ilə dolduğunu gör.', topic: 'Promise-lər' },
+    Component: lazy(() => import('./promise-combinators')),
+  },
+  {
     slug: 'async-iterators',
     title: 'Async iterators and for await',
     summary: 'Pull values from a stream one promise at a time, and see where the loop actually waits.',
@@ -172,6 +195,17 @@ const jsLessons: LessonMeta[] = [
     tone: 'webapi',
     az: { title: 'AbortController ilə ləğvetmə', summary: 'Bir signal, çoxlu listener: fetch-ləri, timer-ləri və öz async işini təmiz şəkildə ləğv et.', topic: 'Ləğvetmə' },
     Component: lazy(() => import('./abort-controller')),
+  },
+  {
+    slug: 'debounce-throttle',
+    title: 'Debounce and throttle',
+    summary: 'Write both on a fake clock and see which calls in a burst run, which are dropped, and on which edge.',
+    track: 'async',
+    topic: 'Timers',
+    minutes: 11,
+    tone: 'macro',
+    az: { title: 'Debounce və throttle', summary: 'Hər ikisini saxta saat üzərində yaz və burst-dəki hansı çağırışların işlədiyini, hansıların atıldığını və hansı edge-də olduğunu gör.', topic: 'Timer-lər' },
+    Component: lazy(() => import('./debounce-throttle')),
   },
 
   // Objects and metaprogramming

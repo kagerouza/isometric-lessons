@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotionConfig } from 'motion/react'
 import { toIso, type Point3 } from './projection'
 
 interface IsoArrowProps {
@@ -11,7 +11,8 @@ interface IsoArrowProps {
 
 /** A curved arrow between two world points that draws itself in. */
 export function IsoArrow({ from, to, color, arc = 2 }: IsoArrowProps) {
-  const reduce = useReducedMotion()
+  // Respects MotionConfig: the app's 'user' setting, and 'always' in the player's hidden crop probe.
+  const reduce = useReducedMotionConfig()
   const a = toIso(from)
   const b = toIso(to)
   const mid = toIso({

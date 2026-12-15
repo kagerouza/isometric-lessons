@@ -102,6 +102,17 @@ export const tsLessons: LessonMeta[] = [
     az: { title: 'Type predicate-lər və assertion funksiyaları', summary: 'x is T və asserts x checker-ə öz yoxlamalarını öyrədir, amma onların yalan deməsinə heç nə mane olmur.', topic: 'Narrowing' },
     Component: lazy(() => import('./type-predicates')),
   },
+  {
+    slug: 'runtime-validation',
+    title: 'Types vanish at runtime',
+    summary: 'JSON.parse returns any and as User checks nothing; parse unknown with a validator at the edge instead.',
+    track: 'ts-narrowing',
+    topic: 'Narrowing',
+    minutes: 10,
+    tone: 'stack',
+    az: { title: 'Type-lar runtime-da yox olur', summary: 'JSON.parse any qaytarır, as User isə heç nəyi yoxlamır; əvəzində sərhəddə unknown-u validator ilə parse et.', topic: 'Narrowing' },
+    Component: lazy(() => import('./runtime-validation')),
+  },
   // Generics and inference
   {
     slug: 'generics',

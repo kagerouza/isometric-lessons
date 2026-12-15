@@ -68,6 +68,17 @@ export const nodeLessons: LessonMeta[] = [
     az: { title: 'CommonJS içəridən', summary: 'Module wrapper, require.cache və circular require-ın niyə yarımçıq exports obyekti qaytardığı.', topic: 'Modullar' },
     Component: lazy(() => import('./commonjs')),
   },
+  {
+    slug: 'esm-cjs-interop',
+    title: 'ESM and CommonJS together',
+    summary: 'import of a .cjs file, ERR_REQUIRE_ESM, import() from CommonJS, no __dirname, and a package loaded twice.',
+    track: 'node-foundations',
+    topic: 'Modules',
+    minutes: 10,
+    tone: 'webapi',
+    az: { title: 'ESM və CommonJS birlikdə', summary: '.cjs faylının import-u, ERR_REQUIRE_ESM, CommonJS-dən import(), __dirname-in olmaması və iki dəfə yüklənən paket.', topic: 'Modullar' },
+    Component: lazy(() => import('./esm-cjs-interop')),
+  },
   // The Node event loop
   {
     slug: 'loop-phases',

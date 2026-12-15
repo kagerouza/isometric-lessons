@@ -39,8 +39,16 @@ export function useSceneCrop(
         if (!(el instanceof SVGGraphicsElement) || el.hasAttribute('data-iso-floor') || el.tagName === 'defs') continue
         const b = el.getBBox()
         if (!b.width && !b.height) continue
-        top = Math.min(top, b.y)
-        bottom = Math.max(bottom, b.y + b.height)
+        // getBBox ignores the element's own transform (IsoBlock moves its group with one), so map the box into the
+        // svg's user space through the element's matrix relative to the svg.
+        const svgM = svg.getScreenCTM()
+        const elM = el.getScreenCTM()
+        const m = svgM && elM ? svgM.inverse().multiply(elM) : null
+        const ys = m
+          ? [b.y, b.y + b.height].flatMap((y) => [b.x, b.x + b.width].map((x) => m.b * x + m.d * y + m.f))
+          : [b.y, b.y + b.height]
+        top = Math.min(top, ...ys)
+        bottom = Math.max(bottom, ...ys)
       }
     }
     let box: string | null = null
