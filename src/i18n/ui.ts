@@ -159,6 +159,13 @@ export const ui = {
     az: 'Shell-in əmri içəri gedərkən nə etdiyini, başlatdığı process-ləri, geri qayıdan signal və exit code-ları, altdakı faylları, link-ləri və icazələri gör. Hər nümunə real Linux-da işləyir.',
   },
   shellSceneLabel: { en: 'Isometric blocks around a shell command line', az: 'Shell əmr sətri ətrafında izometrik bloklar' },
+  nestKicker: { en: 'NestJS, visualised', az: 'NestJS, vizual şəkildə' },
+  nestTitle: { en: 'You never call new. Nest builds the graph and runs the pipeline.', az: 'Sən heç vaxt new çağırmırsan. Nest qrafı qurur və pipeline-ı işlədir.' },
+  nestBody: {
+    en: 'See how Nest reads your decorators, builds every provider in the right order, and passes each request through middleware, guards, interceptors, pipes and filters, and where each one bites when it is wired wrong.',
+    az: 'Nest-in decorator-larını necə oxuduğunu, hər provider-i düzgün ardıcıllıqla necə qurduğunu və hər request-i middleware, guard, interceptor, pipe və filter-lərdən necə keçirdiyini gör, səhv qoşulanda hər birinin harada dişlədiyini də.',
+  },
+  nestSceneLabel: { en: 'Isometric blocks around a NestJS application', az: 'NestJS tətbiqi ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroContinue: { en: 'Continue', az: 'Davam et' },

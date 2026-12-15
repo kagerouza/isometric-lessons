@@ -78,6 +78,10 @@ model inside (everything around it real code), checked with `check-dsa-lesson.mj
 Follow `src/lessons/shell/quoting-and-expansion/` and the Shell course section of CLAUDE.md: bash samples whose shown output
 comes from real Linux (`check-shell-lesson.mjs --linux`, a GitHub Actions run).
 
+**NestJS lessons** go in `src/lessons/nest/<slug>/` and are enabled in the `built` map of `src/lessons/nest/registry.ts`.
+Follow `src/lessons/nest/modules-and-providers/` and the NestJS course section of CLAUDE.md: TypeScript samples run with real
+NestJS 12 by `check-nest-lesson.mjs`.
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.

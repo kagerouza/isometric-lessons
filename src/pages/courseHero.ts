@@ -122,6 +122,13 @@ export const hero = {
     scene: ui.llmSceneLabel,
     blocks: ['prompt', 'token', 'tool', 'cache', 'eval'],
   },
+  nest: {
+    kicker: ui.nestKicker,
+    title: ui.nestTitle,
+    body: ui.nestBody,
+    scene: ui.nestSceneLabel,
+    blocks: ['@Module', 'provider', 'guard', 'pipe', 'filter'],
+  },
   shell: {
     kicker: ui.shellKicker,
     title: ui.shellTitle,

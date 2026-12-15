@@ -19,6 +19,7 @@ import { electronLessons, electronTracks } from './electron/registry'
 import { rnLessons, rnTracks } from './rn/registry'
 import { llmLessons, llmTracks } from './llm/registry'
 import { shellLessons, shellTracks } from './shell/registry'
+import { nestLessons, nestTracks } from './nest/registry'
 
 /** Azerbaijani text. Technical terms (closure, event loop, promise…) stay in English. */
 export interface AzCopy {
@@ -302,8 +303,8 @@ const jsLessons: LessonMeta[] = [
   },
 ]
 
-export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks, ...nextTracks, ...cssTracks, ...dsaTracks, ...webTracks, ...debugTracks, ...pgTracks, ...concTracks, ...secTracks, ...testingTracks, ...gitTracks, ...shipTracks, ...electronTracks, ...rnTracks, ...llmTracks, ...shellTracks]
-export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons, ...nextLessons, ...cssLessons, ...dsaLessons, ...webLessons, ...debugLessons, ...pgLessons, ...concLessons, ...secLessons, ...testingLessons, ...gitLessons, ...shipLessons, ...electronLessons, ...rnLessons, ...llmLessons, ...shellLessons]
+export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks, ...nextTracks, ...cssTracks, ...dsaTracks, ...webTracks, ...debugTracks, ...pgTracks, ...concTracks, ...secTracks, ...testingTracks, ...gitTracks, ...shipTracks, ...electronTracks, ...rnTracks, ...llmTracks, ...shellTracks, ...nestTracks]
+export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons, ...nextLessons, ...cssLessons, ...dsaLessons, ...webLessons, ...debugLessons, ...pgLessons, ...concLessons, ...secLessons, ...testingLessons, ...gitLessons, ...shipLessons, ...electronLessons, ...rnLessons, ...llmLessons, ...shellLessons, ...nestLessons]
 
 export const tracksFor = (course: CourseId) => tracks.filter((t) => t.course === course)
 

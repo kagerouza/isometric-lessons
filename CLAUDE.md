@@ -110,9 +110,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell, NestJS)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps its lesson URLs (`/lessons/x`) but its home is `/javascript` (`coursePath('js')`); `/` is the front page listing
   every course by group with progress (`pages/Courses.tsx`, hero copy shared from `pages/courseHero.ts`; old
   `/?section=…` links redirect to `/javascript`). The navbar marks no course there. React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
@@ -626,3 +626,34 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: what you typed or the parent on the left,
   bash or the kernel's view in the middle (the rule that fires, the process table, inodes), what the command or child
   receives on the right (argv, env, fds, a file's bytes). Plates w=3.2 hold about 15 characters.
+
+## NestJS course
+
+- Lessons: `src/lessons/nest/<slug>/` (same five files; imports go up three levels), listed in `src/lessons/nest/registry.ts`
+  (a lesson is built once its line in `built` is uncommented), served at `/nest/lessons/<slug>` (and `/az/nest/…`); CourseId
+  `nest`, navbar group "Language and frameworks". Reference lesson: `src/lessons/nest/modules-and-providers/`. Tracks: how Nest
+  wires your app, the request pipeline, running it for real. One of each lesson's three quizzes is a "would you approve
+  this?" review of plausible Nest code. Teach what Nest adds; link instead of repeating: Node `async-local-storage` /
+  `graceful-shutdown`, PostgreSQL `lost-updates` and transactions, Testing doubles lessons, Security `broken-authorization`,
+  TypeScript lessons for types.
+- NestJS 12 (ESM only; `@nestjs/core`, `common`, `platform-express`, `testing`, `reflect-metadata`, `rxjs`, `class-validator`,
+  `class-transformer` are dev dependencies). A sample is one TypeScript file. **Verify for real:** `node scripts/check-nest.mjs
+  sample.ts` type-checks it (strict, `experimentalDecorators`, `emitDecoratorMetadata`; errors print first as `tsc · line N: …`),
+  compiles it with decorator metadata as Nest's CLI does, and runs it as an ES module (top-level await). stdout as is, stderr as
+  `stderr · …`, Nest's logger lines without colour, pid, timestamp or `+Nms`. A sample that imports `pg` gets a fresh database on
+  the throwaway server (as the PostgreSQL course). A sample without an `@nestjs/common` import (quizzes) gets the common imports
+  and `const opts = { logger: false, abortOnError: false } as const` added in front of its first line, so quizzes leave them out.
+  `node scripts/check-nest-lesson.mjs src/lessons/nest/<slug>` re-runs the lesson's `code` and quizzes. Copy output verbatim;
+  run three times; only show output that holds. Never write output from memory.
+- Samples create the app with `{ logger: false, abortOnError: false }` (a startup failure then throws, so print
+  `(e as Error).message.split('\n')[0]`, never the whole dump with its random ids) and always `await app.close()`. HTTP samples
+  call `app.listen(0, '127.0.0.1')` and `fetch(await app.getUrl() + '/path')`, printing status and body; print order and
+  counts, never timings, ports or ids.
+- `filename` is `<slug>.ts` (quizzes `predict.ts`), `outputTitle="node"`. At most ~52 characters per line and ~48 lines.
+- Colours: amber (`stack`) = being built, the request or layer running now; sky (`macro`) = listed, registered, metadata or
+  state at rest; green (`micro`) = built, resolved, allowed, passed, the fix; coral (`webapi`) = missing, rejected, thrown,
+  leaked, rebuilt for nothing; slate (`neutral`, swatch `bg-neutral`) = not used, skipped. What failed gets
+  `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: the module or the incoming request on the left,
+  Nest's machinery in the middle (the injector, the pipeline's layers in order), what results on the right (instances, the
+  handler's result, the response). Plates w=3.2 hold about 15 characters.
