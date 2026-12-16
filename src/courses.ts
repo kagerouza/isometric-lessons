@@ -3,8 +3,8 @@
  * links never break; every other course lives under its own prefix (/react, /react/lessons/x).
  * The language prefix (/az) always comes first: /az/react/lessons/x.
  */
-export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest' | 'vue'
-export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next', 'css', 'dsa', 'web', 'debug', 'pg', 'conc', 'sec', 'testing', 'git', 'ship', 'electron', 'rn', 'llm', 'shell', 'nest', 'vue']
+export type CourseId = 'js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest' | 'vue' | 'nuxt'
+export const COURSES: CourseId[] = ['js', 'react', 'typescript', 'node', 'next', 'css', 'dsa', 'web', 'debug', 'pg', 'conc', 'sec', 'testing', 'git', 'ship', 'electron', 'rn', 'llm', 'shell', 'nest', 'vue', 'nuxt']
 
 /** `label` is the course's name in the navbar's course menu. `short` is a compact label, not shown in the navbar since the menu replaced the tabs. */
 export const courseInfo: Record<CourseId, { label: string; short: string; suffix: string; docTitle: string }> = {
@@ -15,6 +15,7 @@ export const courseInfo: Record<CourseId, { label: string; short: string; suffix
   next: { label: 'Next.js', short: 'Next', suffix: '.next', docTitle: 'Isometric Next: how Next.js renders, caches and routes, visualised' },
   nest: { label: 'NestJS', short: 'Nest', suffix: '.nest', docTitle: 'Isometric NestJS: dependency injection and the request pipeline, visualised' },
   vue: { label: 'Vue', short: 'Vue', suffix: '.vue', docTitle: 'Isometric Vue: reactivity, the compiler and components, visualised' },
+  nuxt: { label: 'Nuxt', short: 'Nuxt', suffix: '.nuxt', docTitle: 'Isometric Nuxt: routing, rendering and data fetching, visualised' },
   css: { label: 'CSS', short: 'CSS', suffix: '.css', docTitle: 'Isometric CSS: the cascade, layout and the rendering pipeline, visualised' },
   web: { label: 'Web platform', short: 'Web', suffix: '.web', docTitle: 'Isometric Web: HTTP, workers and Shadow DOM, visualised' },
   testing: { label: 'Testing', short: 'Test', suffix: '.test', docTitle: 'Isometric Testing: what a test really proves, visualised' },
@@ -39,7 +40,7 @@ export const COURSE_GROUPS = [
   {
     id: 'lang',
     title: { en: 'Language and frameworks', az: 'Dil və framework-lər' },
-    courses: ['js', 'react', 'vue', 'typescript', 'node', 'next', 'nest', 'css'],
+    courses: ['js', 'react', 'vue', 'typescript', 'node', 'next', 'nuxt', 'nest', 'css'],
   },
   {
     id: 'how',
@@ -66,7 +67,7 @@ export const COURSE_GROUPS = [
 type Grouped = (typeof COURSE_GROUPS)[number]['courses'][number]
 export const everyCourseGrouped: Exclude<CourseId, Grouped> extends never ? true : never = true
 
-const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next', css: '/css', dsa: '/dsa', web: '/web', debug: '/debug', pg: '/pg', conc: '/concurrency', sec: '/security', testing: '/testing', git: '/git', ship: '/shipping', electron: '/electron', rn: '/react-native', llm: '/llm', shell: '/shell', nest: '/nest', vue: '/vue' }
+const base: Record<CourseId, string> = { js: '', react: '/react', typescript: '/typescript', node: '/node', next: '/next', css: '/css', dsa: '/dsa', web: '/web', debug: '/debug', pg: '/pg', conc: '/concurrency', sec: '/security', testing: '/testing', git: '/git', ship: '/shipping', electron: '/electron', rn: '/react-native', llm: '/llm', shell: '/shell', nest: '/nest', vue: '/vue', nuxt: '/nuxt' }
 
 /** App path inside a course ("/" = the course home). Pass the result to LangLink. */
 export function coursePath(course: CourseId, path = '/') {
@@ -101,5 +102,6 @@ export function courseFromPath(pathname: string): CourseId {
   if (/^\/shell(\/|$)/.test(bare)) return 'shell'
   if (/^\/nest(\/|$)/.test(bare)) return 'nest'
   if (/^\/vue(\/|$)/.test(bare)) return 'vue'
+  if (/^\/nuxt(\/|$)/.test(bare)) return 'nuxt'
   return 'js'
 }

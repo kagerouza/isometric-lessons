@@ -110,9 +110,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell, NestJS, Vue)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell, NestJS, Vue, Nuxt)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest' | 'vue'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest' | 'vue' | 'nuxt'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps its lesson URLs (`/lessons/x`) but its home is `/javascript` (`coursePath('js')`); `/` is the front page listing
   every course by group with progress (`pages/Courses.tsx`, hero copy shared from `pages/courseHero.ts`; old
   `/?section=…` links redirect to `/javascript`). The navbar marks no course there. React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
@@ -687,3 +687,33 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: your code or the component on the left, Vue's
   machinery in the middle (the dependency map, the scheduler queue, the compiled render), what results on the right (effects
   and their run counts, the DOM, the emitted events). Plates w=3.2 hold about 15 characters.
+
+## Nuxt course
+
+- Lessons: `src/lessons/nuxt/<slug>/` (same five files; imports go up three levels), listed in `src/lessons/nuxt/registry.ts`
+  (a lesson is built once its line in `built` is uncommented), served at `/nuxt/lessons/<slug>` (and `/az/nuxt/…`); CourseId
+  `nuxt`, navbar group "Language and frameworks". Reference lesson: `src/lessons/nuxt/file-based-routing/`. Tracks: how Nuxt
+  builds your app, data, shipping it. One of each lesson's three quizzes is a "would you approve this?" review. Teach what Nuxt
+  adds; link instead of repeating: Vue `ssr-and-hydration` / `composables` / `pinia-stores`, Next.js lessons where the idea is
+  the same, Web `caching`, Security `secrets`, Shipping lessons.
+- Nuxt 4.7 is a dev dependency (it needs Node ≥ 22; this machine has Node 26). A sample is one listing split into files by
+  column-0 `// @file: path` lines (Nuxt 4 layout: `app/pages/…`, `app/components/…`, `server/api/…`, `nuxt.config.ts`); the file
+  `run.js` (or anything before the first marker) is the driver. **Verify for real:** `node scripts/check-nuxt.mjs sample.js` writes
+  the files to a fresh folder, adds `compatibilityDate` / devtools off / telemetry off to nuxt.config.ts, runs a production
+  `nuxt build` (~6 s), starts `.output/server/index.mjs` on 127.0.0.1 and runs the driver with helpers `http(path, init)`
+  (fetch, no redirect following), `page(path)` (HTML) and `open(path)` (headless Edge, waits for hydration; returns `html(sel)`,
+  `text(sel)`, `click(sel)`, `eval(js)`, `url()`). Column-0 `// @env: KEY=value` lines set the server's environment. Output in
+  arrival order: driver lines as they are, `server · …`, `browser · …` (`browser · warn · …`, `browser · error · …`), build
+  warnings `build · …`, prerendered pages `build · prerender /path`. Production build: Vue's dev-only warnings (hydration mismatch
+  details) don't print; say so where it matters. `node scripts/check-nuxt-lesson.mjs src/lessons/nuxt/<slug>` re-runs the
+  lesson's `code` and quizzes. Copy output verbatim; run three times; only show output that holds. Steps find their line
+  with `at('text on that line')` (see the reference `steps.ts`), never a hand-counted number.
+- `filename` is `<slug>.js` (quizzes `predict.js`), `outputTitle="nuxt"`. At most ~52 characters per line and ~45 lines. Driver
+  lines print short facts (a status, the page's own element via a regex, `includes()` checks), never whole HTML documents.
+- Colours: amber (`stack`) = in play now (the request, the file, the render); sky (`macro`) = files, routes, config, data at rest;
+  green (`micro`) = matched, rendered, fetched once, cached correctly, the fix; coral (`webapi`) = ran twice, leaked, stale, wrong
+  user, a failed request; slate (`neutral`, swatch `bg-neutral`) = no match, skipped, unused. What went wrong gets
+  `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: your files or the request on the left, Nuxt's
+  machinery in the middle (the route table, the payload, Nitro, route rules, middleware in order), what resulted on the right
+  (server HTML, the browser, the response). Plates w=3.2 hold about 15 characters.

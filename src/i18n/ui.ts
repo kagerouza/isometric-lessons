@@ -173,6 +173,13 @@ export const ui = {
     az: 'Hər oxumanı izləyən proxy-ləri, on dəyişikliyi bir render-ə çevirən scheduler-i, nəyin dəyişə biləcəyini işarələyən compiler-i və üstündə qurulan komponentləri, store-ları və SSR-i gör.',
   },
   vueSceneLabel: { en: 'Isometric blocks around Vue reactivity', az: 'Vue reactivity-si ətrafında izometrik bloklar' },
+  nuxtKicker: { en: 'Nuxt, visualised', az: 'Nuxt, vizual şəkildə' },
+  nuxtTitle: { en: 'One page, rendered twice. Know which run you’re in.', az: 'Bir səhifə, iki dəfə render olunur. Hansı run-da olduğunu bil.' },
+  nuxtBody: {
+    en: 'See the route table your folders become, the payload that carries server data to the browser, the fetch that runs once instead of twice, and the caching and config that decide what each visitor gets.',
+    az: 'Qovluqlarının çevrildiyi route cədvəlini, server data-sını brauzerə daşıyan payload-u, iki dəfə yox, bir dəfə işləyən fetch-i və hər ziyarətçinin nə alacağını həll edən caching və config-i gör.',
+  },
+  nuxtSceneLabel: { en: 'Isometric blocks around Nuxt rendering', az: 'Nuxt render-i ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroContinue: { en: 'Continue', az: 'Davam et' },

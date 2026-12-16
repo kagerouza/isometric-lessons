@@ -122,6 +122,13 @@ export const hero = {
     scene: ui.llmSceneLabel,
     blocks: ['prompt', 'token', 'tool', 'cache', 'eval'],
   },
+  nuxt: {
+    kicker: ui.nuxtKicker,
+    title: ui.nuxtTitle,
+    body: ui.nuxtBody,
+    scene: ui.nuxtSceneLabel,
+    blocks: ['pages/', 'useFetch', 'payload', 'nitro', 'routeRules'],
+  },
   vue: {
     kicker: ui.vueKicker,
     title: ui.vueTitle,
