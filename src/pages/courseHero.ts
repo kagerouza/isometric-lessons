@@ -122,6 +122,13 @@ export const hero = {
     scene: ui.llmSceneLabel,
     blocks: ['prompt', 'token', 'tool', 'cache', 'eval'],
   },
+  vue: {
+    kicker: ui.vueKicker,
+    title: ui.vueTitle,
+    body: ui.vueBody,
+    scene: ui.vueSceneLabel,
+    blocks: ['ref', 'proxy', 'effect', 'nextTick', 'v-for'],
+  },
   nest: {
     kicker: ui.nestKicker,
     title: ui.nestTitle,

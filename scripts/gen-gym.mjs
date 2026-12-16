@@ -35,6 +35,7 @@ const courseDirs = {
   llm: 'llm',
   shell: 'shell',
   nest: 'nest',
+  vue: 'vue',
 }
 
 /** Props of each <Quiz …/> in a file: string attributes plus the quizzes index. */

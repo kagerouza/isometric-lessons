@@ -110,9 +110,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell, NestJS)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell, NestJS, Vue)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest' | 'vue'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps its lesson URLs (`/lessons/x`) but its home is `/javascript` (`coursePath('js')`); `/` is the front page listing
   every course by group with progress (`pages/Courses.tsx`, hero copy shared from `pages/courseHero.ts`; old
   `/?section=…` links redirect to `/javascript`). The navbar marks no course there. React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
@@ -657,3 +657,31 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: the module or the incoming request on the left,
   Nest's machinery in the middle (the injector, the pipeline's layers in order), what results on the right (instances, the
   handler's result, the response). Plates w=3.2 hold about 15 characters.
+
+## Vue course
+
+- Lessons: `src/lessons/vue/<slug>/` (same five files; imports go up three levels), listed in `src/lessons/vue/registry.ts` (a
+  lesson is built once its line in `built` is uncommented), served at `/vue/lessons/<slug>` (and `/az/vue/…`); CourseId `vue`,
+  navbar group "Language and frameworks". Reference lesson: `src/lessons/vue/reactive-proxies/`. Tracks: reactivity from the
+  inside, components and rendering, building real apps. One of each lesson's three quizzes is a "would you approve this?"
+  review. The React course teaches React's model: contrast with it in a sentence where it helps (`why-rerender`,
+  `stale-closures`), don't repeat it.
+- Vue 3.5 and Pinia are dev dependencies; jsdom provides the document. **Verify for real:** `node scripts/check-vue.mjs
+  sample.js` runs Vue's development build (warnings show). A sample is one listing: the part before any marker is `main.js`
+  (an ES module, top-level await); a column-0 `// @file: Name.vue` line starts a single-file component compiled with Vue's own
+  `vue/compiler-sfc` (`<script setup>`, `lang="ts"` works, `<style>` ignored); `// @file: main.js` puts main after the
+  components. Helpers: `click(sel)`, `type(sel, text)`, `tick()` (each waits a tick) and `html(sel = '#app')`; mount on `#app`.
+  console.warn / error print their first line as `warn · …` / `error · …` (`warn · [Vue warn]: … <input id="f1">`: extra arguments follow, an element as its opening tag, a value as JSON; no component trace; Vue's Suspense notice is dropped). Quizzes
+  may leave out the `import … from 'vue'` line (the checker adds the common imports on the same first line).
+  `node scripts/check-vue-lesson.mjs src/lessons/vue/<slug>` re-runs the lesson's `code` and quizzes. Copy output verbatim; run
+  three times; only show output that holds. Show reactivity with `watchEffect(fn, { flush: 'sync' })` when every trigger must
+  print in order, and say components batch. **Check each step's `line` against the code** (print `code.split('\n')[line - 1]`).
+- `filename` is `<slug>.js` (or `<Name>.vue` when the listing is one component; quizzes `predict.js`), `outputTitle="node"`. At
+  most ~52 characters per line and ~45 lines.
+- Colours: amber (`stack`) = running now (an effect, a render, the statement); sky (`macro`) = state, props, dependencies at rest;
+  green (`micro`) = updated as it should, reused, cached, the fix; coral (`webapi`) = stale, lost, a change nobody saw, rendered
+  for nothing, a warning; slate (`neutral`, swatch `bg-neutral`) = untracked, skipped, unmounted. What went wrong gets
+  `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: your code or the component on the left, Vue's
+  machinery in the middle (the dependency map, the scheduler queue, the compiled render), what results on the right (effects
+  and their run counts, the DOM, the emitted events). Plates w=3.2 hold about 15 characters.

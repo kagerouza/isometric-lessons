@@ -166,6 +166,13 @@ export const ui = {
     az: 'Nest-in decorator-larını necə oxuduğunu, hər provider-i düzgün ardıcıllıqla necə qurduğunu və hər request-i middleware, guard, interceptor, pipe və filter-lərdən necə keçirdiyini gör, səhv qoşulanda hər birinin harada dişlədiyini də.',
   },
   nestSceneLabel: { en: 'Isometric blocks around a NestJS application', az: 'NestJS tətbiqi ətrafında izometrik bloklar' },
+  vueKicker: { en: 'Vue, visualised', az: 'Vue, vizual şəkildə' },
+  vueTitle: { en: 'Read a value, and Vue remembers who read it.', az: 'Dəyəri oxu, Vue onu kimin oxuduğunu yadda saxlayır.' },
+  vueBody: {
+    en: 'See the proxies that track every read, the scheduler that turns ten changes into one render, the compiler that marks what can change, and the components, stores and SSR built on top.',
+    az: 'Hər oxumanı izləyən proxy-ləri, on dəyişikliyi bir render-ə çevirən scheduler-i, nəyin dəyişə biləcəyini işarələyən compiler-i və üstündə qurulan komponentləri, store-ları və SSR-i gör.',
+  },
+  vueSceneLabel: { en: 'Isometric blocks around Vue reactivity', az: 'Vue reactivity-si ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroContinue: { en: 'Continue', az: 'Davam et' },

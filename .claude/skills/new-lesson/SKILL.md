@@ -82,6 +82,10 @@ comes from real Linux (`check-shell-lesson.mjs --linux`, a GitHub Actions run).
 Follow `src/lessons/nest/modules-and-providers/` and the NestJS course section of CLAUDE.md: TypeScript samples run with real
 NestJS 12 by `check-nest-lesson.mjs`.
 
+**Vue lessons** go in `src/lessons/vue/<slug>/` and are enabled in the `built` map of `src/lessons/vue/registry.ts`.
+Follow `src/lessons/vue/reactive-proxies/` and the Vue course section of CLAUDE.md: samples run with real Vue 3.5 in jsdom by
+`check-vue-lesson.mjs` (single-file components compiled with Vue's compiler).
+
 ## 1. Pick the model, then the code
 - One concept per lesson. Write down the 3–5 "zones" the learner must see.
 - Write a code sample of 10–20 lines whose output is surprising unless you hold the model.
