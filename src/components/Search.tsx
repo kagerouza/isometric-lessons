@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { COURSE_GROUPS, courseInfo, coursePath, type CourseId } from '../courses'
+import { CourseIcon } from './CourseIcon'
 import { localePath, useLang, useT } from '../i18n'
 import { lessons, tracks } from '../lessons/registry'
 import { concepts } from '../learn/concepts'
@@ -100,7 +101,7 @@ function find(query: string, scope: Scope) {
 
 /**
  * Navbar search over every built lesson's title, summary and topic, the learning paths and the cross-course ideas,
- * in both languages; a select above the results narrows it to one course, or to paths and ideas. The magnifier (or "/" or
+ * in both languages; a list above the results (ScopeSelect) narrows it to one course, or to paths and ideas. The magnifier (or "/" or
  * Ctrl/⌘+K) opens a field in its place; results drop down under it and Enter opens the highlighted one. From 2xl the
  * field sits inline and the menus make room; below that it slides out over them. Esc, × or a click outside closes it.
  */
@@ -113,6 +114,7 @@ export function Search() {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const [scope, setScope] = useState<Scope>('all')
+  const [picking, setPicking] = useState(false)
   const results = useMemo(() => find(query, scope), [query, scope])
   const box = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -122,6 +124,7 @@ export function Search() {
 
   const close = (refocus = false) => {
     setOpen(false)
+    setPicking(false)
     setQuery('')
     setActive(0)
     refocusButton.current = refocus
@@ -250,34 +253,19 @@ export function Search() {
       </AnimatePresence>
       {showList && (
         <div className="absolute right-0 top-[calc(100%+0.75rem)] z-40 w-[min(26rem,calc(100vw-1.5rem))] overflow-hidden rounded-[var(--radius-md)] border border-line bg-bg/95 shadow-2xl backdrop-blur max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.25rem] max-sm:w-auto">
-          <label className="flex items-center gap-2 border-b border-line px-3 py-2 text-xs text-muted">
-            {t(copy.scope)}
-            <select
-              value={scope}
-              onChange={(e) => {
-                setScope(e.target.value as Scope)
-                setActive(0)
-                input.current?.focus()
-              }}
-              className="h-9 min-w-0 flex-1 rounded-[var(--radius-sm)] border border-line bg-bg px-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-stack"
-            >
-              <option value="all">{t(copy.all)}</option>
-              <option value="practice">{t(copy.practice)}</option>
-              {COURSE_GROUPS.map((g) => (
-                <optgroup key={g.id} label={t(g.title)}>
-                  {(g.courses as readonly CourseId[]).map((c) => (
-                    <option key={c} value={c}>
-                      {courseInfo[c].label}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          </label>
+          <ScopeSelect
+            value={scope}
+            onChange={(v) => {
+              setScope(v)
+              setActive(0)
+              input.current?.focus()
+            }}
+            onOpenChange={setPicking}
+          />
           <p className="sr-only" aria-live="polite">
             {results.length} {t(copy.results)}
           </p>
-          {results.length ? (
+          {picking ? null : results.length ? (
             <ul id={listId} role="listbox" aria-label={t(copy.open)} className="max-h-[70vh] overflow-y-auto p-1.5">
               {results.map((r, i) => {
                 return (
@@ -296,8 +284,9 @@ export function Search() {
                     <span className="block text-sm font-medium text-ink">
                       {pick(r.title, lang)}
                     </span>
-                    <span className="mt-0.5 block truncate font-mono text-xs text-muted">
-                      {r.sub(lang)}
+                    <span className="mt-0.5 flex items-center gap-1.5 font-mono text-xs text-muted">
+                      {r.scope !== 'practice' && <CourseIcon course={r.scope} className="size-3.5" />}
+                      <span className="truncate">{r.sub(lang)}</span>
                     </span>
                   </li>
                 )
@@ -327,5 +316,180 @@ function Glass({ className }: { className?: string }) {
       <circle cx="11" cy="11" r="6.5" />
       <path d="M16 16l4.5 4.5" strokeLinecap="round" />
     </svg>
+  )
+}
+
+type Option = { value: Scope; label: string; group?: string }
+
+/**
+ * The scope picker: a button that opens a list of every course (with its icon) by group, plus Everything and Paths and
+ * ideas. A native <select> can't show icons, so this follows the select-only combobox pattern: Up/Down/Home/End move,
+ * Enter or Space picks, Escape closes, a letter jumps to the next option starting with it. The list opens in place of the
+ * results (the panel clips anything that would float over it).
+ */
+function ScopeSelect({
+  value,
+  onChange,
+  onOpenChange,
+}: {
+  value: Scope
+  onChange: (v: Scope) => void
+  onOpenChange: (open: boolean) => void
+}) {
+  const t = useT()
+  const lang = useLang()
+  const id = useId()
+  const [open, setOpenState] = useState(false)
+  const [hi, setHi] = useState(0)
+  const button = useRef<HTMLButtonElement>(null)
+  const list = useRef<HTMLUListElement>(null)
+  const options: Option[] = [
+    { value: 'all', label: t(copy.all) },
+    { value: 'practice', label: t(copy.practice) },
+    ...COURSE_GROUPS.flatMap((g) =>
+      (g.courses as readonly CourseId[]).map((c) => ({ value: c, label: courseInfo[c].label, group: g.title[lang] })),
+    ),
+  ]
+  const current = options.find((o) => o.value === value) ?? options[0]
+  const setOpen = (o: boolean) => {
+    setOpenState(o)
+    onOpenChange(o)
+  }
+  const show = () => {
+    setHi(Math.max(0, options.indexOf(current)))
+    setOpen(true)
+  }
+  const pick = (o: Option) => {
+    setOpen(false)
+    onChange(o.value)
+  }
+
+  useEffect(() => {
+    if (!open) return
+    list.current?.focus()
+    const away = (e: Event) => {
+      if (!list.current?.contains(e.target as Node) && !button.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
+  useEffect(() => {
+    if (open) document.getElementById(`${id}-${hi}`)?.scrollIntoView({ block: 'nearest' })
+  }, [open, hi, id])
+
+  const icon = (v: Scope, size = 'size-4') =>
+    v === 'all' ? (
+      <Glass className={`${size} shrink-0 text-muted`} />
+    ) : v === 'practice' ? (
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" className={`${size} shrink-0 text-muted`}>
+        <circle cx="6" cy="18" r="2.2" />
+        <circle cx="18" cy="6" r="2.2" />
+        <path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5" />
+      </svg>
+    ) : (
+      <CourseIcon course={v} className={size} />
+    )
+
+  return (
+    <>
+      <div className="flex items-center gap-2 border-b border-line px-3 py-2 text-xs text-muted">
+        <span id={`${id}-label`}>{t(copy.scope)}</span>
+        <button
+          ref={button}
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-labelledby={`${id}-label ${id}-value`}
+          onClick={() => (open ? setOpen(false) : show())}
+          onKeyDown={(e) => {
+            if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+              e.preventDefault()
+              show()
+            }
+          }}
+          className={`flex h-9 min-w-0 flex-1 items-center gap-2 rounded-[var(--radius-sm)] border bg-bg px-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-stack ${
+            open ? 'border-stack' : 'border-line'
+          }`}
+        >
+          {icon(current.value)}
+          <span id={`${id}-value`} className="truncate">
+            {current.label}
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" className={`ml-auto size-4 shrink-0 text-muted transition-transform duration-200 ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth={2}>
+            <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
+      {open && (
+        <ul
+          ref={list}
+          id={`${id}-list`}
+          role="listbox"
+          tabIndex={-1}
+          aria-labelledby={`${id}-label`}
+          aria-activedescendant={`${id}-${hi}`}
+          onKeyDown={(e) => {
+            const last = options.length - 1
+            const move = (i: number) => {
+              e.preventDefault()
+              setHi(Math.min(last, Math.max(0, i)))
+            }
+            if (e.key === 'ArrowDown') move(hi + 1)
+            else if (e.key === 'ArrowUp') move(hi - 1)
+            else if (e.key === 'Home') move(0)
+            else if (e.key === 'End') move(last)
+            else if (e.key === 'PageDown') move(hi + 8)
+            else if (e.key === 'PageUp') move(hi - 8)
+            else if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              pick(options[hi])
+            } else if (e.key === 'Escape' || e.key === 'Tab') {
+              if (e.key === 'Escape') {
+                e.preventDefault()
+                e.stopPropagation()
+              }
+              setOpen(false)
+              button.current?.focus()
+            } else if (e.key.length === 1 && /\S/.test(e.key)) {
+              const k = e.key.toLowerCase()
+              const order = [...options.slice(hi + 1), ...options.slice(0, hi + 1)]
+              const next = order.find((o) => o.label.toLowerCase().startsWith(k))
+              if (next) move(options.indexOf(next))
+            }
+          }}
+          className="max-h-[60vh] overflow-y-auto p-1.5 outline-none"
+        >
+          {options.map((o, i) => (
+            <li key={o.value} role="presentation">
+              {o.group && o.group !== options[i - 1]?.group && (
+                <div
+                  role="presentation"
+                  className="px-2 pb-1 pt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
+                >
+                  {o.group}
+                </div>
+              )}
+              <div
+                id={`${id}-${i}`}
+                role="option"
+                aria-selected={o.value === value}
+                onMouseEnter={() => setHi(i)}
+                onPointerDown={(e) => e.preventDefault()}
+                onClick={() => pick(o)}
+                className={`flex min-h-10 cursor-pointer items-center gap-2.5 rounded-[var(--radius-sm)] px-2 text-sm text-ink ${
+                  i === hi ? 'bg-line/50' : ''
+                } ${o.value === value ? 'font-medium shadow-[inset_2px_0_0_var(--color-stack)]' : ''}`}
+              >
+                {icon(o.value)}
+                {o.label}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   )
 }

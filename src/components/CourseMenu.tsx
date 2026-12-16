@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { COURSE_GROUPS, courseInfo, coursePath, type CourseId } from '../courses'
+import { CourseIcon } from './CourseIcon'
 import { LangLink, useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
 import { concepts } from '../learn/concepts'
@@ -22,7 +23,7 @@ const lessonCount = lessons.reduce<Partial<Record<CourseId, number>>>((acc, l) =
 interface MenuGroup {
   id: string
   title: string
-  links: { to: string; label: string; meta: string; current: boolean }[]
+  links: { to: string; label: string; meta: string; current: boolean; course?: CourseId }[]
 }
 
 /** Cross-course pages, in the Practice menu. */
@@ -81,6 +82,7 @@ export function CourseMenus({ course }: { course: CourseId | null }) {
       label: courseInfo[c].label,
       meta: count(c),
       current: c === course,
+      course: c,
     })),
   }))
   const practice: MenuGroup = {
@@ -102,6 +104,7 @@ export function CourseMenus({ course }: { course: CourseId | null }) {
           label={
             <>
               <span className="sr-only">{t(ui.navCourse)}: </span>
+              {course && !practice.links.some((l) => l.current) && <CourseIcon course={course} className="size-4" />}
               {here}
             </>
           }
@@ -230,7 +233,10 @@ function CourseMenu({
                               : 'text-ink hover:bg-line/50'
                           }`}
                         >
-                          <span>{l.label}</span>
+                          <span className="flex items-center gap-2.5">
+                            {l.course && <CourseIcon course={l.course} />}
+                            {l.label}
+                          </span>
                           <span className="font-mono text-xs text-muted">{l.meta}</span>
                         </LangLink>
                       </li>

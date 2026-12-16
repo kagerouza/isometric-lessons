@@ -117,7 +117,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   every course by group with progress (`pages/Courses.tsx`, hero copy shared from `pages/courseHero.ts`; old
   `/?section=…` links redirect to `/javascript`). The navbar marks no course there. React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
   The navbar (`components/CourseMenu.tsx`) has one menu per group of `COURSE_GROUPS` (`courses.ts`) from xl up (1280 px), the current course's
-  group marked with an amber dot; below xl, one button showing the current course opens every group. Each course shows its lesson count.
+  group marked with an amber dot; below xl, one button showing the current course opens every group. Each course shows its lesson count
+  and its icon (`components/CourseIcon.tsx`: a tool's logo in its own colour from Simple Icons, CC0, or a line icon for a topic
+  course). **A new course needs an icon there** too.
   The logo always goes to the home page (`/`). **A new course must go into a group**: a type check
   in `courses.ts` fails until it does. On phones the panel spans the screen under the header.
   Pass `coursePath(...)` results to `LangLink`.
@@ -560,8 +562,8 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - **Search** (`components/Search.tsx`): the navbar's magnifier (or `/`, Ctrl/⌘+K) opens a field in its place, results
   drop down under it, Enter opens the highlighted one; Esc, × or a click outside closes it. From 2xl the field sits
   inline and the menus move left; below that it slides out over them. It searches every built lesson's title, summary
-  and topic in both languages plus its course name, the learning paths and the concepts; a select above the results narrows
-  it to one course or to paths and ideas (every word must match, title hits first); new lessons are found
+  and topic in both languages plus its course name, the learning paths and the concepts; a list above the results (`ScopeSelect`,
+  a select-only combobox, since a native select can't show icons) narrows it to one course or to paths and ideas (every word must match, title hits first); new lessons are found
   automatically. The header row spans the full width: logo far left, the language switch far right.
 
 ## LLM apps course (building with language models)
