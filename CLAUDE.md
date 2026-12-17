@@ -117,9 +117,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell, NestJS, Vue, Nuxt, Micro-frontends)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell, NestJS, Vue, Nuxt, Micro-frontends, Browser DevTools)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest' | 'vue' | 'nuxt' | 'mfe'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest' | 'vue' | 'nuxt' | 'mfe' | 'browser'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps its lesson URLs (`/lessons/x`) but its home is `/javascript` (`coursePath('js')`); `/` is the front page listing
   every course by group with progress (`pages/Courses.tsx`, hero copy shared from `pages/courseHero.ts`; old
   `/?section=…` links redirect to `/javascript`). The navbar marks no course there. React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
@@ -762,3 +762,41 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: the host app on the left, the page in the
   browser in the middle (what it fetched, in order, and what it shows), the remote(s) on the right. Plates w=3.2 hold about
   15 characters.
+
+## Browser DevTools course (working with the browser)
+
+- Lessons: `src/lessons/browser/<slug>/` (same five files; imports go up three levels), listed in
+  `src/lessons/browser/registry.ts` (a lesson is built once its line in `built` is uncommented), served at
+  `/browser/lessons/<slug>` (and `/az/browser/…`); CourseId `browser`, navbar group "Building for real". Reference lesson:
+  `src/lessons/browser/live-dom-and-styles/`. Tracks: DevTools panel by panel, framework devtools (React DevTools, Redux
+  DevTools for Redux Toolkit and Zustand), the browser day to day. One of each lesson's three quizzes is a "would you approve
+  this?" review. Teach how to read what the tool shows and when to reach for it; link instead of repeating: CSS `specificity`,
+  Debugging lessons (profiles, heap snapshots, long tasks), Web `caching` / `cors` / `csp` / `service-workers`, React
+  `why-rerender`, Security `xss`, Micro-frontends `css-leaks`.
+- A sample is one listing split by column-0 `// @file: <path>` lines: a small site (`index.html`, `style.css`, `app.js`,
+  `api/user.json`…) plus `run.js` (or anything before the first marker), the driver. **Verify for real:**
+  `node scripts/check-browser.mjs sample.js` serves the site on port 5300 for localhost and every `*.test` host (files under
+  `api.test/` only for that host), opens headless Edge and runs the driver, which reads the page over the Chrome DevTools
+  Protocol, the same protocol the DevTools window uses. Helpers are named after the panel they stand in for (Elements:
+  `styles`, `computed`, `force`; Console: `console`, `inspect`, `logs`; Sources: `pause`, `log`, `breakOn`, `paused`,
+  `step`, `resume`, `ignore`; Network: `requests`, `request`, `throttle`, `block`, `override`, `asFetch`; Application:
+  `cookies`, `storage`, `clearSiteData`; `perf`, `coverage`, `emulate`, `ax`, `contrast`; `react.*` and `redux.*`
+  stand-ins for the two extensions); the full list, rules (`// @header:`, `// @status:`, `// @delay:`), caching (ETag,
+  304, `no-cache` by default) and output format are in the script's header comment. `.jsx` files and files that import a
+  package are bundled (React, Redux Toolkit, Zustand in development builds); other files are served byte for byte so
+  breakpoint lines match the listing. `node scripts/check-browser-lesson.mjs src/lessons/browser/<slug>` re-runs the lesson's
+  `code` and quizzes. Copy output verbatim; run three times; only show output that holds. Timings are bucketed by the
+  checker; print counts and facts, never raw times.
+- Say in each lesson which protocol call a helper makes and that the React/Redux readers are stand-ins installed on the
+  same globals the extensions use (`__REACT_DEVTOOLS_GLOBAL_HOOK__`, `__REDUX_DEVTOOLS_EXTENSION__`), not the extensions.
+  Content scripts are modelled with `open(path, { extension: 'ext.js' })` (an isolated world, as Chrome runs them). Only
+  Chromium runs here: lessons about Safari and Firefox teach what to check and why, and never claim their output.
+- `filename` is `<slug>.js` (quizzes `predict.js`), `outputTitle="browser"`. At most ~52 characters per line and ~50
+  lines. Steps find their line with `at('text on that line')`.
+- Colours: amber (`stack`) = in play now (the node, request, line or action in focus); sky (`macro`) = a file, node, value
+  or setting at rest; green (`micro`) = the winner, served, allowed, what the page uses, the fix; coral (`webapi`) = blocked,
+  failed, invalid, slow, wasted; slate (`neutral`, swatch `bg-neutral`) = overridden, unused, ignored, idle. What went wrong
+  gets `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: what the server sent or your code on the
+  left, the DevTools panel in the middle (one plate per row it shows), the page as it is now on the right (live nodes,
+  state, what the user sees). Plates w=3.2 hold about 15 characters.

@@ -38,6 +38,7 @@ const courseDirs = {
   vue: 'vue',
   nuxt: 'nuxt',
   mfe: 'mfe',
+  browser: 'browser',
 }
 
 /** Props of each <Quiz …/> in a file: string attributes plus the quizzes index. */

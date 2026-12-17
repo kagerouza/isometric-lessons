@@ -186,6 +186,13 @@ export const ui = {
     en: 'Watch a host load another team’s code at runtime: the entry file it fetches, the one copy of React both must share, the remote that goes down, and the deploy that breaks a cached page. Real webpack and Vite builds, run in a real browser.',
     az: 'Host-un başqa komandanın kodunu runtime-da necə yüklədiyini izlə: fetch etdiyi entry faylı, ikisinin də paylaşmalı olduğu React-in bir nüsxəsi, çökən remote və cache-dəki səhifəni sındıran deploy. Real webpack və Vite build-ləri, real brauzerdə.',
   },
+  browserKicker: { en: 'Browser DevTools, visualised', az: 'Brauzer DevTools-u, vizual şəkildə' },
+  browserTitle: { en: 'The browser tells you everything. Learn to ask.', az: 'Brauzer sənə hər şeyi deyir. Soruşmağı öyrən.' },
+  browserBody: {
+    en: 'Read the cascade, pause on the line that matters, trace a request to the code that sent it, and find the commit that re-rendered half your app. Every sample runs in a real browser and reads the same protocol DevTools does.',
+    az: 'Cascade-i oxu, vacib sətirdə dayan, request-i onu göndərən koda qədər izlə və app-ının yarısını yenidən render edən commit-i tap. Hər nümunə real brauzerdə işləyir və DevTools-un oxuduğu protocol-u oxuyur.',
+  },
+  browserSceneLabel: { en: 'Isometric blocks around the DevTools panels', az: 'DevTools panelləri ətrafında izometrik bloklar' },
   mfeSceneLabel: { en: 'Isometric blocks around a host loading remotes', az: 'Remote-ları yükləyən host ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },

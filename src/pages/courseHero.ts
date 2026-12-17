@@ -122,6 +122,13 @@ export const hero = {
     scene: ui.llmSceneLabel,
     blocks: ['prompt', 'token', 'tool', 'cache', 'eval'],
   },
+  browser: {
+    kicker: ui.browserKicker,
+    title: ui.browserTitle,
+    body: ui.browserBody,
+    scene: ui.browserSceneLabel,
+    blocks: ['$0', 'Network', 'paused', 'Profiler', 'action'],
+  },
   mfe: {
     kicker: ui.mfeKicker,
     title: ui.mfeTitle,

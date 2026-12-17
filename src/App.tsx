@@ -29,7 +29,7 @@ function LangRoot({ lang }: { lang: Lang }) {
 // data structures and algorithms under /dsa, the web platform under /web,
 // debugging and profiling under /debug, PostgreSQL under /pg,
 // concurrency and failure under /concurrency, security under /security,
-// testing under /testing, git under /git, shipping under /shipping, electron under /electron, react native under /react-native, llm apps under /llm, the shell under /shell, nestjs under /nest, vue under /vue, nuxt under /nuxt, micro-frontends under /micro-frontends.
+// testing under /testing, git under /git, shipping under /shipping, electron under /electron, react native under /react-native, llm apps under /llm, the shell under /shell, nestjs under /nest, vue under /vue, nuxt under /nuxt, micro-frontends under /micro-frontends, browser devtools under /browser.
 // Every page exists under /az too.
 // Cross-course practice pages, loaded on demand (the gym imports every lesson's review quiz).
 const GymPage = lazy(() => import('./pages/GymPage').then((m) => ({ default: m.GymPage })))
@@ -88,6 +88,8 @@ const pages: RouteObject[] = [
   { path: 'nuxt/lessons/:slug', element: <LessonPage course="nuxt" /> },
   { path: 'micro-frontends', element: <Home course="mfe" /> },
   { path: 'micro-frontends/lessons/:slug', element: <LessonPage course="mfe" /> },
+  { path: 'browser', element: <Home course="browser" /> },
+  { path: 'browser/lessons/:slug', element: <LessonPage course="browser" /> },
   { path: 'paths', element: later(<PathsIndex />) },
   { path: 'paths/:id', element: later(<PathPage />) },
   { path: 'gym', element: later(<GymPage />) },

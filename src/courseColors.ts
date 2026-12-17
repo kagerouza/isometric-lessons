@@ -29,6 +29,7 @@ export const courseColor: Record<CourseId, string> = {
   vue: '#4fc08d',
   nuxt: '#00dc82',
   mfe: '#2dd4bf',
+  browser: '#deb887',
 }
 
 const BG = '#0b1018'
