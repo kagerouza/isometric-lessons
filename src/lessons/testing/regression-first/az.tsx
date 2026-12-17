@@ -117,7 +117,7 @@ export function ArticleAz() {
             göstərir; end-to-end test-i yalnız bug birləşmədə idisə saxla.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də node:test ilə işləyir. Eyni üç test funksiyanın üç versiyasına (buggy, gamed, fixed) qarşı
+            Nümunə Node 26-da node:test ilə işləyir. Eyni üç test funksiyanın üç versiyasına (buggy, gamed, fixed) qarşı
             işləyir, hər biri üçün bir describe bloku, ona görə əvvəl və sonra bir run-dadır.
           </Trap>
         </Traps>

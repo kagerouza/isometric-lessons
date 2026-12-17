@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, verified with scripts/check-ts.mjs (TypeScript 5.8, strict, --run). */
+/** Quiz code and answers: language-neutral, verified with scripts/check-ts.mjs (TypeScript 6.0, strict, --run). */
 export const quizzes = [
   {
     code: `type UserId = string & { readonly __brand: 'UserId' };

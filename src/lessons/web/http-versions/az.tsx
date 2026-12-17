@@ -132,8 +132,8 @@ export function ArticleAz() {
             idi. HTTP/2-də onlar əlavə connection-lar yaradır və kiçik faylların cache-lənməsini pozur.
           </Trap>
           <Trap title="Node-da HTTP/3 yoxdur">
-            Node-un <Code>http2</Code> modulu HTTP/2-ni əhatə edir. Node 20-də QUIC ümumiyyətlə yoxdur (yeni versiyalarda
-            yalnız eksperimental flag arxasında) və HTTP/3 da yoxdur, son iki addımın işlədilmək əvəzinə izah olunmasının
+            Node-un <Code>http2</Code> modulu HTTP/2-ni əhatə edir. Node 26-da işlək QUIC yoxdur (node:quic eksperimentaldır və standart
+            build-də yüklənmir) və HTTP/3 da yoxdur, son iki addımın işlədilmək əvəzinə izah olunmasının
             səbəbi budur.
           </Trap>
           <Trap title="Konsol nəyi göstərir">

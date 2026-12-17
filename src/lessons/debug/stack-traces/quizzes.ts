@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with real Node 20 (scripts/check-web.mjs); answers are stdout,
+ * Quiz code and answers: language-neutral. Each was run with real Node 26.15 (scripts/check-web.mjs); answers are stdout,
  * lines joined with " · ".
  */
 export const quizzes = [
@@ -54,6 +54,6 @@ try {
   const lines = err.stack.split('\\n').length - 1
   console.log('frames shown:', lines)
 }`,
-    answer: 'frames shown: 10 · frames shown: 58',
+    answer: 'frames shown: 10 · frames shown: 59',
   },
 ]

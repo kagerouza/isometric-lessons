@@ -84,7 +84,7 @@ export default function MeasuringLesson() {
               <Trap title="What the console shows">
                 The sample prints verdicts, not milliseconds, so it reads the same on every machine. Behind them, on
                 one laptop: the first call 400–700 times a warm call, the first run about 3 times the fastest, and a/b
-                between 0.95 and 1.07. Run with Node 20.
+                between 0.95 and 1.07. Run with Node 26.15.
               </Trap>
             </Traps>
           </Section>

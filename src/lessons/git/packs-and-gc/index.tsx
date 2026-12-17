@@ -35,13 +35,15 @@ export default function PacksAndGcLesson() {
             <p>
               New objects are written as <Term>loose objects</Term>: one compressed file each. From time to time{' '}
               <Code>git gc</Code> gathers them into a <Term>pack</Term>, where similar objects are stored as deltas
-              against each other, and deletes objects nothing can reach any more. “Reach” is the key word: branches,
-              tags, HEAD, the index, stashes and the <Term>reflog</Term> all keep objects alive.
+              against each other. Objects nothing can reach any more go into a <Term>cruft pack</Term> of their own, and
+              are deleted once they are older than a grace period. “Reach” is the key word: branches, tags, HEAD, the
+              index, stashes and the <Term>reflog</Term> all keep objects alive.
             </p>
             <KeyList>
               <KeyItem swatch="bg-macro" name="Pack">
-                <Code>.pack</Code> holds the objects, <Code>.idx</Code> finds them by id. Clones and fetches transfer
-                packs, which is why they are much smaller than the sum of every snapshot.
+                <Code>.pack</Code> holds the objects, <Code>.idx</Code> finds them by id, <Code>.rev</Code> maps a
+                position in the pack back to an id. Clones and fetches transfer packs, which is why they are much
+                smaller than the sum of every snapshot.
               </KeyItem>
               <KeyItem swatch="bg-stack" name="Deltas">
                 an implementation detail under the snapshots: a commit still names a full tree, and git rebuilds an
@@ -52,7 +54,8 @@ export default function PacksAndGcLesson() {
                 default, the rest after 90.
               </KeyItem>
               <KeyItem swatch="bg-neutral" name="Pruned">
-                unreachable objects older than the grace period (two weeks by default) are deleted by gc.
+                unreachable objects older than the grace period (two weeks by default) are deleted by gc. Younger ones
+                wait in a cruft pack, whose <Code>.mtimes</Code> file records each object’s age.
               </KeyItem>
             </KeyList>
           </Section>
@@ -61,7 +64,7 @@ export default function PacksAndGcLesson() {
             <Rules
               items={[
                 'Deleting a file in a new commit doesn’t make the repository smaller. History still has it, and so does every clone.',
-                'Unreachable doesn’t mean deleted: gc keeps what the reflog reaches and anything younger than two weeks.',
+                'Unreachable doesn’t mean deleted: gc keeps what the reflog reaches, and packs anything younger than two weeks into a cruft pack.',
                 'Don’t run gc --prune=now or reflog expire --expire=now as a cleanup habit. They remove the safety net that recovers lost work.',
                 'Large files belong outside history (Git LFS or an artifact store) from the first commit, because removing them later means rewriting history.',
                 'git count-objects -vH answers “how big is this repository, and how much is loose?”.',
@@ -86,7 +89,7 @@ export default function PacksAndGcLesson() {
               <Trap title="What the terminal shows">
                 Real git in a fresh folder with a fixed name and clock. Its clock is set in the past, so the checker
                 turns off gc’s date-based reflog expiry; that matches a repository whose entries were written just now.
-                Pack names are cut to <Code>pack.idx</Code> and <Code>pack.pack</Code>.
+                Git 2.56; pack names are cut to <Code>pack.idx</Code>, <Code>pack.pack</Code> and <Code>pack.rev</Code>.
               </Trap>
             </Traps>
           </Section>
@@ -105,7 +108,7 @@ export default function PacksAndGcLesson() {
                 question="notes.txt was added three times, then committed. After git gc, how many objects are loose and how many packed?"
                 code={quizzes[1].code}
                 answer={quizzes[1].answer}
-                explanation="The commit, its tree and the final blob are packed. The two drafts were stored by git add but nothing reaches them, so gc leaves them loose for the two-week grace period instead of deleting them."
+                explanation="Nothing is left loose. The commit, its tree and the final blob go into the main pack. The two drafts were stored by git add but nothing reaches them, so gc doesn’t delete them yet: it writes them to a second, cruft pack, where they wait out the two-week grace period. 3 + 2 = 5 packed."
               />
               <Quiz
                 filename="predict.sh"

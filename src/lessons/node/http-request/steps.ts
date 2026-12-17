@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 import type { ShadeName } from '../../../iso'
 
-// Verified with Node 20 (node http-request.js, run 20+ times: same output every time).
+// Verified with Node 26.15 (node http-request.js, run 20+ times: same output every time).
 // The port changes every run (listen(0)), so the sample never prints it.
 export const code = `const http = require('http');
 const agent = new http.Agent({ keepAlive: true });

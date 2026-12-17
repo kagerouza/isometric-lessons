@@ -4,10 +4,11 @@ import type { BaseStep } from '../../../components/LessonPlayer'
  * "What Node actually is": follow one fs.readFile from JavaScript, through a C++ binding,
  * into libuv's threadpool and the OS, back through the poll phase to a callback on the main thread.
  *
- * Verified with Node 20.11 (`node what-is-node.js`). The version line depends on your Node build;
+ * Verified with Node 26.15 (`node what-is-node.js`). The version line depends on your Node build;
  * the byte count is the size of this exact file saved with LF line endings and a final newline
  * (`·` is two bytes in UTF-8).
- * async_hooks shows readFile makes four FSREQCALLBACK requests: open, fstat, read, close.
+ * Node 26's lib/fs.js: for a regular file of up to one chunk, readFile runs a ReadFileJob that does open, fstat, read and
+ * close in one threadpool round trip (async_hooks shows one FSREQCALLBACK; Node 20 made four, one per call).
  */
 export const code = `const fs = require('node:fs');
 const { v8, uv } = process.versions;
@@ -50,7 +51,7 @@ export interface Step extends BaseStep {
 }
 
 const main: Frame = { id: 'main', label: 'main module' }
-const VER = 'V8 11.3.244.8-node.17 · libuv 1.46.0'
+const VER = 'V8 14.6.202.34-node.58 · libuv 1.52.1'
 const A = 'A: before readFile'
 const B = 'B: after readFile'
 const C = 'C: callback, 275 bytes'
@@ -68,7 +69,7 @@ export const steps: Step[] = [
   {
     title: 'V8 and libuv are separate projects',
     caption:
-      'process.versions reports each library Node bundles. This run used Node 20.11; your version numbers will differ.',
+      'process.versions reports each library Node bundles. This run used Node 26.15; your version numbers will differ.',
     line: 4,
     stack: [main, { id: 'log-v', label: 'console.log' }],
     loop: false,
@@ -97,10 +98,10 @@ export const steps: Step[] = [
   {
     title: 'Crossing into C++',
     caption:
-      'readFile calls binding.open, a C++ function V8 exposes to JavaScript. The request object (FSReqCallback) goes with it. Still the main thread, now running C++.',
+      'readFile creates a ReadFileJob, a C++ object V8 exposes to JavaScript, and calls its run(). Still the main thread, now running C++.',
     line: 7,
-    stack: [main, { id: 'readfile', label: 'fs.readFile' }, { id: 'binding', label: 'binding.open' }],
-    req: { label: 'FSReqCallback', at: 'binding' },
+    stack: [main, { id: 'readfile', label: 'fs.readFile' }, { id: 'binding', label: 'job.run' }],
+    req: { label: 'ReadFileJob', at: 'binding' },
     loop: false,
     out: [VER, A],
     focus: ['binding'],
@@ -109,10 +110,10 @@ export const steps: Step[] = [
   {
     title: 'libuv takes the request',
     caption:
-      'The binding calls uv_fs_open. libuv queues the work for its threadpool and returns at once. binding.open returns, readFile returns undefined, and the stack is back to your module.',
+      'run() hands libuv one piece of work for its threadpool and returns at once. readFile returns undefined, and the stack is back to your module.',
     line: 7,
     stack: [main],
-    req: { label: 'open', at: 'pool' },
+    req: { label: 'readFile', at: 'pool' },
     loop: false,
     out: [VER, A],
     focus: ['pool'],
@@ -121,11 +122,11 @@ export const steps: Step[] = [
   {
     title: 'A pool thread waits on the disk',
     caption:
-      'A pool thread makes the blocking open() system call. That thread is stuck until the OS answers, but it is not the main thread.',
+      'A pool thread makes the blocking system calls one after another: open, fstat, read, close. That thread is stuck until the OS answers, but it is not the main thread.',
     line: 7,
     stack: [main],
-    req: { label: 'open', at: 'pool' },
-    os: 'open()',
+    req: { label: 'readFile', at: 'pool' },
+    os: 'open…close',
     loop: false,
     out: [VER, A],
     focus: ['pool', 'os'],
@@ -133,11 +134,11 @@ export const steps: Step[] = [
   },
   {
     title: "Meanwhile, log('B') runs",
-    caption: 'The main thread never waited. B prints while the file is still being opened.',
+    caption: 'The main thread never waited. B prints while the file is still being read.',
     line: 11,
     stack: [main, { id: 'log-b', label: 'console.log' }],
-    req: { label: 'open', at: 'pool' },
-    os: 'open()',
+    req: { label: 'readFile', at: 'pool' },
+    os: 'open…close',
     loop: false,
     out: [VER, A, B],
     focus: ['v8'],
@@ -147,43 +148,19 @@ export const steps: Step[] = [
     caption:
       'Your module returns and the stack empties. One request is still pending, so the process stays alive: libuv turns the loop and blocks in the poll phase, waiting for news.',
     stack: [],
-    req: { label: 'open', at: 'pool' },
-    os: 'open()',
+    req: { label: 'readFile', at: 'pool' },
+    os: 'open…close',
     phase: 'poll',
     loop: true,
     out: [VER, A, B],
     focus: ['poll'],
   },
   {
-    title: 'The open finishes',
+    title: 'The file comes back in one trip',
     caption:
-      'The OS returns a file descriptor. The pool thread marks the request done and wakes the loop. The completion is delivered in the poll phase.',
+      'The pool thread did all four calls in one job (Node 20 made four separate trips, one per call). It marks the job done and wakes the loop; the bytes arrive in the poll phase. Only now is your callback due.',
     stack: [],
-    req: { label: 'open ✓', at: 'poll' },
-    phase: 'poll',
-    loop: true,
-    out: [VER, A, B],
-    focus: ['poll'],
-    arrow: { from: 'pool', to: 'poll' },
-  },
-  {
-    title: 'Three more round trips',
-    caption:
-      "That wasn't your callback yet. Node's internal one runs on the main thread and sends the next request: fstat, then read, then close. Each repeats the same trip through the pool.",
-    stack: [{ id: 'after', label: 'afterOpen' }],
-    req: { label: 'read', at: 'pool' },
-    os: 'read()',
-    phase: 'poll',
-    loop: true,
-    out: [VER, A, B],
-    focus: ['pool', 'os'],
-    arrow: { from: 'poll', to: 'pool' },
-  },
-  {
-    title: 'The last request comes back',
-    caption: 'The close completes in the poll phase. The bytes are in a Buffer, and the file is closed. Only now is your callback due.',
-    stack: [],
-    req: { label: 'close ✓', at: 'poll' },
+    req: { label: 'readFile', at: 'poll' },
     phase: 'poll',
     loop: true,
     out: [VER, A, B],

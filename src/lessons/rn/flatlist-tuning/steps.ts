@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs
+ * Run with React Native 0.89's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs
  * src/lessons/rn/flatlist-tuning`): FlatList, memo and the renderer are real, the native views are React Native's
  * test mocks. Output copied verbatim; identical over three runs. FlatList renders 10 rows first (initialNumToRender);
  * the scene shows four of them and "+6 more".
@@ -47,20 +47,20 @@ function Orders({ fixed }) {
   )
 }
 
-const count = (label, fn) => {
+const count = async (label, fn) => {
   renders = 0
-  fn()
+  await fn()
   console.log(label, renders)
 }
 for (const fixed of [false, true]) {
   console.log('---', fixed ? 'fixed' : 'as written')
-  count('first render:', () =>
+  await count('first render:', () =>
     render(<Orders fixed={fixed} />))
-  count('one tap:', () =>
+  await count('one tap:', () =>
     fireEvent.press(screen.getByText('taps 0')))
-  count('add at top:', () =>
+  await count('add at top:', () =>
     fireEvent.press(screen.getByText('add')))
-  screen.unmount()
+  await screen.unmount()
 }`
 
 /** One plate in the scene: a piece of parent state, a FlatList prop, or a row on screen. */

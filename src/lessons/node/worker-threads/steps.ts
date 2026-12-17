@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /**
- * Worker threads as pure data. Verified with Node 20.11 (`node worker-threads.js`), run several
+ * Worker threads as pure data. Verified with Node 26.15 (`node worker-threads.js`), run several
  * times: the output is the same every run. The worker's loop takes about 400 ms, so the 50 ms
  * timer always fires first.
  */

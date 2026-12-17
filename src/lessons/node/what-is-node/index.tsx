@@ -76,9 +76,10 @@ export default function WhatIsNodeLesson() {
                 Your JavaScript is. Underneath, the threadpool, V8's garbage collector and compiler threads all run in
                 parallel. Only the main thread touches your objects.
               </Trap>
-              <Trap title="One readFile is several trips">
-                <Code>fs.readFile</Code> is open, fstat, read and close: four requests, each through the pool and back
-                through the poll phase. For big files, <Code>fs.createReadStream</Code> reads in chunks instead of
+              <Trap title="A small readFile is one trip">
+                On Node 26, <Code>fs.readFile</Code> of a small regular file does open, fstat, read and close as one job on
+                the pool and comes back through the poll phase once; Node 20 sent four separate requests. Bigger files are
+                read in chunks, one trip per chunk. For big files, <Code>fs.createReadStream</Code> reads in chunks instead of
                 holding the whole file.
               </Trap>
               <Trap title="A busy main thread delays every callback">
@@ -94,7 +95,7 @@ export default function WhatIsNodeLesson() {
                 question="readFile, setImmediate, nextTick: what order?"
                 code={quizzes[0].code}
                 answer={quizzes[0].answer}
-                explanation="sync runs first, then the nextTick queue as soon as the script finishes. setImmediate runs in the first check phase. readFile needs four round trips through the pool, so its callback comes after."
+                explanation="sync runs first, then the nextTick queue as soon as the script finishes. readFile's callback comes back from the thread pool: on Node 26 this small read is done before the loop leaves its first poll phase, so read prints before setImmediate's check phase (twenty runs out of twenty). That depends on the pool and the disk, so code must not rely on it."
               />
               <Quiz
                 question="The main thread is busy for 200 ms. What prints?"

@@ -86,7 +86,7 @@ export default function HeapSnapshotsLesson() {
                 instance, not on a busy production server.
               </Trap>
               <Trap title="What the console shows">
-                The sample reads the Node 20 snapshot format directly (field and type numbers are hard-coded) and prints
+                The sample reads the Node 26 snapshot format directly (field and type numbers are hard-coded) and prints
                 only counts and the path, which are the same on every run. DevTools shows the same data with sizes.
               </Trap>
             </Traps>

@@ -1,11 +1,14 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (V8 11.3): `node array-sort.js`, or `node scripts/check-dsa-lesson.mjs src/lessons/dsa/array-sort`.
- * Output copied verbatim. Comparator call counts are V8's (TimSort since V8 7.0) and can differ in other engines.
- * The people comparator was traced: (Bob, Ann) -5, (Cy, Bob) 5, (Cy, Ann) 0, (Di, Ann) -5, (Di, Bob) 0. The first
- * two calls measure the first run (a strictly descending pair, reversed); the rest are binary insertion, which
- * V8's TimSort uses to finish short runs. Sorted input of 8 items: 7 calls, all spent finding one run.
+ * Run with real Node 26.15 (V8 14.6): `node array-sort.js`, or `node scripts/check-dsa-lesson.mjs src/lessons/dsa/array-sort`.
+ * Output copied verbatim. Comparator call counts are V8's (TimSort since V8 7.0) and can differ in other engines
+ * and versions (Node 20 / V8 11.3 made 5 people calls, not 4).
+ * The people comparator was traced: (Bob, Ann) -5, (Cy, Ann) 0, (Di, Ann) -5, (Di, Bob) 0. With fewer than 8 items
+ * V8 14 skips the run search and does binary insertion from the start: Bob into [Ann]; Cy into [Bob, Ann] (middle
+ * Ann ties, so after); Di into [Bob, Ann, Cy] (Ann -5, go left; Bob ties, so after Bob). Traced: arrays of 4-7
+ * items never make a run-finding call ([1..7] costs 10 calls); from 8 items on runs are found first, and sorted
+ * input of 8, 9, 16, 33, 64 items costs n - 1 calls. Sorted input of 8 items: 7 calls, all spent finding one run.
  */
 export const code = `const nums = [10, 9, 1, 100, 25]
 console.log(nums.sort().join(' '))
@@ -76,7 +79,7 @@ const L = [
   '1 10 100 25 9',
   '1 9 10 25 100',
   'Bob Di Ann Cy',
-  'comparator calls: 5',
+  'comparator calls: 4',
   'sorted input, calls: 7',
 ]
 const upto = (n: number) => L.slice(0, n)
@@ -140,42 +143,42 @@ export const steps: Step[] = [
     out: upto(2),
   },
   {
-    title: 'First, look for a run',
+    title: 'Bob goes before Ann',
     caption:
-      'V8’s TimSort starts by measuring how much of the input is already in order. Bob vs Ann is -5, a descending pair, so it is reversed. Cy vs Bob is 5, which ends that run.',
+      'An array this short skips the search for runs: V8 goes straight to binary insertion, placing each item into the sorted part before it. Bob vs Ann is -5, so Bob goes in front. One call.',
     line: 13,
     set: 'people',
     order: ['Bob', 'Ann', 'Cy', 'Di'],
     sorted: 2,
-    sortedLabel: 'run',
+    sortedLabel: 'sorted',
     focus: 'Bob',
-    plate: 'comparator calls: 2',
+    plate: 'comparator calls: 1',
     out: upto(2),
   },
   {
     title: 'Cy ties with Ann and goes after',
     caption:
-      'A short run is finished by binary insertion. Cy vs Ann is 0. On a tie the new item goes after the one already placed, so Cy lands behind Ann. Three calls so far.',
+      'The binary search for Cy in Bob, Ann starts in the middle, at Ann. Cy vs Ann is 0. On a tie the new item goes after the one already placed, so Cy lands behind Ann. Two calls so far.',
     line: 14,
     set: 'people',
     order: ['Bob', 'Ann', 'Cy', 'Di'],
     sorted: 3,
     sortedLabel: 'sorted',
     focus: 'Cy',
-    plate: 'comparator calls: 3',
+    plate: 'comparator calls: 2',
     out: upto(2),
   },
   {
     title: 'Di slots in after Bob',
     caption:
-      'The search halves the prefix: Di vs Ann is -5, so look left; Di vs Bob is 0, so go after Bob. Five calls for four items.',
+      'The search halves Bob, Ann, Cy: Di vs Ann is -5, so look left; Di vs Bob is 0, a tie, so go after Bob. Four calls for four items.',
     line: 16,
     set: 'people',
     order: ['Bob', 'Di', 'Ann', 'Cy'],
     sorted: 4,
     sortedLabel: 'sorted',
     focus: 'Di',
-    plate: 'comparator calls: 5',
+    plate: 'comparator calls: 4',
     out: upto(4),
   },
   {
@@ -186,13 +189,13 @@ export const steps: Step[] = [
     set: 'people',
     order: ['Bob', 'Di', 'Ann', 'Cy'],
     done: true,
-    plate: 'comparator calls: 5',
+    plate: 'comparator calls: 4',
     out: upto(4),
   },
   {
     title: 'Already sorted: one run',
     caption:
-      'TimSort first looks for runs, stretches that are already in order. A sorted array is one run: 7 comparisons for 8 items, nothing moves, and the sort is done.',
+      'From 8 items on, TimSort first looks for runs, stretches that are already in order. A sorted array is one run: 7 comparisons for 8 items, nothing moves, and the sort is done.',
     line: 22,
     set: 'runs',
     order: RUNS,
@@ -205,7 +208,7 @@ export const steps: Step[] = [
   {
     title: 'What sort really is',
     caption:
-      'In V8: TimSort, a merge sort that finds runs and uses insertion for short pieces. O(n log n) worst case, O(n) on sorted input, stable, and it rearranges your array rather than a copy.',
+      'In V8: TimSort, a merge sort that finds runs and uses binary insertion for short pieces (and whole arrays under 8 items). O(n log n) worst case, O(n) on long sorted input, stable, and it rearranges your array rather than a copy.',
     set: 'runs',
     order: RUNS,
     sorted: 8,

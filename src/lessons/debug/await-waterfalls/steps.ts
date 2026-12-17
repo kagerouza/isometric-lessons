@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node await-waterfalls.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/await-waterfalls`),
+ * Run with real Node 26.15 (`node await-waterfalls.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/await-waterfalls`),
  * three times with identical output. Times are rounded to the nearest 100 ms by at(), so the console is stable.
  */
 export const code = `let t0

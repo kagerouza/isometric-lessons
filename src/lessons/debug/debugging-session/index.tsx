@@ -84,7 +84,7 @@ export default function DebuggingSessionLesson() {
               </Trap>
               <Trap title="What the console shows">
                 The sample prints stack frame [2] trimmed to <Code>at fn · line N</Code>; frame [1] is the built-in{' '}
-                <Code>Array.push</Code>. Run with Node 20.
+                <Code>Array.push</Code>. Run with Node 26.15.
               </Trap>
             </Traps>
           </Section>

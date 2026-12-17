@@ -3,7 +3,7 @@ import type { BaseStep } from '../../../components/LessonPlayer'
 /*
  * Run with `node scripts/check-rn-lesson.mjs src/lessons/rn/new-architecture`. The bridge and JSI are modelled in the
  * sample (there is no native side under Jest): the bridge as a JSON message answered on a later task, JSI as a plain
- * synchronous call. TurboModuleRegistry.get / getEnforcing are React Native 0.80's real functions with its test setup,
+ * synchronous call. TurboModuleRegistry.get / getEnforcing are React Native 0.89's real functions with its test setup,
  * which has no module called Payments. Output copied verbatim; identical over three runs.
  */
 export const code = `import { TurboModuleRegistry } from 'react-native'
@@ -145,7 +145,7 @@ export const steps: Step[] = [
   {
     title: 'What changed',
     caption:
-      'Same native code, two ways across. The bridge cost a serialise, a queue and a wait on every call; JSI costs a function call. React Native 0.80 uses the New Architecture by default.',
+      'Same native code, two ways across. The bridge cost a serialise, a queue and a wait on every call; JSI costs a function call. React Native 0.89 uses the New Architecture by default.',
     line: 26,
     left: [p('w', 'width: 390', 'ok')],
     mid: [p('host', 'host object', 'ok')],

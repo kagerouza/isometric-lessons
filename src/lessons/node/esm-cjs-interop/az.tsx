@@ -4,8 +4,9 @@ import { Quiz } from '../../../components/Quiz'
 import { quizzes } from './quizzes'
 
 /*
- * Azerbaijani copy for "ESM and CommonJS together". Technical terms (ESM, CommonJS, module, loader,
- * require, import, namespace, default export, named export, cache, package.json, exports map…) stay in English.
+ * Azerbaijani copy for "ESM and CommonJS together" (Node 26.15). Technical terms (ESM, CommonJS, module, loader,
+ * require, import, namespace, default export, named export, cache, package.json, exports map, top-level await…)
+ * stay in English.
  */
 
 export const steps: StepCopy = [
@@ -15,14 +16,9 @@ export const steps: StepCopy = [
       '.js faylı ən yaxın package.json-un "type" field-inə baxır. Burada package.json yoxdur, ona görə .js CommonJS deməkdir. "type" nə desə də, .cjs həmişə CommonJS, .mjs isə həmişə ESM-dir.',
   },
   {
-    title: 'ESM-in require()-ı: rədd',
+    title: 'ESM-in require()-ı: icazəlidir',
     caption:
-      'require synchronous-dur, ES module isə top-level await gözləyə bilər. Ona görə Node 20 app.mjs-in bir sətrini belə işlətmədən rədd edir: ERR_REQUIRE_ESM. Node 22.12 və sonrakılar top-level await-i olmayan ES module-u require edə bilir.',
-  },
-  {
-    title: 'import() CommonJS-dən işləyir',
-    caption:
-      'Dynamic import() istənilən CommonJS faylında icazəlidir. O promise qaytarır, ona görə ES loader tələsmir: app.mjs-i parse edir, import-larını tapır, onları yükləyir, sonra işlədir.',
+      'require synchronous-dur, amma Node 26 ona yenə də ES module verə bilir: ES loader app.mjs-i parse edir, import-larını yükləyir və require qayıtmazdan əvvəl bütün graph-ı işlədir. Həmin graph-da heç nə top-level await gözləməməlidir.',
   },
   {
     title: 'ESM .cjs faylını import edir',
@@ -32,7 +28,12 @@ export const steps: StepCopy = [
   {
     title: 'default module.exports-dur',
     caption:
-      'Namespace-də default var, o bütöv module.exports obyektidir, bir də hits, skanın tapdığı yeganə ad. late həqiqətən var, amma ona yalnız default import ilə çatmaq olur.',
+      "Namespace-də default var, o bütöv module.exports obyektidir; hits, skanın tapdığı yeganə ad; bir də üçüncü ad, 'module.exports'. late həqiqətən var, amma ona yalnız default import ilə çatmaq olur.",
+  },
+  {
+    title: "'module.exports' adı",
+    caption:
+      "'module.exports' identifier deyil, ona görə ona string key ilə çatırsan: ns['module.exports']. O, default ilə eyni obyektdir: true. Burada import olunan hər CommonJS faylı default-un yanında bu adı da alır.",
   },
   {
     title: 'ESM-də __dirname yoxdur',
@@ -42,12 +43,17 @@ export const steps: StepCopy = [
   {
     title: 'import.meta.dirname',
     caption:
-      'ESM hər module-a aid məlumatları import.meta-da saxlayır. import.meta.url həmişə var; import.meta.dirname və .filename Node 20.11 və 21.2-də gəldi. Köhnə kod fileURLToPath(import.meta.url) işlədir.',
+      'ESM hər module-a aid məlumatları import.meta-da saxlayır: url file:// URL-dir, dirname və filename isə adi path-lardır. require-ın özü lazımdırsa, createRequire(import.meta.url) onu düzəldir.',
   },
   {
-    title: 'Promise resolve olur',
+    title: 'require() namespace qaytarır',
     caption:
-      'app.mjs bitdi, ona görə import() onun namespace obyekti ilə resolve olur. CommonJS callback-inə qayıdırıq, app.hello export olunmuş string-dir.',
+      'app.mjs bitdi, ona görə require onun namespace obyektini dərhal qaytarır, promise-siz. app.hello export olunmuş string-dir. app.mjs-in çap etdiyi hər şey əvvəl gəldi, çünki o, require çağırışının içində işlədi.',
+  },
+  {
+    title: 'Top-level await: rədd',
+    caption:
+      "tla.mjs await gözləyir, require isə gözləyə bilmir. Node onun bir sətrini belə işlətmədən rədd edir, ona görə 'tla.mjs runs' heç vaxt çap olunmur: ERR_REQUIRE_ASYNC_MODULE. import() onu problemsiz yükləyərdi.",
   },
   {
     title: 'Bir paket, iki giriş nöqtəsi',
@@ -72,8 +78,9 @@ export function ArticleAz() {
           <LessonLink course="node" slug="commonjs">CommonJS içəridən</LessonLink>) faylı funksiyaya bükür və{' '}
           <Code>require</Code> çağırdığın anda, synchronous işlədir, nəticəni <Code>require.cache</Code>-də saxlayır.{' '}
           <Term>ESM loader</Term> isə əvvəlcə faylı parse edir, bütün graph-ı qurmaq üçün hər <Code>import</Code>-un
-          arxasınca gedir, adları bir-birinə bağlayır və yalnız sonra işlədir; yolda gözləyə bilər, ona görə
-          asynchronous-dur. Hər loader-in öz cache-i var. Interop-un bütün qaydaları buradan çıxır.
+          arxasınca gedir, adları bir-birinə bağlayır və yalnız sonra işlədir. Hər loader-in öz cache-i var. Node 26-da
+          onlar bir-birini hər iki istiqamətdə çağıra bilir; hələ də görüşə bilmədikləri yeganə yer{' '}
+          <Term>top-level await</Term>-dir, çünki <Code>require</Code>-ın gözləmək imkanı yoxdur.
         </p>
         <KeyList>
           <KeyItem swatch="bg-macro" name="Hansı loader?">
@@ -82,15 +89,18 @@ export function ArticleAz() {
             <Code>"commonjs"</Code>-dirsə, CommonJS.
           </KeyItem>
           <KeyItem swatch="bg-micro" name="ESM → CommonJS">
-            CommonJS faylının <Code>import</Code>-u işləyir. Onun default export-u <Code>module.exports</Code>-dur;
-            named export-lar mətni skan edərək təxmin edilir, ona görə yalnız sadə yazılanlar görünür.
+            CommonJS faylının <Code>import</Code>-u işləyir. Onun default export-u <Code>module.exports</Code>-dur, o
+            həm də <Code>'module.exports'</Code> adı ilə siyahıdadır; qalan named export-lar mətni skan edərək təxmin
+            edilir, ona görə yalnız sadə yazılanlar görünür.
           </KeyItem>
           <KeyItem swatch="bg-stack" name="CommonJS → ESM">
-            <Code>import()</Code> həmişə işləyir və namespace obyektinin promise-ini qaytarır. Node 20-də ES module-un{' '}
-            <Code>require()</Code>-ı <Code>ERR_REQUIRE_ESM</Code> throw edir.
+            ES module-un <Code>require()</Code>-ı onun graph-ını synchronous işlədir və namespace obyektini qaytarır,
+            graph-da top-level await yoxdursa; varsa, <Code>ERR_REQUIRE_ASYNC_MODULE</Code> throw edir.{' '}
+            <Code>import()</Code> həmişə işləyir və promise qaytarır.
           </KeyItem>
           <KeyItem swatch="bg-webapi" name="İki nüsxə">
-            hər iki build-i olan paket hər loader tərəfindən bir dəfə yüklənə bilər və iki ayrı state yaranır.
+            <Code>"exports"</Code> map-i <Code>require</Code> və <Code>import</Code>-u fərqli fayllara göndərən paket hər
+            loader tərəfindən bir dəfə yüklənə bilər və iki ayrı state yaranır.
           </KeyItem>
         </KeyList>
       </Section>
@@ -99,10 +109,10 @@ export function ArticleAz() {
         <Rules
           items={[
             'Loader-i faylın içindəki sintaksis yox, faylın uzantısı və ən yaxın package.json-un "type"-ı seçir.',
-            'CommonJS faylından import x sənə module.exports-u verir. import * as ns statik skanın tapdığı adları da əlavə edir.',
+            "CommonJS faylından import x sənə module.exports-u verir. import * as ns 'module.exports'-u (eyni obyekt) və statik skanın tapdığı adları da əlavə edir.",
             'exports.x = … kimi, və ya sadə identifier-lərlə module.exports = { x, y } kimi yazılan adlar tapılır. Runtime-da hesablanan heç nə tapılmır.',
-            'CommonJS-dən ESM-i await import() ilə yüklə. Node 20-də ESM-in require()-ı ERR_REQUIRE_ESM throw edir.',
-            'ESM-də require, module, exports, __filename və __dirname yoxdur. import.meta.url, import.meta.dirname (Node 20.11+) və ya createRequire(import.meta.url) işlət.',
+            'CommonJS-dən ES module-un require()-ı onun namespace obyektini synchronous qaytarır. Module-un özü və ya import etdiyi hər hansı fayl top-level await işlədirsə, ERR_REQUIRE_ASYNC_MODULE throw edir; orada await import() işlət.',
+            'ESM-də require, module, exports, __filename və __dirname yoxdur. import.meta.dirname, import.meta.filename, import.meta.url və ya createRequire(import.meta.url) işlət.',
             '"exports" map-i require və import-u fərqli fayllara göndərən paket ikisi də istifadə olunanda iki dəfə yüklənir.',
           ]}
         />
@@ -110,12 +120,21 @@ export function ArticleAz() {
 
       <Section title="Bilməyə dəyən tələlər">
         <Traps>
-          <Trap title="require(esm) Node versiyasından asılıdır">
-            Bu dərs Node 20.11-də işləyir, orada ES module-un <Code>require()</Code>-ı həmişə throw edir. Node 22.12{' '}
-            <Code>require(esm)</Code>-i default olaraq işə saldı (sonra Node 20.19-a da gətirildi): ES module və onun
-            import etdiyi hər şeydə top-level <Code>await</Code> yoxdursa, işləyir və namespace obyektini qaytarır.
-            Top-level await varsa, <Code>ERR_REQUIRE_ASYNC_MODULE</Code> throw edir. Köhnə Node-u hələ dəstəkləyən
-            kitabxanada buna güvənmə.
+          <Trap title="require(esm) default-u yox, namespace-i verir">
+            <Code>export default 'def'</Code> və <Code>export const x = 1</Code> olan module üçün <Code>require()</Code>{' '}
+            <Code>{"[Module: null prototype] { __esModule: true, default: 'def', x: 1 }"}</Code> qaytarır: default{' '}
+            <Code>.default</Code>-dadır və Node <Code>__esModule: true</Code> əlavə edir. ES module{' '}
+            <Code>require</Code>-ın nə qaytaracağını adı özü export edərək seçə bilər:{' '}
+            <Code>{"export { fn as 'module.exports' }"}</Code> olanda <Code>require()</Code> <Code>fn</Code>-i qaytarır.
+          </Trap>
+          <Trap title="Graph-ın istənilən yerində top-level await">
+            Yoxlama yalnız require etdiyin faylı yox, bütün graph-ı əhatə edir: <Code>a.mjs</Code>{' '}
+            <Code>b.mjs</Code>-i import edirsə və <Code>await</Code> yalnız <Code>b.mjs</Code>-dədirsə,{' '}
+            <Code>require('./a.mjs')</Code> yenə throw edir və heç bir fayl işləmir. Mesaj “require() cannot be used on
+            an ESM graph with top-level await. Use import() instead.” deyir və await-i tapmaq üçün{' '}
+            <Code>--experimental-print-required-tla</Code> flag-ini göstərir. require(esm) olmamışdan əvvəl (bu dərs
+            əvvəllər Node 26.15-də işləyirdi) ES module-un hər <Code>require()</Code>-ı <Code>ERR_REQUIRE_ESM</Code>{' '}
+            throw edirdi, ona görə köhnə Node-u hələ dəstəkləyən kitabxana buna güvənə bilməz.
           </Trap>
           <Trap title="Olmayan named import bütün graph-ı yıxır">
             <Code>{"import { late } from './old.cjs'"}</Code> link zamanı, heç bir kod işləməmiş yoxlanır:{' '}
@@ -124,10 +143,12 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Dual package hazard səssizdir">
             İki nüsxə çökmür. Onlarda iki cache, iki connection pool, iki registry olur; <Code>instanceof</Code> onlar
-            arasında alınmır. Bundan qaçmaq üçün bir format göndər (yalnız ESM, indi ki yeni Node onu require edə bilir),
-            və ya bir build-i digərini re-export edən nazik wrapper et ki, state-in bir nüsxəsi olsun.
+            arasında alınmır. Bir format göndər (yalnız ESM, indi ki <Code>require</Code> onu yükləyə bilir), və ya{' '}
+            <Code>"exports"</Code> map-ində birinci yerə ESM faylına baxan <Code>"module-sync"</Code> şərti qoy: o zaman
+            Node 26 həmin bir faylı həm <Code>require</Code>-a, həm <Code>import</Code>-a verir, sayğac 1 və 2 olur və
+            ikisi də eyni namespace obyektini alır.
           </Trap>
-          <Trap title="import()-un nəticəsi module-un default-u deyil">
+          <Trap title="import()-un nəticəsi default export deyil">
             <Code>{"const m = await import('./x.mjs')"}</Code> namespace obyektini verir. Default export{' '}
             <Code>m.default</Code>-dadır; ikinci quiz məhz buna ilişir.
           </Trap>
@@ -140,7 +161,7 @@ export function ArticleAz() {
             question="Eyni export-lu iki CommonJS faylı: ESM hansı adları görür?"
             code={quizzes[0].code}
             answer={quizzes[0].answer}
-            explanation="Node named export-ları mətni skan edərək tapır, heç vaxt işlədərək yox. module.exports = { x, y } oxuya bildiyi object literal-dır. make() istənilən şeyi qaytara bilər, ona görə b yalnız default alır; b.default.x yenə işləyir."
+            explanation="İkisi də default və 'module.exports' alır, bunlar bütöv module.exports obyektidir. Qalan adlar mətni skan etməkdən gəlir, heç vaxt işlətməkdən yox: module.exports = { x, y } Node-un oxuya bildiyi object literal-dır; make() istənilən şeyi qaytara bilər, ona görə b x və y almır. b.default.x yenə işləyir."
           />
           <Quiz
             question="CommonJS-dən import(): nə çap olunur?"
@@ -149,10 +170,10 @@ export function ArticleAz() {
             explanation="import() default export ilə yox, module namespace obyekti ilə resolve olur. Funksiya greet.default-dadır, ona görə greet('Ana') TypeError throw edir və catch onu çap edir."
           />
           <Quiz
-            question="exports işlədən .js faylı: Node 20-də nə olur?"
+            question="type module altında exports işlədən .js faylı: Node 26-da nə olur?"
             code={quizzes[2].code}
             answer={quizzes[2].answer}
-            explanation="Uzantı .js-dir və ən yaxın package.json, yəni lib/package.json, type module deyir, ona görə util.js içindəki sintaksisdən asılı olmayaraq ES module-dur. Node 20 ES module-u require etməkdən imtina edir. Onu util.cjs adlandır və ya type field-ini sil."
+            explanation="Ən yaxın package.json, yəni lib/package.json, type module deyir, ona görə util.js içindəki sintaksisdən asılı olmayaraq ES module-dur. require() artıq ES module-ları rədd etmir, ona görə Node onu ES module kimi işlədir, ES module-da isə exports yoxdur. Node-un mesajı lib/package.json-u göstərir və faylı util.cjs adlandırmağı təklif edir; type field-ini silmək də işləyir."
           />
         </div>
       </Section>

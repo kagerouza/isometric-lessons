@@ -9,8 +9,9 @@
  *
  * Skipped and todo tests print `- name (skip)` / `- name (todo)`. A generated assertion message becomes
  * `expected <expected>, got <actual>`; a message passed to assert is printed as is. A group (describe or a test with
- * subtests) prints before its children, which finish first. Runner warnings (such as a test that kept running after it
- * ended) print as `ℹ Warning: …`, first sentence only, after the tests; the summary diagnostics are left out.
+ * subtests) prints before its children, which finish first. Runner warnings and errors (such as a test that kept
+ * running after it ended) print as `ℹ Warning: …` / `ℹ Error: …`, first sentence only, after the tests; the summary
+ * diagnostics are left out.
  */
 import { inspect } from 'node:util'
 
@@ -48,8 +49,11 @@ export default async function* reporter(source) {
   }
   const warnings = []
   for await (const { type, data } of source) {
-    if (type === 'test:diagnostic' && /^Warning/.test(data.message)) {
-      warnings.push(`ℹ ${data.message.split(/(?<=\.) /)[0].trim()}`)
+    // Node 20 printed `Warning: Test "…" generated asynchronous activity…`; Node 26 prints `Error: Test "…" at
+    // <file>:<line>:<col> generated…`. Keep the first sentence, without the machine-specific location.
+    if (type === 'test:diagnostic' && /^(Warning|Error)\b/.test(data.message)) {
+      const first = data.message.split(/(?<=\.) /)[0].trim()
+      warnings.push(`ℹ ${first.replace(/ at \S.*?:\d+:\d+(?= generated )/, '')}`)
       continue
     }
     if (type !== 'test:pass' && type !== 'test:fail') continue

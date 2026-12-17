@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-pg.mjs (Node 20's node:test with
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-pg.mjs (Node 26's node:test with
  * scripts/test-reporter.mjs), three times with identical output; answers are stdout, lines joined with " · ".
  */
 export const quizzes = [
@@ -18,7 +18,7 @@ test('all promo codes are valid', () => {
     assert.ok(await valid(c), \`\${c} is not valid\`)
   })
 })`,
-    answer: "✔ all promo codes are valid · ℹ Warning: Test \"all promo codes are valid\" generated asynchronous activity after the test ended. · pass 1 · fail 0",
+    answer: "✔ all promo codes are valid · ℹ Error: Test \"all promo codes are valid\" generated asynchronous activity after the test ended. · pass 1 · fail 0",
   },
   {
     code: `const { test } = require('node:test')

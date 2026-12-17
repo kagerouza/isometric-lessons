@@ -94,7 +94,7 @@ export default function ReviewRnScreenLesson() {
                 the open screen no longer refreshes.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs React Native 0.80’s real JavaScript (FlatList, Pressable, effects and the renderer)
+                The sample runs React Native 0.89’s real JavaScript (FlatList, Pressable, effects and the renderer)
                 under Jest with React Native’s test setup. AsyncStorage, the OS’s AppState events and the stack are
                 modelled, and there is no phone, so the counts are real and the timings don’t exist. Each problem has
                 its own lesson:{' '}

@@ -78,7 +78,7 @@ export default function ChildProcessesLesson() {
                 On Linux and macOS, <Code>kill()</Code> sends SIGTERM and the child may catch it with{' '}
                 <Code>process.on('SIGTERM')</Code> to clean up. On Windows, <Code>kill()</Code> with SIGTERM, SIGINT or
                 SIGKILL ends the child outright and no handler runs, yet <Code>'exit'</Code> still reports{' '}
-                <Code>null</Code> and the signal name you sent (checked with Node 20). Signals Windows cannot emulate,
+                <Code>null</Code> and the signal name you sent (checked with Node 26.15). Signals Windows cannot emulate,
                 such as SIGUSR1, throw <Code>ERR_UNKNOWN_SIGNAL</Code>.
               </Trap>
               <Trap title="exec and user input">

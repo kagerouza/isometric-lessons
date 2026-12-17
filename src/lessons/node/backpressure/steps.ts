@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /**
- * Backpressure as pure data. Verified with Node 20.11 (`node backpressure.js`); the output is the
+ * Backpressure as pure data. Verified with Node 26.15 (`node backpressure.js`); the output is the
  * same on every run. Two Writables share one slow "disk" (10 ms per chunk): `a` is fed by a loop
  * that ignores write()'s return value, `b` by a producer that stops on false and resumes on 'drain'.
  * Both run at once, so while `b` waits, `a` keeps draining in the background.

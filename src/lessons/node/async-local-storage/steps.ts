@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with Node 20.11 (`node async-local-storage.js`, several runs, same order every time).
+// Verified with Node 26.15 (`node async-local-storage.js`, several runs, same order every time).
 // Timers: B wakes at 20 ms, A at 30 ms, B's timer at 40 ms, A's timer at 60 ms.
 export const code = `const { AsyncLocalStorage } = require('async_hooks');
 const als = new AsyncLocalStorage();

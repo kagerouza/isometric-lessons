@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with real Node 20 (scripts/check-web.mjs); answers are stdout,
+ * Quiz code and answers: language-neutral. Each was run with real Node 26.15 (scripts/check-web.mjs); answers are stdout,
  * lines joined with " · ".
  */
 export const quizzes = [

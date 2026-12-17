@@ -111,7 +111,7 @@ export function ArticleAz() {
             olunur, müşahidə olunmur; Node yalnız handshake-in bitdiyini deyir.
           </Trap>
           <Trap title="localhost iki ünvan ola bilər">
-            <Code>family: 4</Code> olmadan Node 20 həm <Code>::1</Code>, həm də <Code>127.0.0.1</Code> üçün lookup edir və{' '}
+            <Code>family: 4</Code> olmadan Node həm <Code>::1</Code>, həm də <Code>127.0.0.1</Code> üçün lookup edir və{' '}
             <Code>lookup</Code>-u iki dəfə emit edir. Onlardan yalnız birini dinləyən server localhost request-lərinin
             uğursuz olmasına və ya ilişməsinə səbəb ola bilər.
           </Trap>

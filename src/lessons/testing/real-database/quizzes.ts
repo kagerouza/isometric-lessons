@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-pg.mjs (Node 20's node:test with
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-pg.mjs (Node 26's node:test with
  * scripts/test-reporter.mjs, PostgreSQL 18 in a fresh database), three times with identical output; answers are stdout, lines joined with " · ".
  */
 export const quizzes = [

@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -34,10 +34,11 @@ function Prices() {
 // The user opens Prices three times, going back
 // each time, then switches apps and returns.
 for (let i = 0; i < 3; i++) {
-  render(<Prices />).unmount()
+  const { unmount } = await render(<Prices />)
+  await unmount()
 }
-send('background')
-send('active')
+await send('background')
+await send('active')
 console.log('refreshes:', refreshes)`,
     answer: "refreshes: 3",
   },
@@ -72,14 +73,14 @@ function Prices() {
   return <Text>prices</Text>
 }
 
-render(<Prices />)
+await render(<Prices />)
 // iOS: pull down Control Center, close it, then
 // switch to another app and come back.
-send('inactive')
-send('active')
-send('inactive')
-send('background')
-send('active')
+await send('inactive')
+await send('active')
+await send('inactive')
+await send('background')
+await send('active')
 console.log('refreshes:', refreshes)`,
     answer: "refreshes: 1",
   },
@@ -118,11 +119,11 @@ function Prices() {
 }
 
 jest.useFakeTimers()
-render(<Prices />)
+await render(<Prices />)
 for (const seconds of [20, 50]) {
-  send('background')
+  await send('background')
   jest.setSystemTime(Date.now() + seconds * 1000)
-  send('active')
+  await send('active')
   console.log('back after', seconds, 's')
 }`,
     answer: "load · back after 20 s · load · back after 50 s",

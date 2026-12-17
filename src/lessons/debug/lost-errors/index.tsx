@@ -87,7 +87,7 @@ export default function LostErrorsLesson() {
               </Trap>
               <Trap title="What the console shows">
                 The sample prints only the first frame or the message, so the output does not depend on your path.
-                Run it with Node 20.
+                Run it with Node 26.
               </Trap>
             </Traps>
           </Section>

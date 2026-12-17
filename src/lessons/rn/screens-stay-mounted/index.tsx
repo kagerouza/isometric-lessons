@@ -97,7 +97,7 @@ export default function ScreensStayMountedLesson() {
                 problem is only the screens underneath.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs React Native 0.80’s real JavaScript (the components, effects and renderer) under Jest
+                The sample runs React Native 0.89’s real JavaScript (the components, effects and renderer) under Jest
                 with React Native’s test setup. The stack navigator is modelled in a few lines because React
                 Navigation isn’t installed, and timers are Jest’s fake timers, so a minute passes instantly. There is
                 no phone. Effect timing itself is in{' '}

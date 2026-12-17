@@ -15,13 +15,13 @@ npm run lint     # eslint (must pass before you finish)
 There is no Prettier config: if you format, pass `--no-semi --single-quote --print-width 120`. Never run it on
 `src/i18n/ui.ts` or `src/learn/reviews.gen.ts`.
 
-Node 20+ for the app. The `design-taste-frontend` skill's own scripts need Node 22+ and Chrome;
+Node 22+ for the app (this machine has Node 26; the deploy runs Node 26, so the lock file matches its npm 11). The `design-taste-frontend` skill's own scripts need Node 22+ and Chrome;
 `ui-ux-pro-max`'s search needs Python 3 (`python`, `python3` or `py -3`). If Python is missing,
 read its CSVs in `.claude/skills/ui-ux-pro-max/data/` directly.
 
 ## Stack
 
-Vite 6 + React 19 + TypeScript (strict) · Tailwind CSS v4 (`@tailwindcss/vite`, tokens in CSS) ·
+Vite 8 + React 19 + TypeScript 6 (strict) · Tailwind CSS v4 (`@tailwindcss/vite`, tokens in CSS) ·
 `motion` (Framer Motion, import from `motion/react`) · `react-router-dom` v7 · `shiki` (JS only,
 JS regex engine, lazy-loaded in `src/lib/highlight.ts`).
 
@@ -396,15 +396,15 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   `src/lessons/testing/registry.ts`, served at `/testing/lessons/<slug>` (and `/az/testing/…`); CourseId `testing`.
   Reference lesson: `src/lessons/testing/tests-that-cannot-fail/`. Tracks: what a test proves, doubles and boundaries,
   suites you can trust. One of each lesson's three quizzes is a "would you approve this test?" review.
-- A sample is a real suite for Node 20's built-in runner (`node:test`, `node:assert`), with the code under test in
+- A sample is a real suite for Node's built-in runner (Node 26 here) (`node:test`, `node:assert`), with the code under test in
   the same file, usually with a bug the lesson is about. Show weak tests and fixed tests against the same code (two
   `describe` blocks work well): the fixed tests going red is the point. No test libraries: model what a library does
   (a tiny snapshot store, a seeded input generator with shrinking, a coverage counter) and name the real tool in the
-  article (fast-check, Jest/Vitest snapshots, c8 / `--experimental-test-coverage`). Node 20 lacks `t.plan`,
-  `t.assert.snapshot` and `--test-shuffle`-style flags: don't use them.
+  article (fast-check, Jest/Vitest snapshots, c8 / `--experimental-test-coverage`). Node 26 has `t.plan`,
+  `t.assert.snapshot` and `mock.timers`; a lesson that uses them should say which Node version they need.
 - **Verify for real:** `node scripts/check-pg.mjs sample.js` runs any sample that uses node:test with
-  `scripts/test-reporter.mjs` (`✔ name`, `✖ name → expected 45, got 50`, nested tests indented, runner warnings as
-  `ℹ Warning: …`, then `pass 3 · fail 3`); failing tests don't fail the check. PostgreSQL is there for lessons that
+  `scripts/test-reporter.mjs` (`✔ name`, `✖ name → expected 45, got 50`, nested tests indented, runner warnings and errors as
+  `ℹ Warning: …` / `ℹ Error: …` (Node 26 reports a test's late async activity as an Error and fails the file), then `pass 3 · fail 3`); failing tests don't fail the check. PostgreSQL is there for lessons that
   need a real database (fresh database per run). `node scripts/check-pg-lesson.mjs src/lessons/testing/<slug>`
   re-runs the lesson's `code` and quizzes. Copy output verbatim; run three times; only show output that holds.
   Use a fake clock or seeded random, never real time, unless the lesson is about the real clock (then bucket it).
@@ -490,7 +490,7 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Reference lesson: `src/lessons/electron/what-crosses-ipc/`. Tracks: two processes and the bridge, security, shipping the
   app. One of each lesson's three quizzes is a "would you approve this?" review. Link instead of repeating: Security
   `xss` / `dom-xss`, Web `csp` and `web-workers`, Node `worker-threads`.
-- Electron 39 is a dev dependency (40+ needs Node 22 to install; this machine has Node 20). A sample is one listing: the
+- Electron 45 is a dev dependency. A sample is one listing: the
   part before any marker is `main.js`; a column-0 `// @file: preload.js` (or `index.html`, `work.js`…) line starts
   another file in the same folder. **Verify for real:** `node scripts/check-electron.mjs sample.js` runs it as an app with
   every `BrowserWindow` hidden, userData in a throwaway folder and no error dialogs; it prints main's console as
@@ -522,8 +522,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   `src/lessons/rn/flatlist-tuning/`. Tracks: how React Native runs; lists, gestures and animation; data, navigation and
   shipping. One of each lesson's three quizzes is a "would you approve this?" review. The React course teaches React's own
   rules: link to it (`why-rerender` …) instead of repeating them.
-- React Native 0.80 (0.81+ needs Node ≥ 20.19; this machine has 20.11), `@testing-library/react-native` 13, Jest 29 and
-  `react-test-renderer` 19.3.1 (must equal the `react` version) are dev dependencies. **Verify for real:**
+- React Native 0.89, its Jest setup `@react-native/jest-preset`, `@testing-library/react-native` 14 (with `test-renderer`
+  1.3, matching React 19.3) and Jest 30 are dev dependencies. RNTL 14's `render`, `fireEvent`, `act` and `unmount` are async:
+  samples `await` them. **Verify for real:**
   `node scripts/check-rn.mjs sample.jsx` runs React Native's real JavaScript (components, FlatList, VirtualizedList,
   Animated, PanResponder, AppState, Keyboard, Platform, the renderer) under Jest with React Native's official test setup;
   the native side (views on screen, native modules, the UI thread) is its mocks. There is no phone, no frame timing and no
@@ -532,8 +533,8 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   `// @platform: android` runs it as Android (default iOS). Output: `console.log` lines as they are, `warn · ` / `error · `
   for console.warn/error (first line), and a failure as `error · <message>`. Third-party libraries (React Navigation,
   Reanimated, Gesture Handler, AsyncStorage, Keychain, OTA services) are not installed: model them in the sample in a few
-  lines and say so. The real Hermes compiler is `node_modules/react-native/sdks/hermesc/win64-bin/hermesc.exe` (compile only,
-  no Hermes VM). `node scripts/check-rn-lesson.mjs src/lessons/rn/<slug>` re-runs the lesson's `code` and quizzes. Run three
+  lines and say so. The real Hermes compiler is the `hermes-compiler` package (`node_modules/hermes-compiler/hermesc/win64-bin/hermesc.exe`,
+  compile only, no Hermes VM). `node scripts/check-rn-lesson.mjs src/lessons/rn/<slug>` re-runs the lesson's `code` and quizzes. Run three
   times; only show output that holds.
 - `filename` is `<slug>.jsx` (quizzes `predict.jsx`); `outputTitle="react-native"`. At most ~52 characters per line and ~55
   lines (the driver lines at the bottom are part of the listing).

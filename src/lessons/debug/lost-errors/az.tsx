@@ -136,7 +136,7 @@ export function ArticleAz() {
             işlətməyə davam etdirir. Log et, sonra çıx və supervisor onu yenidən başlatsın.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə yalnız ilk frame-i və ya mesajı çap edir ki, çıxış sənin path-dən asılı olmasın. Node 20 ilə
+            Nümunə yalnız ilk frame-i və ya mesajı çap edir ki, çıxış sənin path-dən asılı olmasın. Node 26 ilə
             işlət.
           </Trap>
         </Traps>

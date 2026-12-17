@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../components/LessonPlayer'
 
 /**
- * Prints the same as a classic script, a strict script or an ES module (Node 20).
+ * Prints the same as a classic script, a strict script or an ES module (Node 26.15).
  * Which objects get collected was checked separately with node --expose-gc and a
  * FinalizationRegistry: draft, Bob and Bob's { seen } are collected; Ada and her { seen } are not.
  */

@@ -71,12 +71,12 @@ export const nodeLessons: LessonMeta[] = [
   {
     slug: 'esm-cjs-interop',
     title: 'ESM and CommonJS together',
-    summary: 'import of a .cjs file, ERR_REQUIRE_ESM, import() from CommonJS, no __dirname, and a package loaded twice.',
+    summary: 'require() of an ES module and ERR_REQUIRE_ASYNC_MODULE, import of a .cjs file, import.meta.dirname, and a package loaded twice.',
     track: 'node-foundations',
     topic: 'Modules',
     minutes: 10,
     tone: 'webapi',
-    az: { title: 'ESM və CommonJS birlikdə', summary: '.cjs faylının import-u, ERR_REQUIRE_ESM, CommonJS-dən import(), __dirname-in olmaması və iki dəfə yüklənən paket.', topic: 'Modullar' },
+    az: { title: 'ESM və CommonJS birlikdə', summary: 'ES module-un require()-ı və ERR_REQUIRE_ASYNC_MODULE, .cjs faylının import-u, import.meta.dirname və iki dəfə yüklənən paket.', topic: 'Modullar' },
     Component: lazy(() => import('./esm-cjs-interop')),
   },
   // The Node event loop

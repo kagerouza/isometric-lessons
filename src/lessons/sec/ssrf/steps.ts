@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20.11 (`node scripts/check-pg-lesson.mjs src/lessons/sec/ssrf`). Output copied verbatim; identical over
+ * Run with Node 26.15 (`node scripts/check-pg-lesson.mjs src/lessons/sec/ssrf`). Output copied verbatim; identical over
  * three runs. Everything runs on 127.0.0.1: the admin API and the app are two local http servers on random ports. The
  * names app.example and cdn.app.example go through a fake DNS table in the sample (203.0.113.7 is a documentation
  * address standing in for a public one), and the connection goes to the local port behind that name.

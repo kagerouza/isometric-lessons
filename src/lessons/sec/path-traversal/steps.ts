@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 (`node scripts/check-pg-lesson.mjs src/lessons/sec/path-traversal`). Output copied verbatim;
+ * Run with Node 26.15 (`node scripts/check-pg-lesson.mjs src/lessons/sec/path-traversal`). Output copied verbatim;
  * identical over repeated runs. Run on Windows, where execSync uses cmd.exe; a POSIX sh treats && the same way.
  * The files live in a fresh temp folder that the sample deletes; the second command only echoes a marker.
  */

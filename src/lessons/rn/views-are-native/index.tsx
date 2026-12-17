@@ -82,7 +82,7 @@ export default function ViewsAreNativeLesson() {
                 error.
               </Trap>
               <Trap title="What the console shows">
-                StyleSheet and the renderer are React Native 0.80’s real JavaScript; the native views are test mocks, so
+                StyleSheet and the renderer are React Native 0.89’s real JavaScript; the native views are test mocks, so
                 the output shows the props each view receives. Inheritance between nested Text and all layout (Yoga)
                 happen in native code, which Jest doesn’t have, so there are no sizes or colours on screen to print.
               </Trap>

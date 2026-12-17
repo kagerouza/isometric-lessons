@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/review-rn-screen`).
+ * Run with React Native 0.89's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/review-rn-screen`).
  * FlatList, Pressable, the effects and the renderer are real; AsyncStorage (a plain object standing in for its file)
  * and the OS's AppState events are modelled, and the stack is modelled by leaving Orders mounted. Output identical over
  * three runs.
@@ -55,20 +55,21 @@ AppState.addEventListener.mockImplementation(
   })
 
 jest.useFakeTimers()
-render(<Orders token="tok_ana_7f3" />)
+await render(<Orders token="tok_ana_7f3" />)
 rows = 0
-fireEvent.press(screen.getByText('sort: new'))
+await fireEvent.press(screen.getByText('sort: new'))
 console.log('rows rendered by a sort tap:', rows)
 // Details pushed on top: Orders stays mounted.
 requests = 0
-act(() => jest.advanceTimersByTime(60000))
+await act(() => jest.advanceTimersByTime(60000))
 console.log('requests, 60 s covered:', requests)
 // Two more visits, then back from another app.
-screen.unmount()
-render(<Orders token="tok_ana_7f3" />).unmount()
-render(<Orders token="tok_ana_7f3" />)
+await screen.unmount()
+await render(<Orders token="tok_ana_7f3" />)
+await screen.unmount()
+await render(<Orders token="tok_ana_7f3" />)
 requests = 0
-act(() => live.forEach((f) => f('active')))
+await act(() => live.forEach((f) => f('active')))
 console.log('requests on one return:', requests)
 console.log('on disk:', JSON.stringify(disk))`
 
@@ -167,7 +168,7 @@ export const steps: Step[] = [
     title: 'Three requests for one return',
     caption:
       'The AppState subscription is never removed. After three visits, three listeners are alive, two from screens that are gone, and one return to the app sends three requests.',
-    line: 64,
+    line: 65,
     left: screen('ok', 'ok', 'lost', 'held'),
     mid: [rowsEv('off'), pollEv('off'), subEv('lost')],
     right: [fixRows, fixPoll],
@@ -187,7 +188,7 @@ export const steps: Step[] = [
     title: 'The token in a plain file',
     caption:
       'The session token went into AsyncStorage, which is an unencrypted file in the app’s folder. Anyone with a backup of the phone can read it.',
-    line: 65,
+    line: 66,
     left: screen('ok', 'ok', 'ok', 'lost'),
     mid: [rowsEv('off'), pollEv('off'), subEv('off'), storeEv('lost')],
     right: [fixRows, fixPoll, fixSub],

@@ -125,7 +125,7 @@ export function ArticleAz() {
         <Traps>
           <Trap title="Çağırışı bükmək tail mövqeyini pozur">
             <Code>{"T['length'] extends N ? T : [0, ...Build<N, [...T, 0]>]"}</Code> demək olar eyni görünür, amma
-            recursive çağırış tuple-ın içindədir. TypeScript 5.8-də bu versiya 45 səviyyəni keçir, 50-də TS2589 ilə
+            recursive çağırış tuple-ın içindədir. TypeScript 6.0-da bu versiya 45 səviyyəni keçir, 50-də TS2589 ilə
             uğursuz olur. Recursive çağırışı bütöv branch kimi saxla, nəticəni isə accumulator parametrində daşı.
           </Trap>
           <Trap title="DeepReadonly array-ləri və funksiyaları da dondurur">

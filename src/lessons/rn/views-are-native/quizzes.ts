@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -10,7 +10,7 @@ import { Text, View } from 'react-native'
 import { render, screen } from
   '@testing-library/react-native'
 
-render(
+await render(
   <View
     testID="root"
     style={{ fontFamily: 'Inter' }}

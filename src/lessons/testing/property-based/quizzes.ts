@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-pg.mjs (Node 20's node:test with
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-pg.mjs (Node 26's node:test with
  * scripts/test-reporter.mjs), three times with identical output; answers are stdout, lines joined with " · ".
  */
 export const quizzes = [
@@ -90,6 +90,6 @@ test('parts add up to the bill', () => {
   }
 })`,
     answer:
-      '✔ one part per person · ✔ no part is negative · ✖ parts add up to the bill → split(1, 2) · pass 2 · fail 1',
+      '✔ one part per person · ✔ no part is negative · ✖ parts add up to the bill → split(1, 2) 0 !== 1 · pass 2 · fail 1',
   },
 ]

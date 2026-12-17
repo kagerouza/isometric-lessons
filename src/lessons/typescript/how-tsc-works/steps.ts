@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Verified with TypeScript 5.8.3. Types and errors: scripts/check-ts.mjs (strict, --run for the
+ * Verified with TypeScript 6.0.3. Types and errors: scripts/check-ts.mjs (strict, --run for the
  * run · line; `// @erasableSyntaxOnly: true` for the last step). scan · / parse · / bind · lines come
  * from the TypeScript API (ts.createScanner, ts.createSourceFile, the checker's symbols and their
  * SymbolFlags). js · lines are copied from ts.transpileModule's output (target ES2022).

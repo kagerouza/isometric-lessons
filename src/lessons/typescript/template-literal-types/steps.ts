@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with scripts/check-ts.mjs (TypeScript 5.8, strict). The panel shows what tsc reports.
+// Verified with scripts/check-ts.mjs (TypeScript 6.0, strict). The panel shows what tsc reports.
 // Type aliases can't be hovered by the script, so each result was read from a
 // `declare const v: Alias` query and is printed here as `Alias = …`.
 export const code = `type Key = 'click' | 'focus';

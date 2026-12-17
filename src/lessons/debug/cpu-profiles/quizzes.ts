@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with real Node 20 (scripts/check-web.mjs); answers are stdout,
+ * Quiz code and answers: language-neutral. Each was run with real Node 26.15 (scripts/check-web.mjs); answers are stdout,
  * lines joined with " · ".
  */
 export const quizzes = [
@@ -53,7 +53,7 @@ main()`,
   },
   {
     code: `// Self-time shares from a profile of handle().
-const self = { byName: 0.5, escape: 0.2 }
+const self = { byName: 0.6, escape: 0.2 }
 
 // Best case if one function gets 2× faster:
 function speedup(fn) {
@@ -62,6 +62,6 @@ function speedup(fn) {
 }
 console.log('the PR (escape):', speedup('escape'))
 console.log('byName instead:', speedup('byName'))`,
-    answer: 'the PR (escape): 11% · byName instead: 33%',
+    answer: 'the PR (escape): 11% · byName instead: 43%',
   },
 ]

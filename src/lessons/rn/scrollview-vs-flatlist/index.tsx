@@ -95,11 +95,11 @@ export default function ScrollviewVsFlatlistLesson() {
               </Trap>
               <Trap title="onEndReached before any scroll">
                 If the first page is shorter than the screen plus the threshold, the list is already “at the end” and
-                asks for page 2 on mount (quiz 3). With no <Code>onEndReachedThreshold</Code> at all, 0.80 only fires
+                asks for page 2 on mount (quiz 3). With no <Code>onEndReachedThreshold</Code> at all, 0.89 only fires
                 within 2 px of the end, even though the docs give 2 screens as the default.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs React Native 0.80’s real ScrollView, FlatList and VirtualizedList under Jest with React
+                The sample runs React Native 0.89’s real ScrollView, FlatList and VirtualizedList under Jest with React
                 Native’s test setup. There is no phone: the layout and scroll events native would send are sent by the
                 test, and fake timers run FlatList’s batches. The counts are real; there are no frame times. Keeping the
                 rows FlatList does render from re-rendering is the next lesson,{' '}

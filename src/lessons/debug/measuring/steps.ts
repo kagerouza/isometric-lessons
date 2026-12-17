@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node measuring.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/measuring`).
+ * Run with real Node 26.15 (`node measuring.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/measuring`).
  * The sample prints verdicts, not milliseconds, so the output is the same on every machine. Behind them, on Node
  * 20.11 (13 runs, some with four copies running at once): first call 413–731× a warm call, first run 2.7–3.4× the
  * fastest warm run, a/b 0.95–1.07. An earlier version that built strings inside the timed loop showed whichever

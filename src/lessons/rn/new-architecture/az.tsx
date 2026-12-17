@@ -47,7 +47,7 @@ export const steps: StepCopy = [
   {
     title: 'Nə dəyişdi',
     caption:
-      'Eyni native kod, keçməyin iki yolu. Bridge hər çağırışda serialise, queue və gözləmə tələb edirdi; JSI bir funksiya çağırışıdır. React Native 0.80 default olaraq New Architecture işlədir.',
+      'Eyni native kod, keçməyin iki yolu. Bridge hər çağırışda serialise, queue və gözləmə tələb edirdi; JSI bir funksiya çağırışıdır. React Native 0.89 default olaraq New Architecture işlədir.',
   },
 ]
 
@@ -110,7 +110,7 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Console nə göstərir">
             Bridge və JSI nümunədə modelləşdirilib: Jest altında native tərəf, C++ və keçiləcək thread yoxdur.{' '}
-            <Code>TurboModuleRegistry</Code> və <Code>NativeModules</Code> React Native 0.80-in real JavaScript-idir,
+            <Code>TurboModuleRegistry</Code> və <Code>NativeModules</Code> React Native 0.89-un real JavaScript-idir,
             test setup-ı ilə; o, bir neçə mock modul qeydə alır, quiz-lərdəkiləri isə yox.
           </Trap>
         </Traps>

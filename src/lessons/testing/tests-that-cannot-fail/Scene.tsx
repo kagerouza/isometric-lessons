@@ -8,7 +8,7 @@ import type { Piece, Result, Step } from './steps'
  *
  *   code     x 0.3..3.5   y 5.4..8.4   its two bugs as plates, the one this test is about lit
  *   test     x 4.1..7.7   y 2.8..7.0   the test's pieces, back to front, coloured by what happened to them
- *   runner   x 8.1..11.7  y 0.2..4.6   one plate per test (✔ on broken code is coral), the warning at the front
+ *   runner   x 8.1..11.7  y 0.2..4.6   one plate per test (✔ on broken code is coral), the late error at the front
  */
 const COLS = 12
 const ROWS = 9
@@ -42,7 +42,7 @@ export function Scene({ step }: { step: Step }) {
       role="img"
       aria-label={`${test ? `Test: ${test}. ` : ''}${pieces.map((p) => `${p.label} (${p.kind})`).join(', ')}${
         pieces.length ? '. ' : ''
-      }Report: ${results.map((r) => `${r.label} ${r.state === 'false' ? 'passed on broken code' : r.state === 'caught' ? 'caught the bug' : 'not run'}`).join(', ')}${warning ? '; one warning' : ''}.`}
+      }Report: ${results.map((r) => `${r.label} ${r.state === 'false' ? 'passed on broken code' : r.state === 'caught' ? 'caught the bug' : 'not run'}`).join(', ')}${warning ? '; one late error' : ''}.`}
     >
       <IsoGrid cols={COLS} rows={ROWS} />
       <IsoPad x={CODE.x} y={CODE.y} w={3.2} d={3} tone="webapi" label="total()" active={!!bug} />

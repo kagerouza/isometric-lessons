@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, verified with scripts/check-ts.mjs --run (TypeScript 5.8, strict). */
+/** Quiz code and answers: language-neutral, verified with scripts/check-ts.mjs --run (TypeScript 6.0, strict). */
 export const quizzes = [
   {
     code: `const v: unknown = JSON.parse('{"age":41}');

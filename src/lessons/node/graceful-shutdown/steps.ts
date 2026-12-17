@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with Node 20.11 on Windows (`node graceful-shutdown.js`, several runs, same order, exit status 0).
+// Verified with Node 26.15 on Windows (`node graceful-shutdown.js`, several runs, same order, exit status 0).
 // The sample emits SIGTERM itself: process.kill(process.pid, 'SIGTERM') on Windows ends the process
 // at once without running handlers, so the demo calls the same listener through process.emit.
 export const code = `const http = require('http');

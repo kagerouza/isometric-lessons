@@ -128,7 +128,7 @@ export function ArticleAz() {
             .
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də <Code>node:test</Code> və təzə PostgreSQL 18 database ilə, vaxtsız ✔ / ✖ sətirləri çap
+            Nümunə Node 26-da <Code>node:test</Code> və təzə PostgreSQL 18 database ilə, vaxtsız ✔ / ✖ sətirləri çap
             edən kiçik reporter vasitəsilə işləyir.
           </Trap>
         </Traps>

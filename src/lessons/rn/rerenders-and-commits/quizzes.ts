@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -30,10 +30,10 @@ function Screen() {
     </Theme.Provider>
   )
 }
-render(<Screen />)
+await render(<Screen />)
 renders = 0
 const input = screen.getByDisplayValue('')
-fireEvent.changeText(input, 'a')
+await fireEvent.changeText(input, 'a')
 console.log('Row renders after typing:', renders)`,
     answer: 'Row renders after typing: 1',
   },
@@ -53,11 +53,11 @@ function Counter() {
     </Pressable>
   )
 }
-render(<Counter />)
+await render(<Counter />)
 renders = 0
 const button = screen.getByText('0')
-fireEvent.press(button)
-fireEvent.press(button)
+await fireEvent.press(button)
+await fireEvent.press(button)
 console.log('renders:', renders)`,
     answer: 'renders: 0',
   },
@@ -82,9 +82,9 @@ function Screen() {
     </Pressable>
   )
 }
-render(<Screen />)
+await render(<Screen />)
 renders = 0
-fireEvent.press(screen.getByText('tap'))
+await fireEvent.press(screen.getByText('tap'))
 console.log('Badge renders:', renders)`,
     answer: 'Badge renders: 1',
   },

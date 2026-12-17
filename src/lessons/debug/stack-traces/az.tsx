@@ -127,7 +127,7 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Console nə göstərir">
             Nümunə hər frame-i <Code>at fn · line N</Code> şəklinə qısaldır və <Code>node:internal</Code> frame-lərini
-            gizlədir ki, çıxış sənin path-dən asılı olmasın. Real trace fayl path-ini və sütunu da yazır. Node 20 ilə
+            gizlədir ki, çıxış sənin path-dən asılı olmasın. Real trace fayl path-ini və sütunu da yazır. Node 26 ilə
             işlət.
           </Trap>
         </Traps>

@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with scripts/check-ts.mjs (TypeScript 5.8, strict). Each panel line is the type tsc
+// Verified with scripts/check-ts.mjs (TypeScript 6.0, strict). Each panel line is the type tsc
 // computes for the alias application on that line (a ^? query on the type reference).
 export const code = `type IsString<T> = T extends string ? true : false;
 

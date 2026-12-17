@@ -82,7 +82,7 @@ export default function MinimalReproLesson() {
               </Trap>
               <Trap title="What the console shows">
                 The sample’s shrink() is a simple version of delta debugging. Property-testing tools such as
-                fast-check shrink failing inputs the same way. Run it with Node 20.
+                fast-check shrink failing inputs the same way. Run it with Node 26.
               </Trap>
             </Traps>
           </Section>

@@ -132,10 +132,11 @@ export function ArticleAz() {
             işləyirdi, onların tick və promise-ləri isə hər ikisindən sonra. Node 11-dən bəri onlar hər callback-dən
             sonra boşalır, brauzerlərdəki kimi. Köhnə blog yazıları hələ də köhnə ardıcıllığı göstərir.
           </Trap>
-          <Trap title="ES module-da promise-lər birinci gedir">
-            <Code>.mjs</Code> faylı V8-in öz microtask emalının içində icra olunur. Onun gövdəsi bitəndə V8 Node
-            nextTick queue-suna çatmamış promise-ləri boşaltmağa davam edir, ona görə <Code>then</Code>{' '}
-            <Code>tick</Code>-dən əvvəl çap olunur. Üçüncü quiz bunu göstərir.
+          <Trap title="Top-level await-dən sonra promise-lər birinci gedir">
+            Top-level <Code>await</Code> işlədən (və ya onu işlədən module-u import edən) ES module V8-in öz microtask
+            emalının içində davam edir. Onun gövdəsi bitəndə V8 Node nextTick queue-suna çatmamış promise-ləri boşaltmağa
+            davam edir, ona görə <Code>then</Code> <Code>tick</Code>-dən əvvəl çap olunur. <Code>await</Code> olmadan Node 26
+            module-u CommonJS faylı kimi işlədir: əvvəl <Code>tick</Code>. Üçüncü quiz bunu göstərir.
           </Trap>
         </Traps>
       </Section>
@@ -155,11 +156,11 @@ export function ArticleAz() {
             explanation="F sinxrondur. Əvvəl tick queue boşalır: A, o da B-ni (microtask) və C-ni (tick) qoyur; C eyni boşaltmada işləyir. Sonra V8 microtask-ları boşaldır: D (birinci qoyulub), sonra B. D E-ni qoyub, ona görə Node tick-lərə qayıdır: E."
           />
           <Quiz
-            question="Eyni üç sətir ES module-da (order.mjs): ardıcıllıq necədir?"
+            question="Eyni üç sətir ES module-da (order.mjs), top-level await-dən sonra: ardıcıllıq necədir?"
             code={quizzes[2].code}
             filename={quizzes[2].filename}
             answer={quizzes[2].answer}
-            explanation="Module gövdəsi V8-in microtask emalının bir hissəsi kimi işləyir. O bitəndə V8 öz queue-su ilə davam edir, ona görə then Node nextTick queue-nu boşaltmamış işləyir. CommonJS .js faylında eyni kod sync, tick, then çap edir."
+            explanation="await-dən sonra module gövdəsinin qalanı V8-in microtask emalının bir hissəsi kimi işləyir. O bitəndə V8 öz queue-su ilə davam edir, ona görə then Node nextTick queue-nu boşaltmamış işləyir. await sətri olmadan (və ya CommonJS .js faylında) eyni kod sync, tick, then çap edir."
           />
         </div>
       </Section>

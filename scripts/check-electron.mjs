@@ -106,12 +106,17 @@ child.on('close', () => {
   let text = stdout.replace(/\r\n/g, '\n')
   // Stack frames Electron prints under a handler's error depend on its build: keep the error line only.
   // Electron logs a handler's thrown error with util.inspect: keep its first line, drop the rest of the object.
+  // Electron 45 prints its security warnings (several lines each) even with ELECTRON_DISABLE_SECURITY_WARNINGS set: drop them.
   let inHandlerError = false
+  let inSecurityWarning = false
   text = text
     .split('\n')
     .filter((l) => {
-      if (/^(main|page|utility) · /.test(l)) inHandlerError = l.startsWith('main · Error occurred in handler')
-      else if (inHandlerError) return false
+      if (/^(main|page|utility) · /.test(l)) {
+        inHandlerError = l.startsWith('main · Error occurred in handler')
+        inSecurityWarning = /^page · Electron Security Warning/.test(l)
+        if (inSecurityWarning) return false
+      } else if (inHandlerError || inSecurityWarning) return false
       return !/^\s+at /.test(l)
     })
     .join('\n')

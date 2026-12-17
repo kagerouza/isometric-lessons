@@ -22,7 +22,7 @@ export const steps: StepCopy = [
   {
     title: 'Pack və onun index-i',
     caption:
-      'pack.pack object-ləri ard-arda saxlayır; pack.idx hər id-ni onun başladığı yerə bağlayır, ona görə axtarış sıralanmış cədvəldə axtarışdır. (Yeni git versiyaları .rev faylı da əlavə edir.)',
+      'pack.pack object-ləri ard-arda saxlayır; pack.idx hər id-ni onun başladığı yerə bağlayır, ona görə axtarış sıralanmış cədvəldə axtarışdır. pack.rev, yəni reverse index, mövqeni geri id-yə bağlayır.',
   },
   {
     title: 'Versiyalar delta kimi',
@@ -47,7 +47,7 @@ export const steps: StepCopy = [
   {
     title: 'Prune olundu',
     caption:
-      'gc --prune=now unreachable object-ləri adi iki həftəlik güzəşt müddəti olmadan silir. Commit həqiqətən yoxdur: cat-file onu tapa bilmir.',
+      'Adi gc onu cruft pack-ə köçürüb iki həftəlik güzəşt müddəti boyu saxlayardı. --prune=now gözləməni ötürür: commit həqiqətən yoxdur, cat-file onu tapa bilmir.',
   },
   {
     title: 'Doqquz object qaldı',
@@ -70,14 +70,15 @@ export function ArticleAz() {
       <Section title="Zehni model">
         <p>
           Yeni object-lər <Term>loose object</Term> kimi yazılır: hər biri bir sıxılmış fayl. Arabir <Code>git gc</Code>{' '}
-          onları <Term>pack</Term>-ə toplayır, orada oxşar object-lər bir-birinə görə delta kimi saxlanılır, və artıq
-          heç nəyin çatmadığı object-ləri silir. Açar söz "çatmaq"dır: branch-lar, tag-lər, HEAD, index, stash-lər və{' '}
-          <Term>reflog</Term> object-ləri yaşadır.
+          onları <Term>pack</Term>-ə toplayır, orada oxşar object-lər bir-birinə görə delta kimi saxlanılır. Artıq heç
+          nəyin çatmadığı object-lər ayrıca <Term>cruft pack</Term>-ə düşür və güzəşt müddətindən köhnələndə silinir.
+          Açar söz "çatmaq"dır: branch-lar, tag-lər, HEAD, index, stash-lər və <Term>reflog</Term> object-ləri yaşadır.
         </p>
         <KeyList>
           <KeyItem swatch="bg-macro" name="Pack">
-            <Code>.pack</Code> object-ləri saxlayır, <Code>.idx</Code> onları id ilə tapır. Clone və fetch pack ötürür,
-            ona görə onlar bütün snapshot-ların cəmindən xeyli kiçikdir.
+            <Code>.pack</Code> object-ləri saxlayır, <Code>.idx</Code> onları id ilə tapır, <Code>.rev</Code>{' '}
+            pack-dəki mövqeni geri id-yə bağlayır. Clone və fetch pack ötürür, ona görə onlar bütün snapshot-ların
+            cəmindən xeyli kiçikdir.
           </KeyItem>
           <KeyItem swatch="bg-stack" name="Delta-lar">
             snapshot-ların altındakı implementation detalı: commit yenə tam tree göstərir, git də object-i oxuyanda onu
@@ -88,7 +89,8 @@ export function ArticleAz() {
             gündən, qalanları 90 gündən sonra expire olur.
           </KeyItem>
           <KeyItem swatch="bg-neutral" name="Prune olunan">
-            güzəşt müddətindən (default iki həftə) köhnə unreachable object-ləri gc silir.
+            güzəşt müddətindən (default iki həftə) köhnə unreachable object-ləri gc silir. Daha gəncləri cruft pack-də
+            gözləyir; onun <Code>.mtimes</Code> faylı hər object-in yaşını yazır.
           </KeyItem>
         </KeyList>
       </Section>
@@ -97,7 +99,7 @@ export function ArticleAz() {
         <Rules
           items={[
             'Faylı yeni commit-də silmək repository-ni kiçiltmir. Tarixçədə hələ var, hər clone-da da.',
-            'Unreachable silinmiş demək deyil: gc reflog-un çatdığını və iki həftədən gənc hər şeyi saxlayır.',
+            'Unreachable silinmiş demək deyil: gc reflog-un çatdığını saxlayır, iki həftədən gənc hər şeyi isə cruft pack-ə yığır.',
             'gc --prune=now və ya reflog expire --expire=now-ı təmizlik vərdişi kimi işlətmə. Onlar itmiş işi bərpa edən təhlükəsizlik torunu yığışdırır.',
             'Böyük fayllar ilk commit-dən tarixçədən kənarda olmalıdır (Git LFS və ya artifact store), çünki sonra onları silmək tarixçəni yenidən yazmaq deməkdir.',
             'git count-objects -vH "bu repository nə qədər böyükdür və nə qədəri loose-dur?" sualına cavab verir.',
@@ -121,8 +123,8 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Terminal nə göstərir">
             Təzə qovluqda sabit ad və saatla real git. Saat keçmişə qurulub, ona görə checker gc-nin tarixə görə reflog
-            expire-ini söndürür; bu, yazıları indicə yazılmış repository-yə uyğundur. Pack adları <Code>pack.idx</Code>{' '}
-            və <Code>pack.pack</Code>-ə qədər kəsilib.
+            expire-ini söndürür; bu, yazıları indicə yazılmış repository-yə uyğundur. Git 2.56; pack adları{' '}
+            <Code>pack.idx</Code>, <Code>pack.pack</Code> və <Code>pack.rev</Code>-ə qədər kəsilib.
           </Trap>
         </Traps>
       </Section>
@@ -141,7 +143,7 @@ export function ArticleAz() {
             question="notes.txt üç dəfə add olundu, sonra commit olundu. git gc-dən sonra neçə object loose, neçəsi pack-dədir?"
             code={quizzes[1].code}
             answer={quizzes[1].answer}
-            explanation="Commit, onun tree-si və son blob pack olunub. İki qaralama git add ilə saxlanılıb, amma heç nə onlara çatmır, ona görə gc onları silmək əvəzinə iki həftəlik güzəşt müddəti üçün loose saxlayır."
+            explanation="Heç nə loose qalmır. Commit, onun tree-si və son blob əsas pack-ə düşür. İki qaralama git add ilə saxlanılıb, amma heç nə onlara çatmır, ona görə gc onları hələ silmir: ikinci, cruft pack-ə yazır, orada iki həftəlik güzəşt müddətini gözləyirlər. 3 + 2 = 5 pack-də."
           />
           <Quiz
             filename="predict.sh"

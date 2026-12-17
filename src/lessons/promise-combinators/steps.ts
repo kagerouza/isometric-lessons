@@ -2,7 +2,7 @@ import type { BaseStep } from '../../components/LessonPlayer'
 
 /**
  * Promise.all and friends, written by hand. wait() settles on real timers with fixed delays (10, 20, 30 ms), so the
- * settle order is fixed; the output below was identical over three runs in Node 20.
+ * settle order is fixed; the output below was identical over three runs in Node 26.15.
  */
 
 export const code = `const wait = (ms, v, bad) => new Promise((ok, no) =>

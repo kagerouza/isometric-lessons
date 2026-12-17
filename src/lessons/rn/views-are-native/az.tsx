@@ -110,7 +110,7 @@ export function ArticleAz() {
             component” ilə düşür. Burada işlədilən Jest mock-ları bunu yoxlamır, ona görə nümunə xətanı göstərə bilmir.
           </Trap>
           <Trap title="Console nə göstərir">
-            StyleSheet və renderer React Native 0.80-in real JavaScript-idir; native view-lar test mock-larıdır, ona
+            StyleSheet və renderer React Native 0.89-un real JavaScript-idir; native view-lar test mock-larıdır, ona
             görə çıxış hər view-un aldığı props-u göstərir. İç-içə Text arasında miras və bütün layout (Yoga) native
             kodda baş verir, Jest-də isə o yoxdur, ona görə çap ediləcək ölçü və ya ekrandakı rəng yoxdur.
           </Trap>

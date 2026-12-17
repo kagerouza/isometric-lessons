@@ -127,7 +127,7 @@ export function ArticleAz() {
             Linux və macOS-da <Code>kill()</Code> SIGTERM göndərir və child təmizlik üçün onu{' '}
             <Code>process.on('SIGTERM')</Code> ilə tuta bilər. Windows-da SIGTERM, SIGINT və ya SIGKILL ilə{' '}
             <Code>kill()</Code> child-ı birbaşa bitirir və heç bir handler işləmir, amma <Code>'exit'</Code> yenə də{' '}
-            <Code>null</Code> və göndərdiyin signal-ın adını qaytarır (Node 20 ilə yoxlanılıb). Windows-un emulyasiya edə
+            <Code>null</Code> və göndərdiyin signal-ın adını qaytarır (Node 26.15 ilə yoxlanılıb). Windows-un emulyasiya edə
             bilmədiyi signal-lar, məsələn SIGUSR1, <Code>ERR_UNKNOWN_SIGNAL</Code> throw edir.
           </Trap>
           <Trap title="exec və istifadəçi input-u">

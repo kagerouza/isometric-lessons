@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node classic-leaks.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/classic-leaks`).
+ * Run with real Node 26.15 (`node classic-leaks.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/classic-leaks`).
  * Output copied verbatim; identical over three runs. gc() comes from v8.setFlagsFromString('--expose-gc') plus
  * vm.runInNewContext('gc'), so no command-line flag is needed. A WeakRef keeps its target alive until the current
  * job ends, which is why check() awaits a task before calling gc().

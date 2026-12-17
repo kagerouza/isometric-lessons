@@ -2,7 +2,7 @@ import type { BaseStep } from '../../../components/LessonPlayer'
 
 /**
  * CommonJS from the inside. The listing shows four files; each `// name.js` section was saved as
- * its own file in one folder and run with `node commonjs.js` (Node 20.11). Output copied verbatim.
+ * its own file in one folder and run with `node commonjs.js` (Node 26.15). Output copied verbatim.
  */
 export const code = `// commonjs.js
 console.log('wrapper args:', arguments.length);

@@ -84,7 +84,7 @@ export default function StackTracesLesson() {
               <Trap title="What the console shows">
                 The sample trims each frame to <Code>at fn · line N</Code> and hides <Code>node:internal</Code> frames
                 so the output does not depend on your path. A real trace also prints the file path and column. Run
-                with Node 20.
+                with Node 26.
               </Trap>
             </Traps>
           </Section>

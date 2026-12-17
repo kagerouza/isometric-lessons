@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/ota-updates`).
+ * Run with React Native 0.89's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/ota-updates`).
  * TurboModuleRegistry and its error are React Native's own; a binary's native modules are modelled by adding them to the
  * test setup's NativeModules, and the OTA service (EAS Update, CodePush…) is modelled in a few lines. Output identical
  * over three runs.

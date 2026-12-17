@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with scripts/check-ts.mjs (TypeScript 5.8). The same file was checked once per step with
+// Verified with scripts/check-ts.mjs (TypeScript 6.0). The same file was checked once per step with
 // header flags: `// @strict: false`, then each flag below switched on in turn, then `// @strict: true`,
 // then the two flags beyond strict. The panel shows that run's diagnostics and ^? types.
 export const code = `function shout(msg) {

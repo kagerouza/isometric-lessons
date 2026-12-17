@@ -80,7 +80,7 @@ const OUT = [
   "page · true",
   "page · true",
   "page · Uint8Array",
-  "main · Error occurred in handler for 'watch': Error: An object could not be cloned.",
+  "main · Error occurred in handler for 'watch': [Error: An object could not be cloned.]",
   "page · Error invoking remote method 'watch': Error: An object could not be cloned.",
   "main · Error occurred in handler for 'buy': RangeError: stock is 0",
   "page · Error Error invoking remote method 'buy': RangeError: stock is 0",

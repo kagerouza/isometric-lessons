@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node heap-snapshots.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/heap-snapshots`).
+ * Run with real Node 26.15 (`node heap-snapshots.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/heap-snapshots`).
  * Output copied verbatim; identical over three runs. The sample hard-codes the Node 20 snapshot layout it reads:
  * edge_count is node field 4, node type 3 is "object", edge type 1 is "element" (an index), and edge types 5 and 6
  * are "shortcut" and "weak". The snapshot file is written to the current folder and deleted straight away.

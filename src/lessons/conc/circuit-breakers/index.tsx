@@ -80,7 +80,7 @@ export default function CircuitBreakersLesson() {
               </Trap>
               <Trap title="What the console shows">
                 Everything is simulated: <Code>now</Code> is a fake clock the loop advances by 10 seconds, and{' '}
-                <Code>charge()</Code> is a fake API that fails until t = 60. Runs with Node 20 and prints the same
+                <Code>charge()</Code> is a fake API that fails until t = 60. Runs with Node 26.15 and prints the same
                 output every time.
               </Trap>
             </Traps>

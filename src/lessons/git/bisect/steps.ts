@@ -81,7 +81,7 @@ const OUT = [
   'Bisecting: 0 revisions left to test after this (roughly 0 steps)',
   '[7a36943] c5',
   "running 'sh' 'test.sh'",
-  '80ff642 is the first bad commit',
+  "80ff642 is the first 'bad' commit",
   '$ git bisect reset',
   'Previous HEAD position was 7a36943 c5',
   "Switched to branch 'main'",

@@ -125,7 +125,7 @@ export function ArticleAz() {
             qəbul etdiyin uzunluğu məhdudlaşdır.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də yalnız <Code>node:crypto</Code> ilə işləyir. Salt-lar və key-lər hər işə salmada random-dur
+            Nümunə Node 26-da yalnız <Code>node:crypto</Code> ilə işləyir. Salt-lar və key-lər hər işə salmada random-dur
             və çap olunmur; scrypt vaxtı qruplaşdırılmış göstərilir (10 ms-dən çox; noutbukda təxminən 30–60 ms).
           </Trap>
         </Traps>

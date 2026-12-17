@@ -1,27 +1,32 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /**
- * ESM and CommonJS together. The listing shows six files; each column-0 `// path` section was saved
+ * ESM and CommonJS together. The listing shows seven files; each column-0 `// path` section was saved
  * as its own file in a fresh temporary folder (no package.json "type" above it) and the first one run
- * with `node esm-cjs-interop.js` (Node 20.11.0). Three runs, same output every time; copied verbatim.
+ * with `node esm-cjs-interop.js` (Node 26.15.0). Three runs, same output every time; copied verbatim.
  */
 export const code = `// esm-cjs-interop.js
-try { require('./app.mjs'); }
-catch (e) { console.log('require:', e.code); }
+const app = require('./app.mjs');
+console.log('require:', app.hello);
+try { require('./tla.mjs'); }
+catch (e) { console.log('tla:', e.code); }
 
-import('./app.mjs').then(async (app) => {
-  console.log('import():', app.hello);
-  const a = require('dual');
-  const b = await import('dual');
+const a = require('dual');
+import('dual').then((b) => {
   console.log('counts:', a.inc(), b.inc());
 });
 
 // app.mjs
 import old, * as ns from './old.cjs';
 console.log(Object.keys(ns), old);
+console.log(ns['module.exports'] === old);
 console.log(typeof __dirname);
 console.log(typeof import.meta.dirname);
 export const hello = 'from ESM';
+
+// tla.mjs
+console.log('tla.mjs runs');
+await null;
 
 // old.cjs
 exports.hits = 1;
@@ -38,7 +43,7 @@ let n = 0; exports.inc = () => ++n;
 let n = 0; export const inc = () => ++n;`
 
 export type World = 'cjs' | 'esm'
-export type ModId = 'main' | 'old' | 'r' | 'app' | 'i'
+export type ModId = 'main' | 'old' | 'r' | 'app' | 'tla' | 'i'
 
 /** run: executing now · loaded: in the cache / module map · done: finished, handed out · bad: refused or the hazard */
 export type ModState = 'run' | 'loaded' | 'done' | 'bad'
@@ -60,14 +65,15 @@ export interface Step extends BaseStep {
 }
 
 /** Which loader owns each module: require.cache on the left, the ES module map on the right. */
-export const WORLD: Record<ModId, World> = { main: 'cjs', old: 'cjs', r: 'cjs', app: 'esm', i: 'esm' }
+export const WORLD: Record<ModId, World> = { main: 'cjs', old: 'cjs', r: 'cjs', app: 'esm', tla: 'esm', i: 'esm' }
 
-const O1 = 'require: ERR_REQUIRE_ESM'
-const O2 = "[ 'default', 'hits' ] { hits: 1, late: 2 }"
+const O1 = "[ 'default', 'hits', 'module.exports' ] { hits: 1, late: 2 }"
+const O2 = 'true'
 const O3 = 'undefined'
 const O4 = 'string'
-const O5 = 'import(): from ESM'
-const O6 = 'counts: 1 1'
+const O5 = 'require: from ESM'
+const O6 = 'tla: ERR_REQUIRE_ASYNC_MODULE'
+const O7 = 'counts: 1 1'
 
 const m = (id: ModId, label: string, state: ModState): Mod => ({ id, label, state })
 
@@ -82,73 +88,82 @@ export const steps: Step[] = [
     out: [],
   },
   {
-    title: 'require() of ESM: refused',
+    title: 'require() of ESM: allowed',
     caption:
-      'require is synchronous, and an ES module may wait on top-level await. So Node 20 refuses before running a line of app.mjs: ERR_REQUIRE_ESM. Node 22.12 and later can require an ES module that has no top-level await.',
+      'require is synchronous, and Node 26 can still hand it an ES module: the ES loader parses app.mjs, loads its imports and runs the whole graph before require returns. Nothing in that graph may wait on top-level await.',
     line: 2,
-    mods: [m('main', 'main .js', 'run')],
-    bridge: { label: 'require(.mjs)', tone: 'webapi' },
-    arrow: { from: 'main', to: 'bridge' },
-    ring: 'bridge',
-    out: [O1],
-  },
-  {
-    title: 'import() works from CommonJS',
-    caption:
-      'Dynamic import() is allowed in any CommonJS file. It returns a promise, so the ES loader can take its time: parse app.mjs, find its imports, load them, then run it.',
-    line: 5,
-    mods: [m('main', 'main .js', 'done'), m('app', 'app.mjs', 'loaded')],
-    bridge: { label: 'import()', tone: 'stack' },
+    mods: [m('main', 'main .js', 'run'), m('app', 'app.mjs', 'loaded')],
+    bridge: { label: 'require(.mjs)', tone: 'stack' },
     arrow: { from: 'main', to: 'app' },
-    out: [O1],
+    out: [],
   },
   {
     title: 'ESM imports a .cjs file',
     caption:
-      "old.cjs runs as CommonJS, in require.cache. To offer named exports, Node scans its source text without running it. It finds exports.hits; it cannot see what Object.assign adds.",
+      'old.cjs runs as CommonJS, in require.cache. To offer named exports, Node scans its source text without running it. It finds exports.hits; it cannot see what Object.assign adds.',
     line: 13,
-    mods: [m('main', 'main .js', 'done'), m('old', 'old.cjs', 'run'), m('app', 'app.mjs', 'loaded')],
+    mods: [m('main', 'main .js', 'run'), m('old', 'old.cjs', 'run'), m('app', 'app.mjs', 'loaded')],
     bridge: { label: 'import cjs', tone: 'stack' },
     arrow: { from: 'app', to: 'old' },
-    out: [O1],
+    out: [],
   },
   {
     title: 'default is module.exports',
     caption:
-      "The namespace has default, which is the whole module.exports object, and hits, the one name the scan found. late is real, but only reachable through the default import.",
+      "The namespace has default, the whole module.exports object; hits, the one name the scan found; and a third name, 'module.exports'. late is real, but only reachable through the default import.",
     line: 14,
-    mods: [m('main', 'main .js', 'done'), m('old', 'old.cjs', 'done'), m('app', 'app.mjs', 'run')],
+    mods: [m('main', 'main .js', 'run'), m('old', 'old.cjs', 'done'), m('app', 'app.mjs', 'run')],
     bridge: { label: 'import cjs', tone: 'micro' },
     arrow: { from: 'old', to: 'app' },
+    out: [O1],
+  },
+  {
+    title: "The 'module.exports' name",
+    caption:
+      "'module.exports' is not an identifier, so you reach it with a string key: ns['module.exports']. It is the same object as default: true. Every CommonJS file imported here gets it, next to default.",
+    line: 15,
+    mods: [m('main', 'main .js', 'run'), m('old', 'old.cjs', 'done'), m('app', 'app.mjs', 'run')],
+    bridge: null,
     out: [O1, O2],
   },
   {
     title: 'No __dirname in ESM',
     caption:
       'An ES module is not wrapped in a function, so require, module, exports, __filename and __dirname are not there. typeof just says undefined instead of throwing.',
-    line: 15,
-    mods: [m('main', 'main .js', 'done'), m('old', 'old.cjs', 'done'), m('app', 'app.mjs', 'run')],
+    line: 16,
+    mods: [m('main', 'main .js', 'run'), m('old', 'old.cjs', 'done'), m('app', 'app.mjs', 'run')],
     bridge: null,
     out: [O1, O2, O3],
   },
   {
     title: 'import.meta.dirname',
     caption:
-      'ESM keeps per-module facts on import.meta. import.meta.url always exists; import.meta.dirname and .filename arrived in Node 20.11 and 21.2. Older code uses fileURLToPath(import.meta.url).',
-    line: 16,
-    mods: [m('main', 'main .js', 'done'), m('old', 'old.cjs', 'done'), m('app', 'app.mjs', 'run')],
+      'ESM keeps per-module facts on import.meta: url is a file:// URL, dirname and filename are plain paths. If you need require itself, createRequire(import.meta.url) makes one.',
+    line: 17,
+    mods: [m('main', 'main .js', 'run'), m('old', 'old.cjs', 'done'), m('app', 'app.mjs', 'run')],
     bridge: null,
     out: [O1, O2, O3, O4],
   },
   {
-    title: 'The promise resolves',
+    title: 'require() returns the namespace',
     caption:
-      "app.mjs finished, so import() resolves with its namespace object. Back in the CommonJS callback, app.hello is the exported string.",
-    line: 6,
+      'app.mjs finished, so require returns its namespace object at once, no promise. app.hello is the exported string. Everything app.mjs printed came first, because it ran inside the require call.',
+    line: 3,
     mods: [m('main', 'main .js', 'run'), m('old', 'old.cjs', 'done'), m('app', 'app.mjs', 'done')],
-    bridge: { label: 'import()', tone: 'micro' },
+    bridge: { label: 'require(.mjs)', tone: 'micro' },
     arrow: { from: 'app', to: 'main' },
     out: [O1, O2, O3, O4, O5],
+  },
+  {
+    title: 'Top-level await: refused',
+    caption:
+      "tla.mjs waits on await, and require cannot wait. Node refuses before running a line of it, so 'tla.mjs runs' never prints: ERR_REQUIRE_ASYNC_MODULE. import() would load it fine.",
+    line: 4,
+    mods: [m('main', 'main .js', 'run'), m('old', 'old.cjs', 'done'), m('app', 'app.mjs', 'done'), m('tla', 'tla.mjs', 'bad')],
+    bridge: { label: 'require(.mjs)', tone: 'webapi' },
+    arrow: { from: 'main', to: 'bridge' },
+    ring: 'bridge',
+    out: [O1, O2, O3, O4, O5, O6],
   },
   {
     title: 'One package, two entry points',
@@ -164,7 +179,7 @@ export const steps: Step[] = [
     ],
     bridge: { label: 'exports map', tone: 'stack' },
     arrow: { from: 'main', to: 'i' },
-    out: [O1, O2, O3, O4, O5],
+    out: [O1, O2, O3, O4, O5, O6],
   },
   {
     title: 'The dual-package hazard',
@@ -180,6 +195,6 @@ export const steps: Step[] = [
     ],
     bridge: null,
     ring: 'dual',
-    out: [O1, O2, O3, O4, O5, O6],
+    out: [O1, O2, O3, O4, O5, O6, O7],
   },
 ]

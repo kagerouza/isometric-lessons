@@ -103,12 +103,12 @@ export function ArticleAz() {
 
       <Section title="Bilməli olduğun tələlər">
         <Traps>
-          <Trap title="Node 20-də mock.timers">
+          <Trap title="Node-un öz fake saatı">
             <Code>
               mock.timers.enable({'{'} apis: ['Date'], now: 0 {'}'})
             </Code>{' '}
-            Node 20.11-də işləyir, sonra <Code>mock.timers.tick(ms)</Code>. Orada hələ experimental-dır və
-            ExperimentalWarning çap edir, ona görə bu nümunə vaxtı inject edir. Jest və Vitest-də{' '}
+            və sonra <Code>mock.timers.tick(ms)</Code> <Code>node:test</Code>-də saatı saxtalaşdırır (Node 26-da warning-siz). Bu
+            nümunə isə vaxtı inject edir ki, saat görünən input olsun və istənilən runner-də işləsin. Jest və Vitest-də{' '}
             <Code>useFakeTimers()</Code> və <Code>setSystemTime()</Code> var; Sinon-da fake timer-lər var.
           </Trap>
           <Trap title="Timezone də input-dur">
@@ -121,7 +121,7 @@ export function ArticleAz() {
             keçir.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də <Code>node:test</Code> və vaxtsız ✔ / ✖ sətirləri çap edən kiçik reporter ilə işləyir.
+            Nümunə Node 26-da <Code>node:test</Code> və vaxtsız ✔ / ✖ sətirləri çap edən kiçik reporter ilə işləyir.
             Real clock test-i <Code>Date.now()</Code> oxuyur, amma nəticəsi nə vaxt işlədiyindən asılı deyil.
           </Trap>
         </Traps>

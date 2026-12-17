@@ -135,7 +135,7 @@ export function ArticleAz() {
           <Trap title="Nümunədə gc-ni məcbur etmək">
             Nümunə <Code>gc()</Code>-ni <Code>v8.setFlagsFromString(&apos;--expose-gc&apos;)</Code> və{' '}
             <Code>vm.runInNewContext(&apos;gc&apos;)</Code> ilə açır. Bunu test üçün istifadə et, production kodunda
-            heç vaxt. Node 20 ilə işlət.
+            heç vaxt. Node 26.15 ilə işlət.
           </Trap>
         </Traps>
       </Section>

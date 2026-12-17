@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /**
- * Readable streams as pure data. Verified with Node 20.11 (`node readable-streams.js`); the
+ * Readable streams as pure data. Verified with Node 26.15 (`node readable-streams.js`); the
  * output is the same on every run. An instrumented copy that also printed readableLength
  * confirmed the buffer contents in every step (it briefly holds 3 chunks: read() asks _read
  * for more before it removes the chunk it returns).

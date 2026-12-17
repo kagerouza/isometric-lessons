@@ -88,7 +88,7 @@ export default function FailurePathsLesson() {
                 throw, time out or return bad data, and test each one.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with node:test. The bank lives in memory, rebuilt for every test by bank().
+                The sample runs in Node 26 with node:test. The bank lives in memory, rebuilt for every test by bank().
               </Trap>
             </Traps>
           </Section>

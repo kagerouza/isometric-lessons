@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/app-state`).
+ * Run with React Native 0.89's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/app-state`).
  * The OS is played by the sample: React Native's test setup mocks AppState, so the sample keeps a set of live listeners
  * and sends 'change' events to them. A suspended app is modelled by moving the clock (jest.setSystemTime) without
  * running any timer. Output identical over three runs.
@@ -56,15 +56,15 @@ jest.useFakeTimers()
 const age = () => (Date.now() - loadedAt) / 1000
 for (const Screen of [Prices, FreshPrices]) {
   console.log('---', Screen.name)
-  render(<Screen />)
-  act(() => jest.advanceTimersByTime(10000))
-  send('background')
+  await render(<Screen />)
+  await act(() => jest.advanceTimersByTime(10000))
+  await send('background')
   away(600000)
-  send('active')
+  await send('active')
   console.log('data age on return:', age(), 's')
-  act(() => jest.advanceTimersByTime(19000))
+  await act(() => jest.advanceTimersByTime(19000))
   console.log('19 s later:', age(), 's')
-  screen.unmount()
+  await screen.unmount()
 }`
 
 /** One plate in the scene. */

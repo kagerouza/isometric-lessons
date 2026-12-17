@@ -136,7 +136,7 @@ export function ArticleAz() {
             ekranlardadır.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə React Native 0.80-in real JavaScript-ini (komponentlər, effect-lər və renderer) React Native-in test
+            Nümunə React Native 0.89-un real JavaScript-ini (komponentlər, effect-lər və renderer) React Native-in test
             setup-ı ilə Jest altında işlədir. React Navigation quraşdırılmadığı üçün stack navigator bir neçə sətirdə
             modelləşdirilib, timer-lər isə Jest-in fake timer-ləridir, ona görə bir dəqiqə dərhal keçir. Telefon yoxdur.
             Effect-lərin vaxtı{' '}

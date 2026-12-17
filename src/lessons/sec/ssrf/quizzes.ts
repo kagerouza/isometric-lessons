@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-pg.mjs (Node 20.11), three times with identical
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-pg.mjs (Node 26.15), three times with identical
  * output; answers are stdout, lines joined with " · ". Everything stays on 127.0.0.1 or inside the URL parser.
  */
 export const quizzes = [

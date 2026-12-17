@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with Node 20.11 (`node errors.js`, run several times, same order every time; shell exit status 1).
+// Verified with Node 26.15 (`node errors.js`, run several times, same order every time; shell exit status 1).
 export const code = `const fs = require('fs');
 
 process.on('unhandledRejection', (reason) => {

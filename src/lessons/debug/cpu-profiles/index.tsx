@@ -83,8 +83,9 @@ export default function CpuProfilesLesson() {
                 the Performance panel and read the bottom-up tab for self time.
               </Trap>
               <Trap title="What the console shows">
-                Shares are rounded to the nearest 10% so they read the same on every run. Raw values on one laptop:
-                sortRows 9% self / 60% total, byName 51%, render 2% / 23%, escape 22%, parse 12%. Run with Node 20.
+                Shares are rounded to the nearest 10% so they read the same on every run. Raw values over 15 runs
+                on one laptop: sortRows 9–12% self / 69–73% total, byName 57–62%, render 1–2% / 18–21%, escape
+                17–20%, parse 6–8%. Run with Node 26.
               </Trap>
             </Traps>
           </Section>
@@ -110,7 +111,7 @@ export default function CpuProfilesLesson() {
                 question="A PR makes escape twice as fast to speed up handle(). Would you approve it as the fix? How much faster does the whole request get?"
                 code={quizzes[2].code}
                 answer={quizzes[2].answer}
-                explanation="Speeding up a part only saves that part’s share. escape is 20% of the time, so doubling its speed saves 10% and the request gets 11% faster. The same work on byName, at 50%, gives 33%. Approve it if it is cheap, but point at the bigger plateau."
+                explanation="Speeding up a part only saves that part’s share. escape is 20% of the time, so doubling its speed saves 10% and the request gets 11% faster. The same work on byName, at 60%, gives 43%. Approve it if it is cheap, but point at the bigger plateau."
               />
             </div>
           </Section>

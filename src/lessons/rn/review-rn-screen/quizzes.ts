@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -32,9 +32,9 @@ function Orders() {
   )
 }
 
-render(<Orders />)
+await render(<Orders />)
 rows = 0
-fireEvent.press(screen.getByText('sort: new'))
+await fireEvent.press(screen.getByText('sort: new'))
 console.log('rows rendered by a sort tap:', rows)`,
     answer: "rows rendered by a sort tap: 0",
   },
@@ -63,10 +63,10 @@ function Orders() {
 }
 
 jest.useFakeTimers()
-render(<Orders />)
+await render(<Orders />)
 // Details pushed on top: Orders stays mounted,
 // and the app is in the foreground all along.
-act(() => jest.advanceTimersByTime(60000))
+await act(() => jest.advanceTimersByTime(60000))
 console.log('requests, 60 s covered:', requests)`,
     answer: "requests, 60 s covered: 60",
   },
@@ -75,7 +75,7 @@ console.log('requests, 60 s covered:', requests)`,
 // AppState subscription too."
 import { useEffect } from 'react'
 import { AppState, Text } from 'react-native'
-import { render, act } from
+import { render, act, screen } from
   '@testing-library/react-native'
 
 // The OS's AppState events, modelled.
@@ -97,10 +97,12 @@ function Orders() {
 }
 
 // Three visits; the last one stays open.
-render(<Orders />).unmount()
-render(<Orders />).unmount()
-render(<Orders />)
-act(() => live.forEach((f) => f('active')))
+await render(<Orders />)
+await screen.unmount()
+await render(<Orders />)
+await screen.unmount()
+await render(<Orders />)
+await act(() => live.forEach((f) => f('active')))
 console.log('requests on one return:', requests)`,
     answer: "requests on one return: 1",
   },

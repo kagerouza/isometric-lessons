@@ -80,7 +80,7 @@ export default function SecretsLesson() {
                 locally and make the live key exist only in production.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs on Node 20. Its repo is three files in a temp folder: the source, a built bundle and a
+                The sample runs on Node 26.15. Its repo is three files in a temp folder: the source, a built bundle and a
                 diff standing in for git history. sk_live_42 is made up.
               </Trap>
             </Traps>

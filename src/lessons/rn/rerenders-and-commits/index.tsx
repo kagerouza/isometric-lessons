@@ -89,7 +89,7 @@ export default function RerendersAndCommitsLesson() {
                 changes, and a memo child renders again (quiz 3).
               </Trap>
               <Trap title="What the console shows">
-                The components, memo and the renderer are React Native 0.80’s real JavaScript; the native views are test
+                The components, memo and the renderer are React Native 0.89’s real JavaScript; the native views are test
                 mocks, so “native changes” compares the host tree before and after the tap. There is no phone and no
                 frame timing: the counts are real, how long they take isn’t shown. React’s own rules are in{' '}
                 <LessonLink course="react" slug="why-rerender">

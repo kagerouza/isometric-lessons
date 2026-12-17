@@ -1,10 +1,10 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /**
- * The libuv threadpool as pure data. Verified with Node 20.11 on Windows (`node threadpool.js`),
- * run several times. The order of #1–#4 changes from run to run (e.g. 2,1,4,3 or 3,1,2,4); the
- * console shows one real run's order. Real timings (timer 102–116 ms, first four 352–432 ms,
- * #5 664–732 ms) are replaced with stable approximations: ~100, ~380 and ~680 ms.
+ * The libuv threadpool as pure data. Verified with Node 26.15 on Windows (`node threadpool.js`),
+ * run several times. The order of #1–#4 changes from run to run (e.g. 4,1,3,2 or 1,4,2,3); the
+ * console shows one run's order. Real timings (timer 101–113 ms, first four 164–252 ms,
+ * #5 324–382 ms) are replaced with stable approximations: ~100, ~200 and ~350 ms.
  */
 export const code = `const crypto = require('node:crypto');
 
@@ -57,11 +57,11 @@ const ready = (n: number, slot: number): Job => ({ n, where: 'done', slot, state
 const O = [
   'main thread is free',
   'timer fired  ~100 ms',
-  'pbkdf2 #1 done  ~380 ms',
-  'pbkdf2 #4 done  ~380 ms',
-  'pbkdf2 #2 done  ~380 ms',
-  'pbkdf2 #3 done  ~380 ms',
-  'pbkdf2 #5 done  ~680 ms',
+  'pbkdf2 #1 done  ~200 ms',
+  'pbkdf2 #4 done  ~200 ms',
+  'pbkdf2 #2 done  ~200 ms',
+  'pbkdf2 #3 done  ~200 ms',
+  'pbkdf2 #5 done  ~350 ms',
 ]
 
 const four = [run(1, 0), run(2, 1), run(3, 2), run(4, 3)]
@@ -162,7 +162,7 @@ export const steps: Step[] = [
   {
     title: 'Four hashes finish together',
     caption:
-      'Around ~380 ms all four threads finish within a few ms of each other. Which one is first changes on every run.',
+      'Around ~200 ms all four threads finish within a few ms of each other. Which one is first changes on every run.',
     line: 8,
     timer: false,
     jobs: [fin(1, 0), fin(2, 1), fin(3, 2), fin(4, 3), q(5, 0)],
@@ -195,7 +195,7 @@ export const steps: Step[] = [
   {
     title: '#5 hashes alone',
     caption:
-      '#5 only started when a thread freed up, at ~380 ms. Three threads now sit idle while it runs. Its result arrives about one job-length after the others.',
+      '#5 only started when a thread freed up, at ~200 ms. Three threads now sit idle while it runs. Its result arrives about one job-length after the others.',
     line: 10,
     timer: false,
     jobs: [run(5, 0)],
@@ -206,7 +206,7 @@ export const steps: Step[] = [
   {
     title: '#5 finishes',
     caption:
-      'At ~680 ms, close to twice the time of the first four. A lone hash runs a little faster than four at once, so it is not exactly 2×.',
+      'At ~350 ms, close to twice the time of the first four. A lone hash runs a little faster than four at once, so it is not exactly 2×.',
     line: 8,
     timer: false,
     jobs: [ready(5, 0)],

@@ -1,10 +1,10 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/tests-that-cannot-fail`,
+ * Run with Node 26's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/tests-that-cannot-fail`,
  * which uses scripts/test-reporter.mjs: ✔ / ✖ lines, no timings). Output copied verbatim; identical over repeated runs.
- * The reporter prints each top-level describe when it finishes and runner warnings after all tests; the steps reveal
- * the lines as the tests they belong to run.
+ * The reporter prints each top-level describe when it finishes and runner diagnostics (here Node 26's `ℹ Error: …`
+ * about the late assertion) after all tests; the steps reveal the lines as the tests they belong to run.
  */
 export const code = `const { describe, test } = require('node:test')
 const assert = require('node:assert')
@@ -75,7 +75,7 @@ export interface Step extends BaseStep {
   test?: string
   pieces: Piece[]
   results: Result[]
-  /** The runner's quiet warning about the late assertion. */
+  /** The runner's `ℹ Error` line about the late assertion (Node 20 called it a warning). */
   warning?: boolean
 }
 
@@ -95,7 +95,7 @@ const F1 = ['✖ fixed', '  ✖ TEN takes 10% off → expected 45, got 50']
 const F2 = '  ✖ an empty cart is rejected → Missing expected rejection.'
 const F3 = '  ✖ TEN on two items → expected 45, got 50'
 const END = [
-  'ℹ Warning: Test "TEN takes 10% off" generated asynchronous activity after the test ended.',
+  'ℹ Error: Test "TEN takes 10% off" generated asynchronous activity after the test ended.',
   'pass 3 · fail 3',
 ]
 
@@ -140,7 +140,7 @@ export const steps: Step[] = [
   {
     title: 'The assertion fails too late',
     caption:
-      'Now the promise settles and the assertion runs: 50 is not 45. The test is already over, so this failure can only become a warning, printed after everything else.',
+      'Now the promise settles and the assertion runs: 50 is not 45. The test is already over, so it can\u2019t fail any more: Node reports the error after everything else, and the test stays ✔.',
     line: 16,
     bug: 'off',
     test: '10% off',

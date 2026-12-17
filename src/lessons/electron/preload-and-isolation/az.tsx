@@ -79,9 +79,9 @@ export function ArticleAz() {
             frozen-dir və səhifənin etdiyi dəyişikliklər preload-un nüsxəsinə çatmır.
           </KeyItem>
           <KeyItem swatch="bg-macro" name="Sandbox">
-            Electron 20-dən bəri default olaraq açıqdır: preload-un <Code>require</Code>-ı <Code>electron</Code> və bir
-            neçə modulu (<Code>events</Code>, <Code>timers</Code>, <Code>url</Code>) alır, <Code>fs</Code> və ya{' '}
-            <Code>path</Code>-i yox. Node işi main-ə aiddir.
+            Electron 20-dən bəri default olaraq açıqdır: Electron 45-də preload-un <Code>require</Code>-ı yalnız{' '}
+            <Code>electron</Code>-u alır (köhnə versiyalar <Code>events</Code>, <Code>timers</Code> və <Code>url</Code>-ə
+            də icazə verirdi), <Code>fs</Code> və ya <Code>path</Code>-i heç vaxt. Node işi main-ə aiddir.
           </KeyItem>
           <KeyItem swatch="bg-webapi" name="Isolation sönülü">
             hər ikisi üçün bir dünya. Səhifə preload-un <Code>window</Code>-a qoyduğu hər şeyi oxuya və preload-un
@@ -142,7 +142,7 @@ export function ArticleAz() {
             question="Sandbox-dakı preload (default) üç modulu require etməyə çalışır. Nə çap edir?"
             code={quizzes[1].code}
             answer={quizzes[1].answer}
-            explanation="Sandbox-dakı preload qısa modul siyahısı alır: electron, events, timers, url və bir neçə başqası. path və fs zərərsiz görünsələr də siyahıda yoxdur."
+            explanation="Electron 45-də sandbox-dakı preload yalnız electron-u require edə bilir. events (köhnə versiyalarda icazəli idi) və fs ikisi də xəta atır, ona görə qalan hər şey IPC ilə main-dən gəlməlidir."
           />
           <Quiz
             filename="predict.js"

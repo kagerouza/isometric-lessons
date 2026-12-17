@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, each run with Node 20.11 (the first one six times, same order every run). */
+/** Quiz code and answers: language-neutral, each run with Node 26.15 (the first one twenty times, same order every run). */
 export const quizzes = [
   {
     code: `const fs = require('node:fs');
@@ -7,7 +7,7 @@ fs.readFile(__filename, () => console.log('read'));
 setImmediate(() => console.log('immediate'));
 process.nextTick(() => console.log('tick'));
 console.log('sync');`,
-    answer: 'sync · tick · immediate · read',
+    answer: 'sync · tick · read · immediate',
   },
   {
     code: `const fs = require('node:fs');

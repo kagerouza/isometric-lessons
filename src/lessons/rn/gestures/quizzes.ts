@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -46,13 +46,13 @@ const finger = (x, t) => ({ touchHistory: {
     previousPageY: x - 5,
     previousTimeStamp: t - 8 }],
 } })
-render(<Screen />)
+await render(<Screen />)
 const knob = screen.getByTestId('knob')
-fireEvent(knob, 'responderGrant',
+await fireEvent(knob, 'responderGrant',
   finger(0, 0))
 rowRenders = 0
 for (let i = 1; i <= 10; i++)
-  fireEvent(knob, 'responderMove',
+  await fireEvent(knob, 'responderMove',
     finger(5 * i, 8 * i))
 console.log('row renders for one short drag:',
   rowRenders)`,
@@ -72,7 +72,8 @@ const pan = PanResponder.create({
     { useNativeDriver: true },
   ),
 })
-render(<View testID="card" {...pan.panHandlers} />)
+await render(
+  <View testID="card" {...pan.panHandlers} />)
 
 // Native reports the finger: x px at t ms
 const finger = (x, t) => ({ touchHistory: {
@@ -86,9 +87,9 @@ const finger = (x, t) => ({ touchHistory: {
     previousTimeStamp: t - 8 }],
 } })
 const card = screen.getByTestId('card')
-fireEvent(card, 'responderGrant',
+await fireEvent(card, 'responderGrant',
   finger(0, 0))
-fireEvent(card, 'responderMove',
+await fireEvent(card, 'responderMove',
   finger(40, 8))
 console.log('x:', x.__getValue())`,
     answer: "error · TypeError: config.onPanResponderMove is not a function",
@@ -126,13 +127,13 @@ const finger = (x, t) => ({ touchHistory: {
     previousPageY: x - 5,
     previousTimeStamp: t - 8 }],
 } })
-render(<Card />)
+await render(<Card />)
 const card = screen.getByTestId('card')
-fireEvent(card, 'responderGrant',
+await fireEvent(card, 'responderGrant',
   finger(0, 0))
 renders = 0
 for (let i = 1; i <= 10; i++)
-  fireEvent(card, 'responderMove',
+  await fireEvent(card, 'responderMove',
     finger(5 * i, 8 * i))
 console.log('renders:', renders)
 console.log(screen.getByTestId('card').props.style)`,

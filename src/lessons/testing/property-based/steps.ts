@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/property-based`,
+ * Run with Node 26's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/property-based`,
  * which uses scripts/test-reporter.mjs: ✔ / ✖ lines, no timings). Output copied verbatim; identical over repeated runs.
  */
 export const code = `const { test } = require('node:test')

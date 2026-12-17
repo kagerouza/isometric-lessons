@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -34,9 +34,9 @@ function Orders() {
 const Details = () => <Text>details</Text>
 
 jest.useFakeTimers()
-render(<Stack screens={[Orders, Details]} />)
-act(() => nav.push())
-act(() => jest.advanceTimersByTime(60000))
+await render(<Stack screens={[Orders, Details]} />)
+await act(() => nav.push())
+await act(() => jest.advanceTimersByTime(60000))
 console.log('polls under details, 60 s:', polls)`,
     answer: "polls under details, 60 s: 12",
   },
@@ -72,11 +72,11 @@ function Details() {
 }
 
 jest.useFakeTimers()
-render(<Stack screens={[Orders, Details]} />)
-act(() => nav.push())
-act(() => nav.pop())
+await render(<Stack screens={[Orders, Details]} />)
+await act(() => nav.push())
+await act(() => nav.pop())
 ticks = 0
-act(() => jest.advanceTimersByTime(10000))
+await act(() => jest.advanceTimersByTime(10000))
 console.log('ticks after pop:', ticks)`,
     answer: "details cleanup · ticks after pop: 0",
   },
@@ -108,11 +108,11 @@ function Orders({ focused }) {
 }
 const Details = () => <Text>details</Text>
 
-render(<Stack screens={[Orders, Details]} />)
-act(() => nav.push())
-act(() => nav.pop())
-act(() => nav.push())
-act(() => nav.pop())
+await render(<Stack screens={[Orders, Details]} />)
+await act(() => nav.push())
+await act(() => nav.pop())
+await act(() => nav.push())
+await act(() => nav.pop())
 console.log('fetches:', fetches)`,
     answer: "fetches: 3",
   },

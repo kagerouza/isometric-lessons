@@ -80,7 +80,7 @@ const OUT = [
   "page · reply: 2",
   "main · save 7",
   "page · invoke: saved 7",
-  "main · Error occurred in handler for 'nope': Error: No handler registered for 'nope'",
+  "main · Error occurred in handler for 'nope': [Error: No handler registered for 'nope']",
   "page · Error invoking remote method 'nope': Error: No handler registered for 'nope'",
   "page · progress 50",
 ]

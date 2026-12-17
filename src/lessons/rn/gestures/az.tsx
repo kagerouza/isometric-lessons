@@ -117,7 +117,7 @@ export function ArticleAz() {
             bir render-dir (quiz 3). Yenə də hər hərəkətə birdir.
           </Trap>
           <Trap title="Console nə göstərir">
-            PanResponder, Animated və React-in yeniləmələri React Native 0.80-in Jest altında işləyən real
+            PanResponder, Animated və React-in yeniləmələri React Native 0.89-un Jest altında işləyən real
             JavaScript-idir. Touch-ları test responder sisteminin çatdıracağı formada qurur, yığılma isə gözləyən
             hərəkətlərin ardıcıl göndərilməsidir. Gesture Handler və Reanimated burada quraşdırılmayıb, ona görə son addım
             işlədilmir, təsvir olunur. Məşğul JS thread-in niyə zərər verdiyi{' '}

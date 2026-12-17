@@ -123,7 +123,7 @@ export function ArticleAz() {
             gir, hər keyboard event-i handler-i iki dəfə işlədəcək (quiz 3).
           </Trap>
           <Trap title="Console nə göstərir">
-            Platform, Keyboard və KeyboardAvoidingView React Native 0.80-in Jest altında işləyən real JavaScript-idir.
+            Platform, Keyboard və KeyboardAvoidingView React Native 0.89-un Jest altında işləyən real JavaScript-idir.
             Native tərəf modelləşdirilib: hər OS-un göndərdiyi layout və keyboard event-lərini test göndərir, Android-də
             window-un kiçilməsi isə OS-un işidir, burada göstərilmir. Console iOS run-ıdır; son addım eyni faylın Android
             kimi işlədilməsini sitat gətirir. View-un hər platformada nə olduğu haqqında{' '}

@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, each run with Node 20.11 and the output copied verbatim. */
+/** Quiz code and answers: language-neutral, each run with Node 26.15 and the output copied verbatim. */
 export const quizzes = [
   {
     code: `const { Readable, Transform, Writable } =

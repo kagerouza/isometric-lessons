@@ -86,7 +86,7 @@ export default function LeakFixesLesson() {
               <Trap title="Forcing gc in a sample">
                 The sample turns on <Code>gc()</Code> with <Code>v8.setFlagsFromString(&apos;--expose-gc&apos;)</Code>{' '}
                 and <Code>vm.runInNewContext(&apos;gc&apos;)</Code>. Use this to test, never in production code. Run with
-                Node 20.
+                Node 26.
               </Trap>
             </Traps>
           </Section>

@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 import type { ShadeName } from '../../../iso'
 
-// Verified with Node 20 on Windows (node child-processes.js, run 15+ times: same output every time).
+// Verified with Node 26.15 on Windows (node child-processes.js, run 15+ times: same output every time).
 // The output matches POSIX too: the killed child has no SIGTERM handler, so both report null, SIGTERM.
 export const code = `const { spawn, exec } = require('child_process');
 const node = process.execPath;

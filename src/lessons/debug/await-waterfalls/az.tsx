@@ -126,7 +126,7 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Console nə göstərir">
             Nümunə hər vaxtı ən yaxın 100 ms-ə yuvarlaqlaşdırır, ona görə çıxış hər işə salmada eynidir. Real vaxtların
-            üstündə bir neçə millisaniyə əlavə xərc olur. Node 20 ilə işlət.
+            üstündə bir neçə millisaniyə əlavə xərc olur. Node 26.15 ilə işlət.
           </Trap>
         </Traps>
       </Section>

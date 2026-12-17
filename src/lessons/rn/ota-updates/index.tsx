@@ -97,7 +97,7 @@ export default function OtaUpdatesLesson() {
                 the phones of users who didn’t update.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs React Native 0.80’s real JavaScript under Jest; <Code>TurboModuleRegistry</Code> and its
+                The sample runs React Native 0.89’s real JavaScript under Jest; <Code>TurboModuleRegistry</Code> and its
                 error message are React Native’s own. Each binary’s native modules are modelled by adding them to the
                 test setup’s <Code>NativeModules</Code>, and the OTA service is modelled in a few lines; there is no
                 phone and no store. The same problem on the web is in{' '}

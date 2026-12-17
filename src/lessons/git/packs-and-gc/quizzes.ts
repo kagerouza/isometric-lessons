@@ -1,7 +1,7 @@
 /**
  * Quiz code and answers: language-neutral. Each was run with scripts/check-git.mjs (real git, fresh repo, fixed
- * name and clock), three times with identical output. Answers are what the commands printed, lines joined with " · ";
- * the checker's `$ …` command echoes are left out.
+ * name and clock), three times with identical output (Git 2.56). Answers are what the commands printed, lines
+ * joined with " · "; the checker's `$ …` command echoes are left out.
  */
 export const quizzes = [
   {
@@ -31,7 +31,7 @@ git add notes.txt
 git commit -q -m "notes"
 git gc -q
 git count-objects -v | grep -E '^(count|in-pack)'`,
-    answer: 'count: 2 · in-pack: 3',
+    answer: 'count: 0 · in-pack: 5',
   },
   {
     code: `git init -q

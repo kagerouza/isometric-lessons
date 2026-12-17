@@ -132,7 +132,7 @@ export function ArticleAz() {
             qaytarır. Ya da insert heç nə qaytarmayanda id-ni select et.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də <Code>node:test</Code> və <Code>pg</Code> ilə, hər run üçün yaradılan təzə PostgreSQL 18
+            Nümunə Node 26-da <Code>node:test</Code> və <Code>pg</Code> ilə, hər run üçün yaradılan təzə PostgreSQL 18
             database-ə qarşı, vaxtsız ✔ / ✖ sətirləri çap edən kiçik reporter vasitəsilə işləyir.
           </Trap>
         </Traps>

@@ -103,7 +103,7 @@ export default function MocksThatLieLesson() {
                 .
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with <Code>node:test</Code> and a fresh PostgreSQL 18 database, through a
+                The sample runs in Node 26 with <Code>node:test</Code> and a fresh PostgreSQL 18 database, through a
                 small reporter that prints ✔ / ✖ lines without timings.
               </Trap>
             </Traps>

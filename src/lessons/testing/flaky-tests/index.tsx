@@ -95,7 +95,7 @@ export default function FlakyTestsLesson() {
                 ).
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with node:test. The two orders are written out as two describe blocks so the
+                The sample runs in Node 26 with node:test. The two orders are written out as two describe blocks so the
                 output is the same every run; each block’s before(reset) stands in for a fresh process.
               </Trap>
             </Traps>

@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 (`node scripts/check-pg-lesson.mjs src/lessons/sec/secrets`). Output copied verbatim; identical
+ * Run with Node 26.15 (`node scripts/check-pg-lesson.mjs src/lessons/sec/secrets`). Output copied verbatim; identical
  * over repeated runs. The "repo" is three files written to a fresh temp folder and deleted at the end: a source file,
  * a built bundle and a diff standing in for git history. sk_live_42 is a made-up key.
  */

@@ -79,7 +79,7 @@ export default function NewArchitectureLesson() {
               </Trap>
               <Trap title="What the console shows">
                 The bridge and JSI are modelled in the sample: under Jest there is no native side, no C++ and no thread
-                to cross to. <Code>TurboModuleRegistry</Code> and <Code>NativeModules</Code> are React Native 0.80’s
+                to cross to. <Code>TurboModuleRegistry</Code> and <Code>NativeModules</Code> are React Native 0.89’s
                 real JavaScript with its test setup, which registers a few mock modules and not the ones in the quizzes.
               </Trap>
             </Traps>

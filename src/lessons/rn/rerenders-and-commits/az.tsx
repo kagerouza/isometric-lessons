@@ -125,7 +125,7 @@ export function ArticleAz() {
             uşağı yenə render olunur (quiz 3).
           </Trap>
           <Trap title="Console nə göstərir">
-            Komponentlər, memo və renderer React Native 0.80-in real JavaScript-idir; native view-lar test mock-larıdır,
+            Komponentlər, memo və renderer React Native 0.89-un real JavaScript-idir; native view-lar test mock-larıdır,
             ona görə “native changes” toxunuşdan əvvəl və sonra host ağacını müqayisə edir. Telefon və frame vaxtı
             yoxdur: saylar realdır, nə qədər çəkdikləri göstərilmir. React-in öz qaydaları{' '}
             <LessonLink course="react" slug="why-rerender">

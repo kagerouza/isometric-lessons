@@ -127,7 +127,7 @@ export function ArticleAz() {
             qədər kənarda keçən vaxt qədər köhnədir (addım 6).
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə React Native 0.80-in real JavaScript-ini (komponentlər, effect-lər və renderer) React Native-in test
+            Nümunə React Native 0.89-un real JavaScript-ini (komponentlər, effect-lər və renderer) React Native-in test
             setup-ı ilə Jest altında işlədir, o isə AppState-i mock edir: OS-u nümunə oynayır, change event-lərini canlı
             listener-lərə çatdırır və timer işlətmədən saatı irəli çəkir, suspend olunmuş tətbiq məhz bunu görür. Telefon
             yoxdur; Android-də suspend-in vaxtı fərqlidir, qaydalar isə yox. Effect cleanup-ın özü{' '}

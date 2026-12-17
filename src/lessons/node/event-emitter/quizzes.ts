@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, each run with Node 20.11 and copied verbatim. */
+/** Quiz code and answers: language-neutral, each run with Node 26.15 and copied verbatim. */
 export const quizzes = [
   {
     code: `const EventEmitter = require('node:events');

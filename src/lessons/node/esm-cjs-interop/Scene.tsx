@@ -9,7 +9,7 @@ import { WORLD, type ModId, type ModState, type Step } from './steps'
  *
  *   CommonJS pad   x 0.2..4.2,  y 5.4..9.4    slots: main 0 · old 1 · r.cjs 2
  *   bridge plate   centre (6.0, 4.8), w 3.2
- *   ESM pad        x 7.8..11.8, y 0.2..4.2    slots: app 0 · i.mjs 1
+ *   ESM pad        x 7.8..11.8, y 0.2..4.2    slots: app 0 · tla 1 · i.mjs 2
  *   module plate   x pad + 0.3, y pad + 0.35 + slot · 1.3, w 3.4, d 1.0 (labels on top)
  */
 const COLS = 12.2
@@ -18,7 +18,7 @@ const PADS = {
   cjs: { x: 0.2, y: 5.4, w: 4, d: 4 },
   esm: { x: 7.8, y: 0.2, w: 4, d: 4 },
 }
-const SLOT: Record<ModId, number> = { main: 0, old: 1, r: 2, app: 0, i: 1 }
+const SLOT: Record<ModId, number> = { main: 0, old: 1, r: 2, app: 0, tla: 1, i: 2 }
 const MOD = { w: 3.4, d: 1.0, h: 0.3 }
 const BRIDGE = { x: 6.0, y: 4.8, w: 3.2, d: 1.2, h: 0.35 }
 

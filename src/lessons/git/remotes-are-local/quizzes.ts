@@ -1,7 +1,7 @@
 /**
  * Quiz code and answers: language-neutral. Each was run with scripts/check-git.mjs (real git, fresh repo, fixed
- * name and clock), three times with identical output. Answers are what the commands printed, lines joined with " · ";
- * the checker's `$ …` command echoes are left out.
+ * name and clock), three times with identical output (Git 2.56). Answers are what the commands printed, lines
+ * joined with " · " and trimmed; the checker's `$ …` command echoes are left out.
  */
 export const quizzes = [
   {
@@ -49,6 +49,7 @@ git fetch -q
 git branch -r
 git fetch -q --prune
 git branch -r`,
-    answer: 'origin/feature · origin/main · origin/main',
+    answer:
+      'origin/HEAD -> origin/main · origin/feature · origin/main · origin/HEAD -> origin/main · origin/main',
   },
 ]

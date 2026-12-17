@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/real-database`, which uses
+ * Run with Node 26's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/real-database`, which uses
  * scripts/test-reporter.mjs: ✔ / ✖ lines, no timings; a fresh PostgreSQL 18 database per run). Output copied verbatim; identical over
  * repeated runs. The reporter prints each top-level describe when it finishes; the steps reveal its lines as the tests
  * they belong to run.

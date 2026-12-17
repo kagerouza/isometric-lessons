@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/screens-stay-mounted`).
+ * Run with React Native 0.89's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/screens-stay-mounted`).
  * The stack navigator is modelled in the sample (push keeps the screen underneath mounted, as React Navigation's
  * native stack does); timers are Jest's fake timers, so 60 s pass instantly. Output identical over three runs.
  */
@@ -43,20 +43,20 @@ function FocusedOrders({ focused }) {
 const Details = () => <Text>details</Text>
 
 jest.useFakeTimers()
-const wait = (label, ms) => {
+const wait = async (label, ms) => {
   polls = 0
-  act(() => jest.advanceTimersByTime(ms))
+  await act(() => jest.advanceTimersByTime(ms))
   console.log(label, polls)
 }
 for (const List of [Orders, FocusedOrders]) {
   console.log('---', List.name)
-  render(<Stack screens={[List, Details]} />)
-  wait('orders, 5 s:', 5000)
-  act(() => nav.push())
-  wait('under details, 60 s:', 60000)
-  act(() => nav.pop())
-  wait('back on orders, 5 s:', 5000)
-  screen.unmount()
+  await render(<Stack screens={[List, Details]} />)
+  await wait('orders, 5 s:', 5000)
+  await act(() => nav.push())
+  await wait('under details, 60 s:', 60000)
+  await act(() => nav.pop())
+  await wait('back on orders, 5 s:', 5000)
+  await screen.unmount()
 }`
 
 /** One plate in the scene. */

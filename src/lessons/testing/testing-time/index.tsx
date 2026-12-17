@@ -71,12 +71,12 @@ export default function TestingTimeLesson() {
 
           <Section title="Traps worth knowing">
             <Traps>
-              <Trap title="mock.timers on Node 20">
+              <Trap title="Node's own fake clock">
                 <Code>
                   mock.timers.enable({'{'} apis: ['Date'], now: 0 {'}'})
                 </Code>{' '}
-                works on Node 20.11, then <Code>mock.timers.tick(ms)</Code>. It is still experimental there and prints
-                an ExperimentalWarning, so this sample injects the time instead. Jest and Vitest have{' '}
+                and then <Code>mock.timers.tick(ms)</Code> fake the clock in <Code>node:test</Code> (no warning on Node 26). This
+                sample injects the time instead, so the clock is a visible input that works in any runner. Jest and Vitest have{' '}
                 <Code>useFakeTimers()</Code> and <Code>setSystemTime()</Code>; Sinon has fake timers.
               </Trap>
               <Trap title="The time zone is an input too">
@@ -88,7 +88,7 @@ export default function TestingTimeLesson() {
                 is longer than the test takes.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with <Code>node:test</Code> and a small reporter that prints ✔ / ✖ lines
+                The sample runs in Node 26 with <Code>node:test</Code> and a small reporter that prints ✔ / ✖ lines
                 without timings. The real-clock test reads <Code>Date.now()</Code>, but its result doesn’t depend on
                 when it runs.
               </Trap>

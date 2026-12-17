@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, verified with scripts/check-ts.mjs (TypeScript 5.8, strict). */
+/** Quiz code and answers: language-neutral, verified with scripts/check-ts.mjs (TypeScript 6.0, strict). */
 export const quizzes = [
   {
     code: `type Cell = \`\${'a' | 'b'}\${1 | 2 | 3}\`;

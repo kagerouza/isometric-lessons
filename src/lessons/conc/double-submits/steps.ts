@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run on PostgreSQL 18 with node-postgres 8 and Node 20's fetch (`node scripts/check-pg-lesson.mjs
+ * Run on PostgreSQL 18 with node-postgres 8 and Node 26's fetch (`node scripts/check-pg-lesson.mjs
  * src/lessons/conc/double-submits`, which runs it in a fresh database). Output copied verbatim; identical over repeated
  * runs. The two clicks are two fetch calls started together; the server is a local http server in the same script,
  * and one pg Client runs the two requests' queries in the order they arrive.

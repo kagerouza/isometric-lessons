@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral, verified with scripts/check-ts.mjs (TypeScript 5.8).
+ * Quiz code and answers: language-neutral, verified with scripts/check-ts.mjs (TypeScript 6.0).
  * The first line of each sample names the tsconfig options it was checked with (as header flags).
  */
 export const quizzes = [

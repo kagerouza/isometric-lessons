@@ -111,7 +111,7 @@ export function ArticleAz() {
             işlət, live key isə yalnız production-da olsun.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də işləyir. Onun repo-su temp qovluqda üç fayldır: source, build olunmuş bundle və git
+            Nümunə Node 26.15-də işləyir. Onun repo-su temp qovluqda üç fayldır: source, build olunmuş bundle və git
             history-ni əvəz edən diff. sk_live_42 uydurmadır.
           </Trap>
         </Traps>

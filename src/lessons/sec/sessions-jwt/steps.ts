@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 and node:crypto only (`node scripts/check-pg-lesson.mjs src/lessons/sec/sessions-jwt`). Output
+ * Run with Node 26.15 and node:crypto only (`node scripts/check-pg-lesson.mjs src/lessons/sec/sessions-jwt`). Output
  * copied verbatim; identical over repeated runs. HS256 tokens are built by hand to show their three parts; time is a
  * fake clock in seconds so exp is stable. In an app use a maintained library (jose) with an explicit algorithm list.
  */

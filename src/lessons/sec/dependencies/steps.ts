@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 and npm 10 (`node scripts/check-pg-lesson.mjs src/lessons/sec/dependencies`). Output copied
+ * Run with Node 26.15 and npm 10 (`node scripts/check-pg-lesson.mjs src/lessons/sec/dependencies`). Output copied
  * verbatim; identical over repeated runs. Everything is offline: the "packages" are folders in a fresh temp folder,
  * installed as file: dependencies, and the install script only writes an empty file. npm ci exits 1 with EUSAGE
  * ("package.json and package-lock.json … are in sync"), checked by printing its stderr once.

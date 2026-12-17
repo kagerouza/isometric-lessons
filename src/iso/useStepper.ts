@@ -16,6 +16,8 @@ export function useStepper(count: number, start = 0) {
   const [speed, setSpeed] = useState<Speed>(1)
 
   const last = count - 1
+  // Reaching the last step ends playback (stepping back afterwards doesn't resume it).
+  if (playing && index >= last) setPlaying(false)
   const next = useCallback(() => setIndex((i) => Math.min(i + 1, last)), [last])
   const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), [])
   const reset = useCallback(() => {
@@ -30,10 +32,6 @@ export function useStepper(count: number, start = 0) {
 
   useEffect(() => {
     if (!playing) return
-    if (index >= last) {
-      setPlaying(false)
-      return
-    }
     const t = window.setTimeout(next, STEP_MS / speed)
     return () => window.clearTimeout(t)
   }, [playing, index, last, speed, next])

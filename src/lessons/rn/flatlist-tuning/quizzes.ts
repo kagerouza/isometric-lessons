@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -39,9 +39,9 @@ function Orders() {
     </>
   )
 }
-render(<Orders />)
+await render(<Orders />)
 renders = 0
-fireEvent.press(screen.getByText('taps 0'))
+await fireEvent.press(screen.getByText('taps 0'))
 console.log('one tap:', renders)`,
     answer: "one tap: 10",
   },
@@ -73,8 +73,8 @@ function Orders() {
       keyExtractor={(o) => o.id} />
   )
 }
-render(<Orders />)
-fireEvent.press(screen.getByText('Cake'))
+await render(<Orders />)
+await fireEvent.press(screen.getByText('Cake'))
 const tick = screen.queryByText('✓ Cake')
 console.log(tick ? 'ticked' : 'not ticked')`,
     answer: "ticked",
@@ -112,9 +112,9 @@ function Orders() {
     </>
   )
 }
-render(<Orders />)
+await render(<Orders />)
 renders = 0
-fireEvent.press(screen.getByText('add'))
+await fireEvent.press(screen.getByText('add'))
 console.log('add at top:', renders)`,
     answer: "add at top: 10",
   },

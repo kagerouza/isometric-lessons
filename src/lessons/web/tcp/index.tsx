@@ -56,7 +56,7 @@ export default function TcpLesson() {
             <Rules
               items={[
                 'Every new connection costs a handshake round trip before the first request byte; reuse skips it.',
-                'In Node 20 the global http agent keeps connections alive; a new Agent does only with keepAlive: true.',
+                'In Node 26 the global http agent keeps connections alive; a new Agent does only with keepAlive: true.',
                 'Parallel requests need parallel connections: a pool opens a new one when none is idle, up to maxSockets.',
                 'req.reusedSocket tells you whether a request rode an existing connection.',
                 'A new connection starts with a small congestion window (about 10 packets) that grows each round trip.',

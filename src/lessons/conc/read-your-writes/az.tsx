@@ -138,7 +138,7 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Console nə göstərir">
             Təzə bazada node-postgres ilə real PostgreSQL 18, amma replication simulyasiyadır: iki cədvəl və sayğac.
-            Node 20 ilə işləyir və hər dəfə eyni çıxışı verir.
+            Node 26.15 ilə işləyir və hər dəfə eyni çıxışı verir.
           </Trap>
         </Traps>
       </Section>

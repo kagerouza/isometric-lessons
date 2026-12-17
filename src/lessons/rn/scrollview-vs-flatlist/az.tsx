@@ -127,10 +127,10 @@ export function ArticleAz() {
           <Trap title="Heç sürüşmədən onEndReached">
             İlk səhifə ekran üstəgəl threshold-dan qısadırsa, siyahı artıq “sondadır” və mount olunan kimi 2-ci səhifəni
             istəyir (quiz 3). <Code>onEndReachedThreshold</Code> ümumiyyətlə olmasa, docs default kimi 2 ekran desə də,
-            0.80 yalnız sona 2 px qalanda işləyir.
+            0.89 yalnız sona 2 px qalanda işləyir.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə React Native 0.80-in real ScrollView, FlatList və VirtualizedList-ini React Native-in test setup-ı ilə
+            Nümunə React Native 0.89-un real ScrollView, FlatList və VirtualizedList-ini React Native-in test setup-ı ilə
             Jest altında işlədir. Telefon yoxdur: native-in göndərəcəyi layout və scroll event-lərini test göndərir, fake
             timer-lər isə FlatList-in batch-lərini işlədir. Saylar realdır; kadr vaxtları yoxdur. FlatList-in render etdiyi
             sətirləri yenidən render olunmaqdan qorumaq növbəti dərsdir:{' '}

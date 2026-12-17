@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/failure-paths`, which uses
+ * Run with Node 26's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/failure-paths`, which uses
  * scripts/test-reporter.mjs: ✔ / ✖ lines, no timings). Output copied verbatim; identical over repeated runs. The
  * reporter prints each top-level describe when it finishes; the steps reveal the lines as their tests run.
  */

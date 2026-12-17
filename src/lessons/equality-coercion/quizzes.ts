@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run in Node 20 (scripts/check-dsa-lesson.mjs) with the same
+ * Quiz code and answers: language-neutral. Each was run in Node 26.15 (scripts/check-dsa-lesson.mjs) with the same
  * output every time; answers are stdout, lines joined with " · ".
  */
 export const quizzes = [

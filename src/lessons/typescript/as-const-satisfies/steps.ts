@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with scripts/check-ts.mjs (TypeScript 5.8, strict). The panel shows what tsc reports.
+// Verified with scripts/check-ts.mjs (TypeScript 6.0, strict). The panel shows what tsc reports.
 export const code = `let a = 'get';
 const b = 'get';
 const obj = { method: 'get', retries: 3 };

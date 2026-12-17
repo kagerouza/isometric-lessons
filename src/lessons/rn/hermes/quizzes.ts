@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -11,10 +11,10 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 
-const rn = path.dirname(
-  require.resolve('react-native/package.json'))
-const hermesc = path.join(rn,
-  'sdks/hermesc/win64-bin/hermesc.exe')
+const hc = path.dirname(
+  require.resolve('hermes-compiler/package.json'))
+const hermesc = path.join(hc,
+  'hermesc/win64-bin/hermesc.exe')
 const dir = fs.mkdtempSync(
   path.join(os.tmpdir(), 'h'))
 function compile(source) {
@@ -30,13 +30,14 @@ function compile(source) {
     return first.replace(/^.*error: /, '')
   }
 }
-const cart = \`class Cart {
-  static tax = 0.18
-  total(items) { return items.length }
+const feed = \`class Feed {
+  static size = 20
+  #page = 0
+  async *pages() { yield this.#page++ }
 }\`
-console.log(compile(cart))
+console.log(compile(feed))
 fs.rmSync(dir, { recursive: true })`,
-    answer: 'invalid statement encountered.',
+    answer: 'async generators are unsupported',
   },
   {
     code: `import { execFileSync } from 'child_process'
@@ -44,10 +45,10 @@ import fs from 'fs'
 import os from 'os'
 import path from 'path'
 
-const rn = path.dirname(
-  require.resolve('react-native/package.json'))
-const hermesc = path.join(rn,
-  'sdks/hermesc/win64-bin/hermesc.exe')
+const hc = path.dirname(
+  require.resolve('hermes-compiler/package.json'))
+const hermesc = path.join(hc,
+  'hermesc/win64-bin/hermesc.exe')
 const dir = fs.mkdtempSync(
   path.join(os.tmpdir(), 'h'))
 function compile(source) {
@@ -63,11 +64,11 @@ function compile(source) {
     return first.replace(/^.*error: /, '')
   }
 }
-console.log(compile('const a = b?.c ?? 1'))
+console.log(compile('class Pin { static #k = 1 }'))
 console.log(compile('const f = async () => 1'))
-console.log(compile('async function g() { }'))
+console.log(compile('async function* g() {}'))
 fs.rmSync(dir, { recursive: true })`,
-    answer: 'ok · async functions are unsupported · ok',
+    answer: 'ok · ok · async generators are unsupported',
   },
   {
     code: `import { execFileSync } from 'child_process'
@@ -76,10 +77,10 @@ import os from 'os'
 import path from 'path'
 import { transformSync } from '@babel/core'
 
-const rn = path.dirname(
-  require.resolve('react-native/package.json'))
-const hermesc = path.join(rn,
-  'sdks/hermesc/win64-bin/hermesc.exe')
+const hc = path.dirname(
+  require.resolve('hermes-compiler/package.json'))
+const hermesc = path.join(hc,
+  'hermesc/win64-bin/hermesc.exe')
 const dir = fs.mkdtempSync(
   path.join(os.tmpdir(), 'h'))
 function compile(source) {
@@ -100,9 +101,9 @@ const babel = (source) => transformSync(source, {
   filename: 'app.js', babelrc: false,
   configFile: false,
 }).code
-const out = babel('class Pin { #code = 1234 }')
-console.log(out.includes('#'), compile(out))
+const out = babel('const re = /[a-z--[aeiou]]/v')
+console.log(out.includes('/v'), compile(out))
 fs.rmSync(dir, { recursive: true })`,
-    answer: 'false ok',
+    answer: 'true Invalid regular expression: Invalid flags',
   },
 ]

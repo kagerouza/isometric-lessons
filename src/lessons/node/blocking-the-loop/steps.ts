@@ -3,7 +3,7 @@ import type { BaseStep } from '../../../components/LessonPlayer'
 /**
  * "Blocking the loop" as pure data: one full snapshot per step.
  *
- * Output verified with Node 20 (10 runs, same order every time). Real timings differ by a few ms
+ * Output verified with Node 26.15 (10 runs, same order every time). Real timings differ by a few ms
  * per run (sync job done 501 ms, timer A 504–506 ms, slice 5 done 1005–1008 ms), so the console
  * shows stable rounded values with a ~ and step 5's caption says so.
  */

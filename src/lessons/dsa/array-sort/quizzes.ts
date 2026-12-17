@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run in real Node 20 (scripts/check-dsa-lesson.mjs);
+ * Quiz code and answers: language-neutral. Each was run in real Node 26.15 / V8 14.6 (scripts/check-dsa-lesson.mjs);
  * answers are the printed output, verbatim (printed lines joined with " · "). Call counts are V8's.
  */
 export const quizzes = [
@@ -12,7 +12,7 @@ a.sort((x, y) => {
 })
 console.log(a)
 console.log(a.length, calls)`,
-    answer: '[ 1, 2, 3, undefined, <1 empty item> ] · 5 4',
+    answer: '[ 1, 2, 3, undefined, <1 empty item> ] · 5 3',
   },
   {
     code: `const a = [5, 1, 4, 2, 3]

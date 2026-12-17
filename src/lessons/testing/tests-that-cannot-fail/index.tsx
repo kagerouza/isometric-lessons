@@ -68,7 +68,7 @@ export default function TestsThatCannotFailLesson() {
                 'Test errors with assert.rejects or assert.throws, never with try/catch, so a missing error fails the test.',
                 'Write expected values as literals worked out by hand. Never compute them with the code under test.',
                 'Use strictEqual and deepStrictEqual. Loose equal lets 50 equal "50.00".',
-                'Read the runner’s warnings: “asynchronous activity after the test ended” means an assertion did not count.',
+                'Read the runner’s diagnostics: “generated asynchronous activity after the test ended” means an assertion did not count, even though the test shows ✔.',
               ]}
             />
           </Section>
@@ -77,7 +77,7 @@ export default function TestsThatCannotFailLesson() {
             <Traps>
               <Trap title="expect.assertions exists for a reason">
                 Jest and Vitest can count assertions: <Code>expect.assertions(1)</Code> fails a test in which no
-                assertion ran. node:test has <Code>t.plan(n)</Code> from Node 22.2. On Node 20 the answer is
+                assertion ran. node:test has <Code>t.plan(n)</Code> from Node 22.2. Without it, the answer is
                 assert.rejects, and seeing the test fail once.
               </Trap>
               <Trap title="Lint can catch the missing await">
@@ -90,9 +90,11 @@ export default function TestsThatCannotFailLesson() {
                 pull request, check that its new tests fail on the old code.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with the built-in runner (<Code>node:test</Code>, <Code>node:assert</Code>)
-                and a small reporter that prints ✔ / ✖ lines without timings. The warning line is Node’s own, cut to its
-                first sentence; the default reporter prints it as a diagnostic that is easy to miss.
+                The sample runs in Node 26 with the built-in runner (<Code>node:test</Code>, <Code>node:assert</Code>)
+                and a small reporter that prints ✔ / ✖ lines without timings. The <Code>ℹ Error</Code> line is Node’s
+                own, cut to its first sentence; the rest says the error “would have caused the test to fail, but instead
+                triggered an unhandledRejection event”. Node 20 printed the same line as a Warning. Either way it comes
+                after the tests, as a diagnostic that is easy to miss, and the test still counts as passed.
               </Trap>
             </Traps>
           </Section>
@@ -104,7 +106,7 @@ export default function TestsThatCannotFailLesson() {
                 question="Would you approve this test? FREE is not a valid code. What does the runner print?"
                 code={quizzes[0].code}
                 answer={quizzes[0].answer}
-                explanation="No. forEach ignores the promises its async callback returns, so the test ends before any check runs and passes. FREE fails after the end and only shows up as a warning. Use for…of with await, or await Promise.all(codes.map(…))."
+                explanation="No. forEach ignores the promises its async callback returns, so the test ends before any check runs and passes. FREE fails after the end: Node prints it as an error below the tests, but the test still counts as passed. Under node --test the run exits with code 1, yet the test itself reads ✔. Use for…of with await, or await Promise.all(codes.map(…))."
               />
               <Quiz
                 filename="predict.js"

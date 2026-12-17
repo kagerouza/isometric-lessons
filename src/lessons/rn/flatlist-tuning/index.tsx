@@ -97,7 +97,7 @@ export default function FlatlistTuningLesson() {
                 rows re-render, and how heavy each one is.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs React Native 0.80’s real JavaScript (FlatList, memo and the renderer) under Jest with
+                The sample runs React Native 0.89’s real JavaScript (FlatList, memo and the renderer) under Jest with
                 React Native’s test setup; the native views are its mocks, so there is no phone and no frame timing.
                 The counts are real. React’s re-render rules themselves are in{' '}
                 <LessonLink course="react" slug="why-rerender">

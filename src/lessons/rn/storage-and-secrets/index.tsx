@@ -97,7 +97,7 @@ export default function StorageAndSecretsLesson() {
                 bundle. A key behind a runtime check, such as a feature flag, stays (quiz 3).
               </Trap>
               <Trap title="What the console shows">
-                The sample runs under Jest with React Native 0.80’s test setup. AsyncStorage and the Keychain are
+                The sample runs under Jest with React Native 0.89’s test setup. AsyncStorage and the Keychain are
                 modelled because neither library is installed; the model AsyncStorage writes plain JSON, as the real one
                 does. The build is real: esbuild inlines the variable and React Native’s own Hermes compiler, run with{' '}
                 <Code>-O</Code> as release builds are, makes the bundle that is searched. The same rules on the server

@@ -138,7 +138,14 @@ export function Search() {
   }, [open])
 
   // Opening a lesson changes the route: close.
-  useEffect(() => close(), [pathname])
+  const [shownPath, setShownPath] = useState(pathname)
+  if (pathname !== shownPath) {
+    setShownPath(pathname)
+    setOpen(false)
+    setPicking(false)
+    setQuery('')
+    setActive(0)
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

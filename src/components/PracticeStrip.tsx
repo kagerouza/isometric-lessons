@@ -1,6 +1,6 @@
 import { LangLink, useT } from '../i18n'
 import { ui } from '../i18n/ui'
-import { PRACTICE } from './CourseMenu'
+import { PRACTICE } from '../learn/practice'
 
 /** The cross-course practice pages (paths, review gym, concepts), also in the navbar's Practice menu. */
 export function PracticeStrip() {

@@ -170,7 +170,7 @@ export function ArticleAz() {
             question="close() keep-alive connection-da request emal olunarkən çağırılır. Sətirlər hansı sırayla çap olunur?"
             code={quizzes[1].code}
             answer={quizzes[1].answer}
-            explanation="close() dərhal qayıdır, handler bitir və cavabını göndərir, yalnız həmin connection boş qalanda Node 20 onu bağlayır və callback çağırır. Drain budur: heç bir request kəsilmir və yeni heç nə girmir."
+            explanation="close() dərhal qayıdır, handler bitir və cavabını göndərir, yalnız həmin connection boş qalanda Node onu bağlayır və callback çağırır. Drain budur: heç bir request kəsilmir və yeni heç nə girmir."
           />
           <Quiz
             filename="predict.js"

@@ -125,7 +125,7 @@ export function ArticleAz() {
             yanındakı əllə yazılmış route-da yaranır: <Code>res.sendFile(req.query.file)</Code>.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də özünün yaradıb sildiyi temp qovluqda işləyir. Windows-da shell cmd.exe-dir; sh{' '}
+            Nümunə Node 26-da özünün yaradıb sildiyi temp qovluqda işləyir. Windows-da shell cmd.exe-dir; sh{' '}
             <Code>&amp;&amp;</Code>-ı eyni cür bölür. Inject olunan əmr yalnız bir söz çap edir.
           </Trap>
         </Traps>

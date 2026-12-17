@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 and node:crypto only (`node scripts/check-pg-lesson.mjs src/lessons/sec/password-hashing`).
+ * Run with Node 26.15 and node:crypto only (`node scripts/check-pg-lesson.mjs src/lessons/sec/password-hashing`).
  * Output copied verbatim; identical over repeated runs. The scrypt timing is printed bucketed (> 10 ms with N =
  * 2^14, about 30–60 ms on a laptop); the salts and keys themselves are random and never printed.
  */

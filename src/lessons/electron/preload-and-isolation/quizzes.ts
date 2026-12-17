@@ -54,7 +54,7 @@ app.whenReady().then(async () => {
   app.quit()
 })
 // @file: preload.js
-for (const name of ['events', 'path', 'fs']) {
+for (const name of ['electron', 'events', 'fs']) {
   try {
     require(name)
     console.log(name, 'ok')
@@ -64,7 +64,7 @@ for (const name of ['events', 'path', 'fs']) {
 }
 // @file: index.html
 <p>hi</p>`,
-    answer: "events ok · path missing · fs missing",
+    answer: "electron ok · events missing · fs missing",
   },
   {
     code: `const electron = require('electron')

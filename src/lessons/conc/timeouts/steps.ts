@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 (`node scripts/check-pg-lesson.mjs src/lessons/conc/timeouts`; no database is used). Output
+ * Run with Node 26.15 (`node scripts/check-pg-lesson.mjs src/lessons/conc/timeouts`; no database is used). Output
  * copied verbatim; identical over repeated runs. The client and the slow server are one script talking to itself on
  * localhost. Real waits: a 50 ms client limit against 150 ms of server work, wide enough apart that the order never
  * changes, and a warm-up fetch first loads undici (the first fetch takes ~30 ms before it sends anything; without it

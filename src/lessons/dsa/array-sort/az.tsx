@@ -34,19 +34,19 @@ export const steps: StepCopy = [
       'İndi obyektləri age üzrə sırala. İki cüt bərabərdir: Ann və Cy 30, Bob və Di 25 yaşındadır. Onların input sırası ilə nə baş verdiyinə bax.',
   },
   {
-    title: 'Əvvəlcə run axtar',
+    title: 'Bob Ann-dan əvvələ keçir',
     caption:
-      'V8-in TimSort-u əvvəlcə input-un nə qədərinin artıq sırada olduğunu ölçür. Bob ilə Ann -5 verir, azalan cütdür, ona görə tərsinə çevrilir. Cy ilə Bob 5 verir və bu run-ı bitirir.',
+      'Bu qədər qısa array-də run axtarışı olmur: V8 birbaşa binary insertion-a keçir və hər elementi özündən əvvəlki sıralı hissəyə yerləşdirir. Bob ilə Ann -5 verir, ona görə Bob qabağa keçir. Bir çağırış.',
   },
   {
     title: 'Cy Ann ilə bərabərdir və arxaya gedir',
     caption:
-      'Qısa run binary insertion ilə tamamlanır. Cy ilə Ann 0 verir. Bərabərlikdə yeni element artıq yerləşdirilmişin arxasına gedir, ona görə Cy Ann-ın arxasına düşür. İndiyədək üç çağırış.',
+      'Cy üçün Bob, Ann içində binary search ortadan, Ann-dan başlayır. Cy ilə Ann 0 verir. Bərabərlikdə yeni element artıq yerləşdirilmişin arxasına gedir, ona görə Cy Ann-ın arxasına düşür. İndiyədək iki çağırış.',
   },
   {
     title: 'Di Bob-un arxasına girir',
     caption:
-      'Axtarış prefix-i yarıya bölür: Di ilə Ann -5-dir, ona görə sola bax; Di ilə Bob 0-dır, ona görə Bob-dan sonra get. Dörd element üçün beş çağırış.',
+      'Axtarış Bob, Ann, Cy-ı yarıya bölür: Di ilə Ann -5-dir, ona görə sola bax; Di ilə Bob 0-dır, bərabərdir, ona görə Bob-dan sonra get. Dörd element üçün dörd çağırış.',
   },
   {
     title: 'Stable: bərabərlər sıralarını saxlayır',
@@ -56,12 +56,12 @@ export const steps: StepCopy = [
   {
     title: 'Artıq sıralı: bir run',
     caption:
-      'TimSort əvvəlcə run-ları, yəni artıq sırada olan hissələri axtarır. Sıralı array bir run-dır: 8 element üçün 7 müqayisə, heç nə yerindən tərpənmir və sort bitir.',
+      '8 elementdən başlayaraq TimSort əvvəlcə run-ları, yəni artıq sırada olan hissələri axtarır. Sıralı array bir run-dır: 8 element üçün 7 müqayisə, heç nə yerindən tərpənmir və sort bitir.',
   },
   {
     title: 'sort əslində nədir',
     caption:
-      'V8-də: TimSort, run-ları tapan və qısa hissələr üçün insertion istifadə edən merge sort. Ən pis halda O(n log n), sıralı input-da O(n), stable-dır və kopyanı yox, sənin array-ini yenidən düzür.',
+      'V8-də: TimSort, run-ları tapan və qısa hissələr (və 8 elementdən az bütöv array-lər) üçün binary insertion istifadə edən merge sort. Ən pis halda O(n log n), uzun sıralı input-da O(n), stable-dır və kopyanı yox, sənin array-ini yenidən düzür.',
   },
 ]
 
@@ -76,7 +76,8 @@ export function ArticleAz() {
           string kimi müqayisə olunur; varsa, sənin funksiyan qərar verir; sort <Term>stable</Term>-dır;{' '}
           <Code>undefined</Code> və hole-lar sona gedir; array-in özü yenidən düzülür. Engine isə V8-də 7.0 versiyasından
           bəri <Term>TimSort</Term>-dur: artıq sırada olan <Term>run</Term>-ları tapır, qısalarını binary insertion ilə
-          tamamlayır və run-ları merge edir.
+          tamamlayır və run-ları merge edir. Node 26-da 8 elementdən az array run axtarışını keçir və yalnız binary
+          insertion ilə sıralanır.
         </p>
         <KeyList>
           <KeyItem swatch="bg-webapi" name="Default sıra">
@@ -88,8 +89,8 @@ export function ArticleAz() {
             Ardıcıl olmalıdır: eyni cüt, hər dəfə eyni cavab.
           </KeyItem>
           <KeyItem swatch="bg-micro" name="Run">
-            artıq artan (və ya ciddi azalan, TimSort onu tərsinə çevirir) hissə. Sıralı input bir run-dır və n − 1
-            müqayisəyə başa gəlir.
+            artıq artan (və ya ciddi azalan, TimSort onu tərsinə çevirir) hissə. 8 və daha çox elementli sıralı input bir
+            run-dır və n − 1 müqayisəyə başa gəlir.
           </KeyItem>
         </KeyList>
       </Section>
@@ -123,8 +124,9 @@ export function ArticleAz() {
             mutasiyadır. <Code>toSorted()</Code> və ya <Code>[...items].sort()</Code> istifadə et.
           </Trap>
           <Trap title="Saylar V8-ə aiddir">
-            Buradakı comparator çağırış sayları Node 20-dən gəlir. Onlar TimSort-un necə işlədiyini göstərir, amma başqa
-            engine və ya versiya comparator-u fərqli sayda çağıra bilər. Heç vaxt saya və ya çağırış sırasına güvənmə.
+            Buradakı comparator çağırış sayları Node 26-dan (V8 14.6) gəlir. Onlar TimSort-un necə işlədiyini göstərir,
+            amma başqa engine və ya versiya comparator-u fərqli sayda çağıra bilər: Node 20 dörd nəfəri 4 yox, 5
+            çağırışla sıralayırdı. Heç vaxt saya və ya çağırış sırasına güvənmə.
           </Trap>
         </Traps>
       </Section>
@@ -135,7 +137,7 @@ export function ArticleAz() {
             question="Sıralamadan sonra array necədir və comparator neçə dəfə çağırıldı?"
             code={quizzes[0].code}
             answer={quizzes[0].answer}
-            explanation="sort müqayisədən əvvəl undefined-ı və hole-ları kənara çıxarır: comparator-a yalnız 3, 1 və 2 çatır. undefined onlardan sonra, hole isə ondan da sonra qoyulur, length isə 5 olaraq qalır."
+            explanation="sort müqayisədən əvvəl undefined-ı və hole-ları kənara çıxarır: comparator-a yalnız 3, 1 və 2 çatır və binary insertion onları 3 çağırışla yerləşdirir. undefined onlardan sonra, hole isə ondan da sonra qoyulur, length isə 5 olaraq qalır."
           />
           <Quiz
             question="Birinci comparator boolean qaytarır. İki sətir nə çap edir?"

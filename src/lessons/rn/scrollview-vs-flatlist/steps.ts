@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs
+ * Run with React Native 0.89's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs
  * src/lessons/rn/scrollview-vs-flatlist`): ScrollView, FlatList, VirtualizedList and the renderer are real, the native
  * views are React Native's test mocks. Native would send the layout and scroll events; the sample sends them with
  * fireEvent and drains FlatList's batching timers with Jest's fake timers. Output copied verbatim; identical over
@@ -20,15 +20,15 @@ function Row({ n }) {
 }
 const rows = [...Array(300).keys()]
 
-render(<ScrollView>
+await render(<ScrollView>
   {rows.map((n) => <Row key={n} n={n} />)}
 </ScrollView>)
 console.log('ScrollView rendered', renders)
-screen.unmount()
+await screen.unmount()
 
 renders = 0
 let ends = 0
-render(<FlatList testID="list" data={rows}
+await render(<FlatList testID="list" data={rows}
   renderItem={({ item }) => <Row n={item} />}
   getItemLayout={(_, i) =>
     ({ length: 50, offset: 50 * i, index: i })}
@@ -40,9 +40,10 @@ console.log('FlatList first render', renders)
 const list = screen.getByTestId('list')
 const size = { width: 400, height: 800 }
 const layout = { x: 0, y: 0, ...size }
-fireEvent(list, 'layout',
+await fireEvent(list, 'layout',
   { nativeEvent: { layout } })
-fireEvent(list, 'contentSizeChange', 400, 15000)
+await fireEvent(list, 'contentSizeChange',
+  400, 15000)
 const scroll = (y) => fireEvent.scroll(list, {
   nativeEvent: { contentOffset: { x: 0, y },
     layoutMeasurement: size,
@@ -64,9 +65,9 @@ const settle = async () => {
     '), renders ' + renders
 }
 console.log('measured:', await settle())
-scroll(7500)
+await scroll(7500)
 console.log('at row 150:', await settle())
-scroll(14200)
+await scroll(14200)
 console.log('at the end:', await settle())
 console.log('onEndReached:', ends)`
 
@@ -144,7 +145,7 @@ export const steps: Step[] = [
     title: 'Measured: three screens',
     caption:
       'Once native reports the list is 800 tall, FlatList fills a window of 5 screens: 2 above, the visible one, 2 below. At the top there is nothing above, so 3 screens: rows 0-47.',
-    line: 57,
+    line: 58,
     kind: 'FlatList',
     js: [data, renders(48)],
     list: props(),
@@ -155,7 +156,7 @@ export const steps: Step[] = [
     title: 'Scrolled to row 150',
     caption:
       'The window moves: rows 117-197 render, rows 10-116 unmount. Rows 0-9 stay mounted so scrolling back to the top is instant. 91 rows mounted out of 300.',
-    line: 59,
+    line: 60,
     kind: 'FlatList',
     js: [data, renders(133)],
     list: props(),
@@ -166,7 +167,7 @@ export const steps: Step[] = [
     title: 'At the end',
     caption:
       'Near the bottom the window is 2 screens above plus the last screen: rows 251-299. Everything in between was unmounted, so memory stays flat however long the list is.',
-    line: 61,
+    line: 62,
     kind: 'FlatList',
     js: [data, renders(186)],
     list: props(),
@@ -177,7 +178,7 @@ export const steps: Step[] = [
     title: 'onEndReached fires once',
     caption:
       'At the bottom FlatList calls onEndReached, once for this length of data. With no onEndReachedThreshold it waits until 2 px from the end; 0.5 starts the next page half a screen early.',
-    line: 62,
+    line: 63,
     kind: 'FlatList',
     js: [data, p('ends', 'ends: 1', 'run')],
     list: [...props(), p('end', 'onEndReached', 'run')],

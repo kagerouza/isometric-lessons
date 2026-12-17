@@ -110,7 +110,7 @@ export function ArticleAz() {
         <Rules
           items={[
             'Hər yeni connection request-in ilk byte-ından əvvəl bir handshake round trip-i aparır; reuse onu ötürür.',
-            'Node 20-də global http agent connection-ları açıq saxlayır; yeni Agent isə yalnız keepAlive: true ilə.',
+            'Node 26-da global http agent connection-ları açıq saxlayır; yeni Agent isə yalnız keepAlive: true ilə.',
             'Paralel request-lərə paralel connection-lar lazımdır: boş socket yoxdursa, pool maxSockets-ə qədər yenisini açır.',
             'req.reusedSocket request-in mövcud connection-a minib-minmədiyini deyir.',
             'Yeni connection kiçik congestion window (təxminən 10 paket) ilə başlayır və hər round trip-də böyüyür.',

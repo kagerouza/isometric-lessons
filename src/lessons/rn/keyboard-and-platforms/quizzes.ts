@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -14,7 +14,7 @@ import { render, fireEvent, screen, act } from
   '@testing-library/react-native'
 
 // The chat screen sits under a 100 px header.
-render(
+await render(
   <KeyboardAvoidingView testID="kav"
     behavior="padding" style={{ flex: 1 }}>
     <TextInput placeholder="Message" />
@@ -25,8 +25,8 @@ render(
 const kav = screen.getByTestId('kav')
 const layout = { x: 0, y: 0, width: 390,
   height: 744 }
-await act(async () => fireEvent(kav, 'layout',
-  { persist() {}, nativeEvent: { layout } }))
+await fireEvent(kav, 'layout',
+  { persist() {}, nativeEvent: { layout } })
 const kb = { screenX: 0, screenY: 508,
   width: 390, height: 336 }
 await act(async () => DeviceEventEmitter.emit(
@@ -54,14 +54,14 @@ const behavior = Platform.select({
   ios: 'padding',
   native: 'height',
 })
-render(<KeyboardAvoidingView testID="kav"
+await render(<KeyboardAvoidingView testID="kav"
   behavior={behavior} style={{ flex: 1 }} />)
 
 const kav = screen.getByTestId('kav')
 const layout = { x: 0, y: 0, width: 390,
   height: 844 }
-await act(async () => fireEvent(kav, 'layout',
-  { persist() {}, nativeEvent: { layout } }))
+await fireEvent(kav, 'layout',
+  { persist() {}, nativeEvent: { layout } })
 const kb = { screenX: 0, screenY: 508,
   width: 390, height: 336 }
 await act(async () => DeviceEventEmitter.emit(
@@ -92,9 +92,9 @@ function Composer() {
 }
 
 // The user opens the composer, leaves, comes back.
-render(<Composer />)
-screen.unmount()
-render(<Composer />)
+await render(<Composer />)
+await screen.unmount()
+await render(<Composer />)
 await act(async () => DeviceEventEmitter.emit(
   'keyboardDidShow',
   { endCoordinates: { height: 336 } }))

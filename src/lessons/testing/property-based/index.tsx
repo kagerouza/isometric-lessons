@@ -125,7 +125,7 @@ export default function PropertyBasedLesson() {
                 question="Three properties over every bill from 0 to 20 cents and 1 to 5 people. Which hold?"
                 code={quizzes[2].code}
                 answer={quizzes[2].answer}
-                explanation="The first two hold for the buggy code: there is one share per person and none is negative. Only the sum catches the bug, and the first failure in order is 1 cent between 2. Each property alone is a weak test; together they describe the function."
+                explanation="The first two hold for the buggy code: there is one share per person and none is negative. Only the sum catches the bug, and the first failure in order is 1 cent between 2: the parts add up to 0, not 1 (Node 26 adds that comparison to the message). Each property alone is a weak test; together they describe the function."
               />
             </div>
           </Section>

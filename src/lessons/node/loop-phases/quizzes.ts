@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, each run with Node 20 at least 50 times. */
+/** Quiz code and answers: language-neutral, each run with Node 26.15 at least 50 times. */
 export const quizzes = [
   {
     // 60 runs: timeout first 37 times, immediate first 23 times.

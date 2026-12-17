@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node source-maps.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/source-maps`).
+ * Run with real Node 26.15 (`node source-maps.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/source-maps`).
  * Output copied verbatim. The mappings were made for this lesson from the original file below; V8 reports the
  * failing property access at column 29 (1-based) of the bundle.
  *

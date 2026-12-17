@@ -84,7 +84,7 @@ export default function RecursiveTypesLesson() {
             <Traps>
               <Trap title="Wrapping the call breaks tail position">
                 <Code>{"T['length'] extends N ? T : [0, ...Build<N, [...T, 0]>]"}</Code> looks almost the same, but the
-                recursive call is inside a tuple. In TypeScript 5.8 that version handles 45 levels and fails with TS2589
+                recursive call is inside a tuple. In TypeScript 6.0 that version handles 45 levels and fails with TS2589
                 at 50. Keep the recursive call as the whole branch, and carry the result in an accumulator parameter.
               </Trap>
               <Trap title="DeepReadonly also freezes arrays and functions">

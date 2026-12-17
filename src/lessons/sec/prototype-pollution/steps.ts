@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 (`node scripts/check-pg-lesson.mjs src/lessons/sec/prototype-pollution`). Output copied verbatim;
+ * Run with Node 26.15 (`node scripts/check-pg-lesson.mjs src/lessons/sec/prototype-pollution`). Output copied verbatim;
  * identical over repeated runs. The sample deletes Object.prototype.isAdmin after part 1 so part 2 starts clean.
  */
 export const code = `// PATCH /settings: merge the body into saved

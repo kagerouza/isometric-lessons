@@ -157,7 +157,7 @@ export function ArticleAz() {
             question="0-dan 20 sentə və 1-dən 5 nəfərə qədər hər hesab üzərində üç property. Hansılar doğrudur?"
             code={quizzes[2].code}
             answer={quizzes[2].answer}
-            explanation="İlk ikisi bug-lı kod üçün doğrudur: hər nəfərə bir pay var və heç biri mənfi deyil. Bug-ı yalnız cəm tutur və sırada ilk xəta 2 nəfər arasında 1 sentdir. Hər property tək halda zəif test-dir; birlikdə funksiyanı təsvir edirlər."
+            explanation="İlk ikisi bug-lı kod üçün doğrudur: hər nəfərə bir pay var və heç biri mənfi deyil. Bug-ı yalnız cəm tutur və sırada ilk xəta 2 nəfər arasında 1 sentdir: paylar 1 yox, 0 edir (Node 26 bu müqayisəni message-ə əlavə edir). Hər property tək halda zəif test-dir; birlikdə funksiyanı təsvir edirlər."
           />
         </div>
       </Section>

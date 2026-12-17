@@ -31,7 +31,7 @@ export default function HiddenClassesLesson() {
       <Article>
         <Section title="The mental model">
           <p>
-            Everything in this lesson is an <Term>engine detail</Term> of V8 (Chrome, Node, Deno), checked on Node 20. The
+            Everything in this lesson is an <Term>engine detail</Term> of V8 (Chrome, Node, Deno), checked on Node 26. The
             language spec only says objects are collections of properties; it says nothing about shapes or caches. Other
             engines use similar ideas under other names (SpiderMonkey and JavaScriptCore call them shapes and structures).
           </p>

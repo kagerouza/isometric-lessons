@@ -1,9 +1,10 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node lost-errors.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/lost-errors`).
+ * Run with real Node 26.15 (`node lost-errors.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/lost-errors`).
  * Output copied verbatim. The unhandledRejection line always prints last: Node checks for unhandled rejections after
- * the synchronous code and its microtasks have run. The JSON.parse message is V8's wording in Node 20.
+ * the synchronous code and its microtasks have run. The JSON.parse message is V8's wording in Node 26.15 (V8 14
+ * added "(line 1 column 2)").
  */
 export const code = `// Where did it come from? First frame, or why not.
 const where = (e) => e instanceof Error
@@ -73,7 +74,7 @@ const i = (id: string, label: string, state: Item['state']): Item => ({ id, labe
 
 const O1 = '1 no stack (a string)'
 const O2 = '2 load failed undefined'
-const O3 = "3 Expected property name or '}' in JSON at position 1"
+const O3 = "3 Expected property name or '}' in JSON at position 1 (line 1 column 2)"
 const O4 = '4 sync code done'
 const O5 = '5 unhandled: disk full'
 

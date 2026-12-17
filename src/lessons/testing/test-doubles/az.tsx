@@ -135,7 +135,7 @@ export function ArticleAz() {
             dərsinin mövzusudur.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də <Code>node:test</Code> və vaxtsız ✔ / ✖ sətirləri çap edən kiçik reporter ilə işləyir. Spy{' '}
+            Nümunə Node 26-da <Code>node:test</Code> və vaxtsız ✔ / ✖ sətirləri çap edən kiçik reporter ilə işləyir. Spy{' '}
             <Code>t.mock.fn</Code>-dir; başqa test library işlədilmir.
           </Trap>
         </Traps>

@@ -1,6 +1,6 @@
 /**
  * Quiz code and answers: language-neutral. Each `// name.js` section was saved as its own file
- * and the first one run with Node 20.11. Output copied verbatim (stderr lines prefixed).
+ * and the first one run with Node 26.15. Output copied verbatim (stderr lines prefixed).
  */
 export const quizzes = [
   {

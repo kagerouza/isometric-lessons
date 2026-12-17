@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node minimal-repro.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/minimal-repro`).
+ * Run with real Node 26.15 (`node minimal-repro.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/minimal-repro`).
  * Output copied verbatim. The tries behind each cut were traced with a logging copy of shrink(): 2 at n = 2, then
  * the cut at try 4 (p4–p7), 6 (p8–p11), 9 (p0, p1), 12 (p14, p15), 15 (p2), 18 (p13), and two last tries that pass.
  */

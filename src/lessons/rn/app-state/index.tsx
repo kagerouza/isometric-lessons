@@ -97,7 +97,7 @@ export default function AppStateLesson() {
                 away, until the next tick (step 6).
               </Trap>
               <Trap title="What the console shows">
-                The sample runs React Native 0.80’s real JavaScript (the components, effects and renderer) under Jest
+                The sample runs React Native 0.89’s real JavaScript (the components, effects and renderer) under Jest
                 with React Native’s test setup, which mocks AppState: the sample plays the OS, delivering change events
                 to the live listeners and moving the clock without running timers, which is what a suspended app sees.
                 There is no phone; on Android the timing of suspension differs, the rules don’t. Effect cleanup itself

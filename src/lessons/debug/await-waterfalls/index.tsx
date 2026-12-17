@@ -100,7 +100,7 @@ export default function AwaitWaterfallsLesson() {
               </Trap>
               <Trap title="What the console shows">
                 The sample rounds every time to the nearest 100 ms, so the output is the same on every run. Real timings
-                have a few milliseconds of overhead on top. Run with Node 20.
+                have a few milliseconds of overhead on top. Run with Node 26.15.
               </Trap>
             </Traps>
           </Section>

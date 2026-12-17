@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-/** EventEmitter internals. Run with Node 20.11 (`node event-emitter.js`); output copied verbatim. */
+/** EventEmitter internals. Run with Node 26.15 (`node event-emitter.js`); output copied verbatim. */
 export const code = `const EventEmitter = require('node:events');
 const bus = new EventEmitter();
 

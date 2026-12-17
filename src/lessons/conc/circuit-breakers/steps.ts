@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 (`node scripts/check-pg-lesson.mjs src/lessons/conc/circuit-breakers`). Output copied verbatim;
+ * Run with Node 26.15 (`node scripts/check-pg-lesson.mjs src/lessons/conc/circuit-breakers`). Output copied verbatim;
  * identical over repeated runs. Everything is simulated: `now` is a fake clock in seconds that the loop advances by 10,
  * and charge() is a fake payment API that throws until t = 60. A real failing call would also wait for its timeout.
  */

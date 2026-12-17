@@ -96,7 +96,7 @@ export function GymPage() {
   const [at, setAt] = useState(0)
   const [revealed, setRevealed] = useState(false)
 
-  const now = Date.now()
+  const [now] = useState(Date.now)
   const seen = pool.filter((r) => progress.cards[cardId(r)]).length
   const due = pool.filter((r) => progress.cards[cardId(r)]?.due <= now).length
   const card = set[at]

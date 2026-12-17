@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.80 under Jest), three
+ * Quiz code and answers: language-neutral. Each was run with scripts/check-rn.mjs (React Native 0.89 under Jest), three
  * times with identical output; answers are the printed lines, joined with " · ".
  */
 export const quizzes = [
@@ -18,7 +18,7 @@ function Row({ n }) {
   return <Text>row {n}</Text>
 }
 const rows = [...Array(300).keys()]
-render(
+await render(
   <ScrollView>
     <Text>Header</Text>
     <FlatList testID="list" data={rows}
@@ -33,8 +33,9 @@ render(
 const list = screen.getByTestId('list')
 const box = { x: 0, y: 0, width: 400,
   height: 15000 }
-fireEvent(list, 'contentSizeChange', 400, 15000)
-fireEvent(list, 'layout',
+await fireEvent(list, 'contentSizeChange',
+  400, 15000)
+await fireEvent(list, 'layout',
   { nativeEvent: { layout: box } })
 for (let last = -1; last !== renders;) {
   last = renders
@@ -58,7 +59,7 @@ function Row({ n }) {
     </Text>
   )
 }
-render(<FlatList testID="list"
+await render(<FlatList testID="list"
   data={[...Array(30).keys()]}
   renderItem={({ item }) => <Row n={item} />}
   getItemLayout={(_, i) =>
@@ -70,19 +71,20 @@ const list = screen.getByTestId('list')
 const view = { width: 400, height: 800 }
 const full = { width: 400, height: 6000 }
 const scrollTo = async (y) => {
-  fireEvent.scroll(list, { nativeEvent: {
+  await fireEvent.scroll(list, { nativeEvent: {
     contentOffset: { x: 0, y },
     layoutMeasurement: view, contentSize: full } })
   for (let i = 0; i < 5; i++)
     await act(async () => jest.runAllTimers())
 }
-fireEvent(list, 'layout', { nativeEvent:
+await fireEvent(list, 'layout', { nativeEvent:
   { layout: { x: 0, y: 0, ...view } } })
-fireEvent(list, 'contentSizeChange', 400, 6000)
+await fireEvent(list, 'contentSizeChange',
+  400, 6000)
 await scrollTo(0)
 const row5 = () =>
   screen.getByText(/row 5$/).props.children
-fireEvent.press(screen.getByText('row 5'))
+await fireEvent.press(screen.getByText('row 5'))
 console.log(row5())
 await scrollTo(4000)
 const n = screen.queryAllByText(/row 5$/).length
@@ -99,7 +101,7 @@ import { render, fireEvent, screen, act } from
 jest.useFakeTimers()
 const page1 = [...Array(20).keys()]
 let loads = 0
-render(<FlatList testID="list" data={page1}
+await render(<FlatList testID="list" data={page1}
   renderItem={({ item }) => <Text>row {item}</Text>}
   getItemLayout={(_, i) =>
     ({ length: 50, offset: 50 * i, index: i })}
@@ -109,9 +111,11 @@ render(<FlatList testID="list" data={page1}
 // native: the list is 800 tall, 20 rows are 1000.
 // Nobody has scrolled.
 const list = screen.getByTestId('list')
-fireEvent(list, 'layout', { nativeEvent: { layout:
-  { x: 0, y: 0, width: 400, height: 800 } } })
-fireEvent(list, 'contentSizeChange', 400, 1000)
+await fireEvent(list, 'layout', { nativeEvent: {
+  layout: { x: 0, y: 0, width: 400, height: 800 },
+} })
+await fireEvent(list, 'contentSizeChange',
+  400, 1000)
 for (let i = 0; i < 5; i++)
   await act(async () => jest.runAllTimers())
 console.log('next page loads:', loads)`,

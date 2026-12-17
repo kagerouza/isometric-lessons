@@ -36,7 +36,8 @@ export default function ArraySortLesson() {
               comparator, items are compared as strings; with one, your function decides; the sort is{' '}
               <Term>stable</Term>; <Code>undefined</Code> and holes go last; the array itself is rearranged. The
               engine, in V8 since version 7.0, is <Term>TimSort</Term>: it finds <Term>runs</Term> already in order,
-              finishes short ones with binary insertion, and merges the runs.
+              finishes short ones with binary insertion, and merges the runs. In Node 26 an array of fewer than 8 items
+              skips the run search and is sorted by binary insertion alone.
             </p>
             <KeyList>
               <KeyItem swatch="bg-webapi" name="Default order">
@@ -48,8 +49,8 @@ export default function ArraySortLesson() {
                 current order. It must be consistent: same pair, same answer, every time.
               </KeyItem>
               <KeyItem swatch="bg-micro" name="Run">
-                a stretch that is already ascending (or strictly descending, which TimSort reverses). Sorted input is
-                one run and costs n − 1 comparisons.
+                a stretch that is already ascending (or strictly descending, which TimSort reverses). Sorted input of 8
+                or more items is one run and costs n − 1 comparisons.
               </KeyItem>
             </KeyList>
           </Section>
@@ -83,8 +84,9 @@ export default function ArraySortLesson() {
                 that is a mutation. Use <Code>toSorted()</Code> or <Code>[...items].sort()</Code>.
               </Trap>
               <Trap title="Counts are V8’s">
-                The comparator call counts here come from Node 20. They show how TimSort works, but another engine or
-                version may call the comparator a different number of times. Never rely on the count or the call order.
+                The comparator call counts here come from Node 26 (V8 14.6). They show how TimSort works, but another
+                engine or version may call the comparator a different number of times: Node 20 sorted the four people
+                with 5 calls, not 4. Never rely on the count or the call order.
               </Trap>
             </Traps>
           </Section>
@@ -95,7 +97,7 @@ export default function ArraySortLesson() {
                 question="What is the array after sorting, and how many times was the comparator called?"
                 code={quizzes[0].code}
                 answer={quizzes[0].answer}
-                explanation="sort takes undefined and holes out before comparing: only 3, 1 and 2 reach the comparator. undefined is put after them and the hole after that, and the length stays 5."
+                explanation="sort takes undefined and holes out before comparing: only 3, 1 and 2 reach the comparator, and binary insertion places them in 3 calls. undefined is put after them and the hole after that, and the length stays 5."
               />
               <Quiz
                 question="The first comparator returns a boolean. What do the two lines print?"

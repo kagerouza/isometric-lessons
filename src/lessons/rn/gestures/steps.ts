@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/gestures`):
+ * Run with React Native 0.89's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/gestures`):
  * PanResponder, Animated and React's state updates are real. The touches are not: on a phone the responder system in
  * React Native's renderer builds the touch history from native touch events; here `finger()` builds the same
  * touchHistory object and the test fires the responder events with it. A busy JS thread is modelled by sending the
@@ -52,20 +52,21 @@ const send = (card, i) => fireEvent(card,
 for (const fix of [false, true]) {
   console.log('---',
     fix ? 'Animated value' : 'setState')
-  render(<Card fix={fix} />)
+  await render(<Card fix={fix} />)
   const card = screen.getByTestId('card')
-  fireEvent(card, 'responderGrant', finger(0, 0))
+  await fireEvent(card, 'responderGrant',
+    finger(0, 0))
   renders = moves = 0
   // 120 Hz touch: a move every 8 ms, 5 px each
-  for (let i = 1; i <= 24; i++) send(card, i)
+  for (let i = 1; i <= 24; i++) await send(card, i)
   console.log('moves handled in JS:', moves,
     '· renders:', renders)
-  if (!fix) { screen.unmount(); continue }
+  if (!fix) { await screen.unmount(); continue }
 
   // JS is busy for 96 ms: moves 25-36 wait in
   // line, then run back to back before a frame
   const before = shown()
-  for (let i = 25; i <= 36; i++) send(card, i)
+  for (let i = 25; i <= 36; i++) await send(card, i)
   console.log('after the block: 12 moves at once,',
     before, '->', shown(), 'px')
 }`
@@ -123,7 +124,7 @@ export const steps: Step[] = [
     title: 'Every move is a render',
     caption:
       'A 192 ms drag at 120 Hz is 24 moves. Each one runs the handler in JS, and setLeft re-renders the card: 24 renders, each with its diff and commit, while the finger is still moving.',
-    line: 50,
+    line: 51,
     js: [moves(), p('renders', 'renders: 24', 'lost')],
     handler: [pr, p('h', 'setLeft(dx)', 'lost')],
     native: [touch('24 moves', 'held'), p('card', 'left: 120', 'run')],
@@ -153,7 +154,7 @@ export const steps: Step[] = [
     title: 'The moves pile up',
     caption:
       'JS is busy for 96 ms, so the 12 moves that arrive wait in line and then run back to back. The card sits still, then jumps from 120 to 180 px in one frame.',
-    line: 58,
+    line: 59,
     js: [p('busy', 'busy: 96 ms', 'lost'), p('moves', 'moves: 12', 'run')],
     handler: [pr, p('h', 'x.setValue(dx)', 'held')],
     native: [p('queue', '12 moves wait', 'lost'), p('card', 'jump to 180', 'run')],

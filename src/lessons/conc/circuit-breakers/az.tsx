@@ -121,7 +121,7 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Console nə göstərir">
             Hər şey simulyasiyadır: <Code>now</Code> loop-un 10 saniyə irəli apardığı saxta saatdır,{' '}
-            <Code>charge()</Code> isə t = 60-a qədər xəta verən saxta API-dir. Node 20 ilə işləyir və hər dəfə eyni
+            <Code>charge()</Code> isə t = 60-a qədər xəta verən saxta API-dir. Node 26.15 ilə işləyir və hər dəfə eyni
             çıxışı verir.
           </Trap>
         </Traps>

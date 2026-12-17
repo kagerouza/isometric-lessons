@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 (`node scripts/check-pg-lesson.mjs src/lessons/conc/retries-backoff`; no database is used). Output
+ * Run with Node 26.15 (`node scripts/check-pg-lesson.mjs src/lessons/conc/retries-backoff`; no database is used). Output
  * copied verbatim; identical over repeated runs. Nothing waits for real: a tick is a loop iteration of a fake clock,
  * and the jitter comes from a seeded generator (mulberry32, seed 7). LOAD and SERVED below were printed by the same
  * simulation with one extra log line (requests per tick, and how many of them the server answered).

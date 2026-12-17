@@ -84,7 +84,7 @@ export default function PrototypePollutionLesson() {
                 can turn into running a command; that is why this is treated as serious, not just a wrong boolean.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs on Node 20 in one process. It deletes <Code>Object.prototype.isAdmin</Code> after part 1
+                The sample runs on Node 26.15 in one process. It deletes <Code>Object.prototype.isAdmin</Code> after part 1
                 only so part 2 starts clean.
               </Trap>
             </Traps>

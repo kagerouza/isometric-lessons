@@ -88,7 +88,7 @@ export default function RegressionFirstLesson() {
                 points at the cause; keep an end-to-end test only if the bug was in the wiring.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with node:test. The same three tests run against three versions of the
+                The sample runs in Node 26 with node:test. The same three tests run against three versions of the
                 function (buggy, gamed, fixed), one describe block each, so the before and after are in one run.
               </Trap>
             </Traps>

@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with scripts/check-ts.mjs (TypeScript 5.8, strict) as two files: vendor.d.ts and main.ts
+// Verified with scripts/check-ts.mjs (TypeScript 6.0, strict) as two files: vendor.d.ts and main.ts
 // (`// @filename:` sections). tsc numbers lines per file: "main.ts line 2" is the import below.
 // Step 1 was checked with main.ts alone, without vendor.d.ts.
 export const code = `// vendor.d.ts

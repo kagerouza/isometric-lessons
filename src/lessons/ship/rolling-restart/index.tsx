@@ -124,7 +124,7 @@ export default function RollingRestartLesson() {
                 question="close() is called while a request is being handled on a keep-alive connection. In what order do the lines print?"
                 code={quizzes[1].code}
                 answer={quizzes[1].answer}
-                explanation="close() returns at once, the handler finishes and sends its response, and only when that connection is idle does Node 20 close it and call back. That is the drain: no request is cut, and nothing new gets in."
+                explanation="close() returns at once, the handler finishes and sends its response, and only when that connection is idle does Node close it and call back. That is the drain: no request is cut, and nothing new gets in."
               />
               <Quiz
                 filename="predict.js"

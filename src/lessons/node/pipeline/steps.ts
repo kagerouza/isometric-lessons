@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /**
- * Transform streams and pipeline() as pure data. Verified with Node 20.11 (`node pipeline.js`), same
+ * Transform streams and pipeline() as pure data. Verified with Node 26.15 (`node pipeline.js`), same
  * output on every run. Both chains start in the same tick, so their lines interleave. A separate trace
  * (close events, a check 100 ms later) confirmed the teardown order and that s1 stays open.
  */

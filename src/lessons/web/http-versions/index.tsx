@@ -80,8 +80,8 @@ export default function HttpVersionsLesson() {
                 limit. On HTTP/2 they add extra connections and defeat caching of small files.
               </Trap>
               <Trap title="Node has no HTTP/3">
-                Node’s <Code>http2</Code> module covers HTTP/2. Node 20 has no QUIC at all (newer releases only behind an
-                experimental flag) and no HTTP/3, which is why the last two steps are explained rather than run.
+                Node’s <Code>http2</Code> module covers HTTP/2. Node 26 has no usable QUIC (node:quic is experimental and doesn’t load in the standard
+                build) and no HTTP/3, which is why the last two steps are explained rather than run.
               </Trap>
               <Trap title="What the console shows">
                 The order comes from timing: <Code>/slow</Code> waits 300 ms and the others 10 ms, a margin wide enough

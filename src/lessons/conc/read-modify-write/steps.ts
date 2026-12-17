@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 (`node scripts/check-pg-lesson.mjs src/lessons/conc/read-modify-write`). Output copied verbatim;
+ * Run with Node 26.15 (`node scripts/check-pg-lesson.mjs src/lessons/conc/read-modify-write`). Output copied verbatim;
  * identical over repeated runs. The "store in another process" is simulated: a Map whose calls each await one
  * setImmediate, standing in for a round trip to Redis or a database. The interleaving is deterministic: all five
  * get() calls are sent before the first answer comes back, the way five requests behave under load.

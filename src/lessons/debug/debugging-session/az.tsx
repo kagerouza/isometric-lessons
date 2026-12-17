@@ -129,7 +129,7 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Console nə göstərir">
             Nümunə stack frame [2]-ni <Code>at fn · line N</Code> şəklində çap edir; frame [1] built-in{' '}
-            <Code>Array.push</Code>-dır. Node 20 ilə işlət.
+            <Code>Array.push</Code>-dır. Node 26.15 ilə işlət.
           </Trap>
         </Traps>
       </Section>

@@ -80,7 +80,7 @@ const OUT = [
   "page · require: function",
   "page · read: const electron = require('electron')",
   "page · saved: <app>\\settings.json",
-  "main · Error occurred in handler for 'user': Error: An object could not be cloned.",
+  "main · Error occurred in handler for 'user': [Error: An object could not be cloned.]",
   "page · user: An object could not be cloned.",
   "main · now on: http://127.0.0.1/",
   "page · site: function",

@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs
+ * Run with React Native 0.89's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs
  * src/lessons/rn/keyboard-and-platforms`): Platform, Keyboard, KeyboardAvoidingView and the event emitter are real. The
  * native side is modelled in the sample: the view's layout event and the keyboard events each OS sends (iOS: Will and
  * Did, Android: Did only) are emitted by the test. The console is the iOS run (the default). The same file run as
@@ -33,7 +33,7 @@ Keyboard.addListener('keyboardWillShow',
   () => console.log('keyboardWillShow'))
 Keyboard.addListener('keyboardDidShow',
   () => console.log('keyboardDidShow'))
-render(<Chat />)
+await render(<Chat />)
 
 // Native: a 390 × 844 screen, a keyboard 336 tall.
 // iOS sends Will (before it slides in) and Did
@@ -41,8 +41,8 @@ render(<Chat />)
 const kav = screen.getByTestId('kav')
 const layout = { x: 0, y: 0, width: 390,
   height: 844 }
-await act(async () => fireEvent(kav, 'layout',
-  { persist() {}, nativeEvent: { layout } }))
+await fireEvent(kav, 'layout',
+  { persist() {}, nativeEvent: { layout } })
 const kb = { screenX: 0, screenY: 508,
   width: 390, height: 336 }
 const e = { endCoordinates: kb }

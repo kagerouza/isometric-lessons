@@ -82,7 +82,7 @@ export default function SourceMapsLesson() {
               </Trap>
               <Trap title="What the console shows">
                 The sample decodes the map by hand so you can see every number. Columns are printed 1-based, like
-                stack traces. Run it with Node 20.
+                stack traces. Run it with Node 26.
               </Trap>
             </Traps>
           </Section>

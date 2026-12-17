@@ -99,7 +99,7 @@ export default function KeyboardAndPlatformsLesson() {
                 Visit twice and every keyboard event runs the handler twice (quiz 3).
               </Trap>
               <Trap title="What the console shows">
-                Platform, Keyboard and KeyboardAvoidingView are React Native 0.80’s real JavaScript under Jest. The native
+                Platform, Keyboard and KeyboardAvoidingView are React Native 0.89’s real JavaScript under Jest. The native
                 side is modelled: the layout and keyboard events each OS sends are emitted by the test, and the window
                 resize on Android is the OS’s job, not shown here. The console is the iOS run; the last step quotes the same
                 file run as Android. More on what a View is on each platform in{' '}

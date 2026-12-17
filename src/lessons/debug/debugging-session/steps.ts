@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node debugging-session.js`, or
+ * Run with real Node 26.15 (`node debugging-session.js`, or
  * `node scripts/check-web-lesson.mjs src/lessons/debug/debugging-session`). Output copied verbatim, identical over
  * three runs and independent of the file name. The trace line prints stack frame [2] (frame [1] is the built-in
  * Array.push) trimmed to "at fn · line N". The TypeError wording is V8's in Node 20.

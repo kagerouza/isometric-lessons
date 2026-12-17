@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, shared by the en and az articles. Each run with Node 20. */
+/** Quiz code and answers: language-neutral, shared by the en and az articles. Each run with Node 26.15. */
 export const quizzes = [
   {
     code: `const s = 'naïve 😀';

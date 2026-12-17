@@ -137,7 +137,7 @@ export function ArticleAz() {
             Runtime yoxlamasının, məsələn feature flag-in arxasındakı key qalır (quiz 3).
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə React Native 0.80-in test setup-ı ilə Jest altında işləyir. Heç bir kitabxana quraşdırılmadığı üçün
+            Nümunə React Native 0.89-un test setup-ı ilə Jest altında işləyir. Heç bir kitabxana quraşdırılmadığı üçün
             AsyncStorage və Keychain modelləşdirilib; model AsyncStorage real olan kimi adi JSON yazır. Build realdır:
             esbuild variable-ı inline edir, React Native-in öz Hermes compiler-i isə release build-lər kimi{' '}
             <Code>-O</Code> ilə axtarılan bundle-ı yaradır. Server tərəfində eyni qaydalar{' '}

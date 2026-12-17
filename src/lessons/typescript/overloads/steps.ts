@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with scripts/check-ts.mjs (TypeScript 5.8, strict). The panel shows what tsc reports:
+// Verified with scripts/check-ts.mjs (TypeScript 6.0, strict). The panel shows what tsc reports:
 // types from ^? queries and the compiler errors (the long TS2769 message is cut after its first sentence).
 export const code = `function parse(x: string): number;
 function parse(x: number): string;

@@ -49,7 +49,7 @@ export const steps: StepCopy = [
   },
   {
     title: 'Dörd hash birlikdə bitir',
-    caption: 'Təxminən ~380 ms-də dörd thread bir-birindən bir neçə ms fərqlə bitir. Hansının birinci olduğu hər run-da dəyişir.',
+    caption: 'Təxminən ~200 ms-də dörd thread bir-birindən bir neçə ms fərqlə bitir. Hansının birinci olduğu hər run-da dəyişir.',
   },
   {
     title: '#5 nəhayət thread alır',
@@ -64,12 +64,12 @@ export const steps: StepCopy = [
   {
     title: '#5 tək işləyir',
     caption:
-      '#5 yalnız thread boşalanda, ~380 ms-də başladı. İndi üç thread boş dayanır. Onun nəticəsi digərlərindən təxminən bir iş uzunluğu sonra gəlir.',
+      '#5 yalnız thread boşalanda, ~200 ms-də başladı. İndi üç thread boş dayanır. Onun nəticəsi digərlərindən təxminən bir iş uzunluğu sonra gəlir.',
   },
   {
     title: '#5 bitir',
     caption:
-      '~680 ms-də, ilk dördünün vaxtının təxminən iki qatı. Tək hash dördü birlikdə olandan bir az sürətli işləyir, ona görə dəqiq 2× deyil.',
+      '~350 ms-də, ilk dördünün vaxtının təxminən iki qatı. Tək hash dördü birlikdə olandan bir az sürətli işləyir, ona görə dəqiq 2× deyil.',
   },
   {
     title: 'Son callback',
@@ -139,12 +139,12 @@ export function ArticleAz() {
           </Trap>
           <Trap title="UV_THREADPOOL_SIZE-ı Node başlamazdan əvvəl ver">
             Onu process-i başladan environment-ə yaz (<Code>UV_THREADPOOL_SIZE=8 node app.js</Code>). Script-in içində{' '}
-            <Code>process.env.UV_THREADPOOL_SIZE</Code> mənimsətmək etibarlı deyil: Windows-da Node 20-də ilk sətir
-            olsa belə təsiri olmadı. CPU işi üçün əlavə thread-lər yalnız nüvə sayına qədər kömək edir.
+            <Code>process.env.UV_THREADPOOL_SIZE</Code> mənimsətmək yalnız pool-dan istifadə olunmamış işləsə kömək edir:
+            Node 26-da ilk sətir işləyir, Windows-da Node 20-də isə heç təsiri olmadı. CPU işi üçün əlavə thread-lər yalnız nüvə sayına qədər kömək edir.
           </Trap>
           <Trap title="Sync versiyalar pool-u tamam keçir">
             <Code>pbkdf2Sync</Code>, <Code>readFileSync</Code> və s. main thread-də işləyir və hər şeyi, timer-lər
-            daxil, bloklayır. Bu dərsdəki vaxtlar sabit dəyərlərə yuvarlaqlaşdırılıb (~380 ms); səninkilər CPU-dan
+            daxil, bloklayır. Bu dərsdəki vaxtlar sabit dəyərlərə yuvarlaqlaşdırılıb (~200 ms); səninkilər CPU-dan
             asılıdır.
           </Trap>
         </Traps>

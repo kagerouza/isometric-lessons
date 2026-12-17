@@ -113,7 +113,7 @@ export default function RemotesAreLocalLesson() {
                 question="Ben deletes the feature branch on origin. What do the two git branch -r calls print?"
                 code={quizzes[2].code}
                 answer={quizzes[2].answer}
-                explanation="A plain fetch adds and moves remote-tracking refs but never deletes them, so origin/feature lingers. --prune removes refs whose branch is gone from the remote."
+                explanation="A plain fetch adds and moves remote-tracking refs but never deletes them, so origin/feature lingers. --prune removes refs whose branch is gone from the remote. origin/HEAD is new since Git 2.48: the first fetch records which branch origin’s HEAD points to, as a clone does, and keeps it."
               />
             </div>
           </Section>

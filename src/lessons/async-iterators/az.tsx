@@ -133,7 +133,7 @@ export function ArticleAz() {
           <Trap title="Promise-lərdən ibarət array üzərində for await">
             Promise-lər loop-dan əvvəl yaradılıb, ona görə artıq paralel işləyir. Loop yalnız onların oxunma sırasını
             idarə edir. Loop hələ əvvəlkini gözləyərkən sonrakı element reject olsa, həmin rejection-ın hələ handler-i
-            yoxdur: loop-un ətrafında <Code>try/catch</Code> olsa belə, Node 20 unhandled rejection ilə dayanır.
+            yoxdur: loop-un ətrafında <Code>try/catch</Code> olsa belə, Node unhandled rejection ilə dayanır.
           </Trap>
           <Trap title="return() await-i kəsə bilməz">
             Generator <Code>yield</Code>-də yox, <Code>await</Code>-də dayanıbsa, <Code>return()</Code> çağırışı o

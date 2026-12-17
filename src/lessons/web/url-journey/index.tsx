@@ -70,7 +70,7 @@ export default function UrlJourneyLesson() {
                 and are explained, not observed; Node only tells you the handshake finished.
               </Trap>
               <Trap title="localhost can mean two addresses">
-                Without <Code>family: 4</Code>, Node 20 looks up both <Code>::1</Code> and <Code>127.0.0.1</Code> and
+                Without <Code>family: 4</Code>, Node looks up both <Code>::1</Code> and <Code>127.0.0.1</Code> and
                 emits <Code>lookup</Code> twice. A server that listens on only one of them can make localhost requests
                 fail or stall.
               </Trap>

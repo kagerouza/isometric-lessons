@@ -24,6 +24,8 @@ import { join, resolve } from 'node:path'
 const root = resolve(import.meta.dirname, '..')
 const nm = join(root, 'node_modules').replace(/\\/g, '/')
 const rn = `${nm}/react-native`
+// React Native 0.81+ keeps its Jest setup (mocks, environment, resolver) in a separate package.
+const preset = `${nm}/@react-native/jest-preset`
 const src = readFileSync(resolve(process.argv[2]), 'utf8').replace(/\r\n/g, '\n')
 const platform = src.match(/^\/\/ @platform: (ios|android)\s*$/m)?.[1] ?? 'ios'
 const dir = mkdtempSync(join(tmpdir(), 'check-rn-'))
@@ -61,12 +63,12 @@ writeFileSync(
   `module.exports = {
   rootDir: ${JSON.stringify(d)},
   haste: { defaultPlatform: ${JSON.stringify(platform)}, platforms: ['android', 'ios', 'native'] },
-  resolver: ${JSON.stringify(`${rn}/jest/resolver.js`)},
+  // React Native's own preset (resolver, module aliases, mocks, environment); the lines below adjust it.
+  preset: ${JSON.stringify(preset)},
   moduleDirectories: ['node_modules', ${JSON.stringify(nm)}],
   transform: { '^.+\\\\.(js|jsx|ts|tsx)$': [${JSON.stringify(`${nm}/babel-jest`)}, { configFile: ${JSON.stringify(`${d}/babel.config.js`)} }] },
   transformIgnorePatterns: ['node_modules/(?!((jest-)?react-native|@react-native(-community)?|@testing-library)/)'],
-  setupFiles: [${JSON.stringify(`${rn}/jest/setup.js`)}, ${JSON.stringify(`${d}/setup.js`)}],
-  testEnvironment: ${JSON.stringify(`${rn}/jest/react-native-env.js`)},
+  setupFiles: [${JSON.stringify(`${preset}/jest/setup.js`)}, ${JSON.stringify(`${d}/setup.js`)}],
   // Inside this run's temp folder: Jest keys its cache by rootDir, which is new every run, so a shared cache
   // was never reused and grew by ~4 MB a run.
   cacheDirectory: ${JSON.stringify(`${d}/.jest-cache`)},

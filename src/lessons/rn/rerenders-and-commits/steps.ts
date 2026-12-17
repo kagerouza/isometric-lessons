@@ -2,7 +2,7 @@ import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
  * Run with `node scripts/check-rn-lesson.mjs src/lessons/rn/rerenders-and-commits`. Components, memo and the renderer
- * are React Native 0.80's real JavaScript; the native views are its test mocks, and "native changes" compares every host
+ * are React Native 0.89's real JavaScript; the native views are its test mocks, and "native changes" compares every host
  * view's type, props and text in toJSON() before and after the tap. Output copied verbatim; identical over three runs.
  */
 export const code = `import { memo, useState } from 'react'
@@ -48,10 +48,10 @@ const views = (node) => {
 }
 
 for (const fixed of [false, true]) {
-  render(<Screen fixed={fixed} />)
+  await render(<Screen fixed={fixed} />)
   const before = views(screen.toJSON())
   rendered = []
-  fireEvent.press(screen.getByText('add'))
+  await fireEvent.press(screen.getByText('add'))
   const after = views(screen.toJSON())
   const changed = after.filter(
     (v, i) => v !== before[i],
@@ -59,7 +59,7 @@ for (const fixed of [false, true]) {
   console.log(fixed ? 'fixed:' : 'as written:')
   console.log('  rendered:', rendered.join(', '))
   console.log('  native changes:', changed.length)
-  screen.unmount()
+  await screen.unmount()
 }`
 
 /** One plate in the scene. */

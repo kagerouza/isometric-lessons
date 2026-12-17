@@ -138,7 +138,7 @@ export function ArticleAz() {
             tez-tez yenidən render olunması və hər birinin nə qədər ağır olmasıdır.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə React Native 0.80-in real JavaScript-ini (FlatList, memo və renderer) React Native-in test setup-ı
+            Nümunə React Native 0.89-un real JavaScript-ini (FlatList, memo və renderer) React Native-in test setup-ı
             ilə Jest altında işlədir; native view-lar onun mock-larıdır, ona görə telefon və kadr vaxtı yoxdur. Saylar
             realdır. React-in re-render qaydalarının özü{' '}
             <LessonLink course="react" slug="why-rerender">

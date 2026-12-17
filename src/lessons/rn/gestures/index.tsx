@@ -98,7 +98,7 @@ export default function GesturesLesson() {
                 (quiz 3). It is still one per move.
               </Trap>
               <Trap title="What the console shows">
-                PanResponder, Animated and React’s updates are React Native 0.80’s real JavaScript under Jest. The touches
+                PanResponder, Animated and React’s updates are React Native 0.89’s real JavaScript under Jest. The touches
                 are built by the test in the shape the responder system would deliver them, and the pile-up is the
                 waiting moves sent back to back. Gesture Handler and Reanimated aren’t installed here, so the last step is
                 described, not run. Why a busy JS thread hurts is in{' '}

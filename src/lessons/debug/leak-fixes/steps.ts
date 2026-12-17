@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node leak-fixes.mjs`, or `node scripts/check-web-lesson.mjs src/lessons/debug/leak-fixes`).
+ * Run with real Node 26.15 (`node leak-fixes.mjs`, or `node scripts/check-web-lesson.mjs src/lessons/debug/leak-fixes`).
  * Output copied verbatim and identical over three runs. gc() comes from v8.setFlagsFromString('--expose-gc') and
  * vm.runInNewContext('gc'), so no command-line flag is needed. alive() waits a turn before and after gc() because a
  * WeakRef keeps its target alive until the current job ends.

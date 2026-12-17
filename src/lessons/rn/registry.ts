@@ -79,12 +79,12 @@ export const rnLessons: LessonMeta[] = [
   {
     slug: 'hermes',
     title: 'Hermes',
-    summary: 'The app ships bytecode, compiled ahead of time. See what the Hermes compiler rejects and what Babel rewrites first.',
+    summary: 'The app ships bytecode, compiled ahead of time. See what this Hermes compiler refuses, what Babel rewrites first and what it lets through.',
     track: 'rn-run',
     topic: 'Engine',
     minutes: 9,
     tone: 'macro',
-    az: { title: 'Hermes', summary: 'Tətbiq əvvəlcədən compile olunmuş bytecode göndərir. Hermes compiler-in nəyi rədd etdiyini və Babel-in əvvəlcə nəyi yenidən yazdığını gör.', topic: 'Engine' },
+    az: { title: 'Hermes', summary: 'Tətbiq əvvəlcədən compile olunmuş bytecode göndərir. Bu Hermes compiler-in nəyi rədd etdiyini, Babel-in əvvəlcə nəyi yenidən yazdığını və nəyi buraxdığını gör.', topic: 'Engine' },
     Component: lazy(() => import('./hermes')),
   },
 

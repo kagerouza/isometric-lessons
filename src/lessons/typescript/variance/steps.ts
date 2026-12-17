@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with scripts/check-ts.mjs (TypeScript 5.8, strict). The panel shows what tsc reports
+// Verified with scripts/check-ts.mjs (TypeScript 6.0, strict). The panel shows what tsc reports
 // (types from ^? queries, errors) and, prefixed run ·, what the JavaScript does when run.
 export const code = `interface Animal { name: string }
 interface Dog extends Animal { bark(): void }

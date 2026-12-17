@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /**
- * Cluster as pure data. Verified with Node 20.11 on Windows (`node cluster.js`), run about 45 times. Most
+ * Cluster as pure data. Verified with Node 26.15 on Windows (`node cluster.js`), run about 45 times. Most
  * runs printed exactly the console below; in about one in five, worker 2 started listening first, so it got the
  * first request and was the one that crashed (ids 1 and 2 swap). Worker pids change on every run,
  * so the sample prints cluster ids only. The sample ends by itself: the primary disconnects.

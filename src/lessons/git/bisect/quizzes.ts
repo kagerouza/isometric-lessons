@@ -18,7 +18,7 @@ echo 'grep -q "step 7" app.txt &&
 s='s/([0-9a-f]{7})[0-9a-f]{33}/\\1/'
 git bisect start HEAD HEAD~7 > /dev/null
 git bisect run sh test.sh | grep first | sed -E "$s"`,
-    answer: 'e65d93f is the first bad commit · bisect found first bad commit',
+    answer: "e65d93f is the first 'bad' commit · bisect found first 'bad' commit",
   },
   {
     code: `git init -q
@@ -49,6 +49,6 @@ s='s/([0-9a-f]{7})[0-9a-f]{33}/\\1/'
 git bisect start HEAD HEAD~7 > /dev/null
 git bisect run sh t.sh | grep -A3 only | sed -E "$s"`,
     answer:
-      "error: bisect run cannot continue any more · There are only 'skip'ped commits left to test. · The first bad commit could be any of: · 7a36943 · 80ff642",
+      "error: bisect run cannot continue any more · There are only 'skip'ped commits left to test. · The first 'bad' commit could be any of: · 7a36943 · 80ff642",
   },
 ]

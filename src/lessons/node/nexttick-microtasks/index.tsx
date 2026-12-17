@@ -76,10 +76,11 @@ export default function NextTickMicrotasksLesson() {
                 their ticks and promises ran after both. Since Node 11 they drain after each callback, which matches
                 browsers. Old blog posts still show the old order.
               </Trap>
-              <Trap title="In an ES module, promises go first">
-                An <Code>.mjs</Code> file is evaluated inside V8’s own microtask processing. When its body ends, V8 keeps
-                draining promises before Node gets to its nextTick queue, so <Code>then</Code> prints before{' '}
-                <Code>tick</Code>. The third quiz shows it.
+              <Trap title="After a top-level await, promises go first">
+                An ES module that uses top-level <Code>await</Code> (or imports one that does) resumes inside V8’s own
+                microtask processing. When its body ends, V8 keeps draining promises before Node gets to its nextTick queue,
+                so <Code>then</Code> prints before <Code>tick</Code>. Without an <Code>await</Code>, Node 26 runs a module
+                like a CommonJS file: <Code>tick</Code> first. The third quiz shows it.
               </Trap>
             </Traps>
           </Section>
@@ -99,11 +100,11 @@ export default function NextTickMicrotasksLesson() {
                 explanation="F is synchronous. The tick queue drains first: A, which queues B (microtask) and C (tick); C runs in the same drain. Then V8 drains microtasks: D (queued first), then B. D queued E, so Node goes back to the ticks: E."
               />
               <Quiz
-                question="The same three lines in an ES module (order.mjs): what order?"
+                question="The same three lines in an ES module (order.mjs), after a top-level await: what order?"
                 code={quizzes[2].code}
                 filename={quizzes[2].filename}
                 answer={quizzes[2].answer}
-                explanation="The module body runs as part of V8’s microtask processing. When it ends, V8 carries on with its own queue, so then runs before Node can drain the nextTick queue. In a CommonJS .js file the same code prints sync, tick, then."
+                explanation="After the await, the rest of the module body runs as part of V8’s microtask processing. When it ends, V8 carries on with its own queue, so then runs before Node can drain the nextTick queue. Without the await line (or in a CommonJS .js file) the same code prints sync, tick, then."
               />
             </div>
           </Section>

@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 and node:crypto only (`node scripts/check-pg-lesson.mjs src/lessons/sec/crypto-mixups`). Output
+ * Run with Node 26.15 and node:crypto only (`node scripts/check-pg-lesson.mjs src/lessons/sec/crypto-mixups`). Output
  * copied verbatim; identical over repeated runs. The PRNG is a Lehmer generator seeded with a fake clock, standing
  * in for any non-cryptographic generator (V8's Math.random is xorshift128+, also recoverable from its outputs). Keys
  * and IVs are random each run; the recovered plaintext is not.

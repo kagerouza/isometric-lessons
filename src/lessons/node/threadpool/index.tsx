@@ -84,13 +84,13 @@ export default function ThreadpoolLesson() {
               </Trap>
               <Trap title="Set UV_THREADPOOL_SIZE before Node starts">
                 Put it in the environment that launches the process (<Code>UV_THREADPOOL_SIZE=8 node app.js</Code>).
-                Assigning <Code>process.env.UV_THREADPOOL_SIZE</Code> inside the script is unreliable: on Node 20 on
-                Windows it had no effect even as the first line. More threads only help up to your core count for CPU
+                Assigning <Code>process.env.UV_THREADPOOL_SIZE</Code> inside the script only works if it runs before
+                anything uses the pool: on Node 26 the first line works, on Node 20 on Windows it had no effect at all. More threads only help up to your core count for CPU
                 work.
               </Trap>
               <Trap title="The Sync versions skip the pool entirely">
                 <Code>pbkdf2Sync</Code>, <Code>readFileSync</Code> and friends run on the main thread and block
-                everything, timers included. Timings in this lesson are rounded to stable values (~380 ms); yours
+                everything, timers included. Timings in this lesson are rounded to stable values (~200 ms); yours
                 depend on the CPU.
               </Trap>
             </Traps>

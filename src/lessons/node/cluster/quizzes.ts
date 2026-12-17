@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, verified with Node 20.11 (each run several times, same output). */
+/** Quiz code and answers: language-neutral, verified with Node 26.15 (each run several times, same output). */
 export const quizzes = [
   {
     code: `const cluster = require('node:cluster');

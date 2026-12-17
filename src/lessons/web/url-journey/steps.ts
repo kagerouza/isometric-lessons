@@ -2,7 +2,7 @@ import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
  * Run with real Node (`node scripts/check-web.mjs url-journey.js`, plain Node mode). Output copied verbatim.
- * family: 4 asks for one IPv4 lookup; without it Node 20 looks up both IPv6 and IPv4 and emits 'lookup' twice.
+ * family: 4 asks for one IPv4 lookup; without it Node looks up both IPv6 and IPv4 and emits 'lookup' twice.
  * The TCP packets (SYN, SYN-ACK, ACK) are not visible from Node: the scene explains what happens before 'connect'.
  */
 export const code = `const http = require('node:http')

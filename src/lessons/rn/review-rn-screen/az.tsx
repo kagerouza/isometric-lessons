@@ -130,7 +130,7 @@ export function ArticleAz() {
             artıq yenilənmədiyi demək olardı.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə React Native 0.80-in real JavaScript-ini (FlatList, Pressable, effect-lər və renderer) React Native-in
+            Nümunə React Native 0.89-un real JavaScript-ini (FlatList, Pressable, effect-lər və renderer) React Native-in
             test setup-ı ilə Jest altında işlədir. AsyncStorage, OS-un AppState event-ləri və stack modelləşdirilib, telefon
             isə yoxdur, ona görə saylar realdır, vaxtlar isə yoxdur. Hər problemin öz dərsi var:{' '}
             <LessonLink course="rn" slug="flatlist-tuning">

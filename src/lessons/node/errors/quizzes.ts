@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, each run with Node 20.11 (`node predict.js`). */
+/** Quiz code and answers: language-neutral, each run with Node 26.15 (`node predict.js`). */
 export const quizzes = [
   {
     code: `try {

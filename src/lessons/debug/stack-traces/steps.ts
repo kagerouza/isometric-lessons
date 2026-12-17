@@ -1,9 +1,10 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node stack-traces.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/stack-traces`).
+ * Run with real Node 26.15 (`node stack-traces.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/stack-traces`).
  * Output copied verbatim. show() prints frames as "at fn · line N" so the output does not depend on the file's path
- * or name, and drops node:internal frames. The JSON.parse message is V8's wording in Node 20.
+ * or name, and drops node:internal frames. The JSON.parse message is V8's wording in Node 26.15 (V8 14 added
+ * "(line 1 column 2)").
  */
 export const code = `// Print each frame as "at fn · line N".
 function show(label, err) {
@@ -69,21 +70,21 @@ export interface Step extends BaseStep {
 
 const E = { sync: [], async: [], timer: [] } as Record<Col, Frame[]>
 const SYNC = [
-  'sync: Expected property name or \'}\' in JSON at position 1',
+  'sync: Expected property name or \'}\' in JSON at position 1 (line 1 column 2)',
   'at JSON.parse (<anonymous>)',
   'at parse · line 11',
   'at loadUser · line 14',
   'at Object.<anonymous> · line 17',
 ]
 const ASYNC = [
-  'async: Expected property name or \'}\' in JSON at position 1',
+  'async: Expected property name or \'}\' in JSON at position 1 (line 1 column 2)',
   'at JSON.parse (<anonymous>)',
   'at parse · line 11',
   'at getUser · line 25',
   'at async route · line 28',
 ]
 const TIMER = [
-  'timer: Expected property name or \'}\' in JSON at position 1',
+  'timer: Expected property name or \'}\' in JSON at position 1 (line 1 column 2)',
   'at JSON.parse (<anonymous>)',
   'at parse · line 11',
   'at Timeout.tick [as _onTimeout] · line 34',

@@ -27,7 +27,7 @@ export const steps: StepCopy = [
   {
     title: 'Assertion gec fail olur',
     caption:
-      'İndi promise bitir və assertion işləyir: 50 45 deyil. Test artıq bitib, ona görə bu xəta yalnız warning ola bilər, o da hər şeydən sonra çap olunur.',
+      'İndi promise bitir və assertion işləyir: 50 45 deyil. Test artıq bitib, ona görə daha fail ola bilməz: Node xətanı hər şeydən sonra çap edir, test isə ✔ qalır.',
   },
   {
     title: 'Test 2 xəta gözləyir',
@@ -112,7 +112,7 @@ export function ArticleAz() {
             'Xətaları try/catch ilə yox, assert.rejects və ya assert.throws ilə test et ki, olmayan xəta test-i fail etsin.',
             'Gözlənilən dəyərləri əllə hesablanmış literal kimi yaz. Onları heç vaxt test olunan kodla hesablama.',
             'strictEqual və deepStrictEqual işlət. Loose equal 50-ni "50.00"-a bərabər sayır.',
-            'Runner-in warning-lərini oxu: “asynchronous activity after the test ended” bir assertion-un sayılmadığını bildirir.',
+            'Runner-in diagnostic-lərini oxu: “generated asynchronous activity after the test ended” test ✔ göstərsə də bir assertion-un sayılmadığını bildirir.',
           ]}
         />
       </Section>
@@ -121,7 +121,7 @@ export function ArticleAz() {
         <Traps>
           <Trap title="expect.assertions boşuna yoxdur">
             Jest və Vitest assertion-ları saya bilir: <Code>expect.assertions(1)</Code> heç bir assertion işləməyən
-            test-i fail edir. node:test-də Node 22.2-dən <Code>t.plan(n)</Code> var. Node 20-də cavab assert.rejects və
+            test-i fail edir. node:test-də Node 22.2-dən <Code>t.plan(n)</Code> var. O olmasa, cavab assert.rejects və
             test-in bir dəfə fail olduğunu görməkdir.
           </Trap>
           <Trap title="Lint unudulmuş await-i tuta bilər">
@@ -134,9 +134,11 @@ export function ArticleAz() {
             edəndə onun yeni test-lərinin köhnə kodda fail olduğunu yoxla.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də daxili runner ilə (<Code>node:test</Code>, <Code>node:assert</Code>) və vaxtsız ✔ / ✖
-            sətirləri çap edən kiçik reporter ilə işləyir. Warning sətri Node-un özünündür, ilk cümləsinə qədər
-            qısaldılıb; default reporter onu asanlıqla gözdən qaçan diagnostic kimi çap edir.
+            Nümunə Node 26-da daxili runner ilə (<Code>node:test</Code>, <Code>node:assert</Code>) və vaxtsız ✔ / ✖
+            sətirləri çap edən kiçik reporter ilə işləyir. <Code>ℹ Error</Code> sətri Node-un özünündür, ilk cümləsinə
+            qədər qısaldılıb; davamı deyir ki, xəta “would have caused the test to fail, but instead triggered an
+            unhandledRejection event”. Node 20 eyni sətri Warning kimi çap edirdi. Hər halda o, test-lərdən sonra,
+            asanlıqla gözdən qaçan diagnostic kimi gəlir, test isə keçmiş sayılır.
           </Trap>
         </Traps>
       </Section>
@@ -148,7 +150,7 @@ export function ArticleAz() {
             question="Bu test-i approve edərdinmi? FREE etibarlı kod deyil. Runner nə çap edir?"
             code={quizzes[0].code}
             answer={quizzes[0].answer}
-            explanation="Xeyr. forEach async callback-inin qaytardığı promise-lərə məhəl qoymur, ona görə test heç bir yoxlama işləmədən bitir və keçir. FREE sonda fail olur və yalnız warning kimi görünür. await ilə for…of və ya await Promise.all(codes.map(…)) işlət."
+            explanation="Xeyr. forEach async callback-inin qaytardığı promise-lərə məhəl qoymur, ona görə test heç bir yoxlama işləmədən bitir və keçir. FREE sonda fail olur: Node onu test-lərin altında error kimi çap edir, amma test keçmiş sayılır. node --test ilə run exit code 1 ilə bitir, test-in özü isə ✔ göstərir. await ilə for…of və ya await Promise.all(codes.map(…)) işlət."
           />
           <Quiz
             filename="predict.js"

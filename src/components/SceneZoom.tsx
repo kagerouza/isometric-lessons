@@ -31,11 +31,11 @@ export function SceneZoom({
   const closeBtn = useRef<HTMLButtonElement>(null)
 
   // In portrait the scene is much wider than tall: open it at 2× and centred, so it fills the height.
-  useLayoutEffect(() => {
-    if (!open) return
-    const portrait = window.matchMedia('(orientation: portrait)').matches
-    setZoom(portrait)
-  }, [open])
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) setZoom(window.matchMedia('(orientation: portrait)').matches)
+  }
   useLayoutEffect(() => {
     const s = frame.current?.parentElement
     if (open && s) s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2

@@ -1,7 +1,8 @@
 /**
  * Quiz code and answers: language-neutral. Each `// path` section was saved as its own file in a fresh
- * temporary folder and the first one run with Node 20.11.0, three times. Output copied verbatim; the
- * temporary folder prints as <dir> and backslashes as slashes.
+ * temporary folder and the first one run with Node 26.15.0, three times. Output copied verbatim; the
+ * temporary folder prints as <dir> and backslashes as slashes. Quiz 3 quotes the error line of the stderr
+ * trace (the source excerpt above it and the stack below it are left out).
  */
 export const quizzes = [
   {
@@ -18,7 +19,7 @@ module.exports = { x, y };
 // b.cjs
 function make() { return { x: 1, y: 2 }; }
 module.exports = make();`,
-    answer: "[ 'default', 'x', 'y' ] · [ 'default' ]",
+    answer: "[ 'default', 'module.exports', 'x', 'y' ] · [ 'default', 'module.exports' ]",
   },
   {
     code: `// main.js
@@ -40,7 +41,6 @@ console.log(util.twice(21));
 
 // lib/util.js
 exports.twice = (n) => n * 2;`,
-    answer:
-      'stderr · Error [ERR_REQUIRE_ESM]: require() of ES Module <dir>/lib/util.js from <dir>/main.js not supported.',
+    answer: 'stderr · ReferenceError: exports is not defined in ES module scope',
   },
 ]

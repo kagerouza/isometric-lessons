@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral, verified with Node 20.11 (each run several times).
+ * Quiz code and answers: language-neutral, verified with Node 26.15 (each run several times).
  * Timings are rounded; the order inside a wave varies between runs.
  */
 export const quizzes = [
@@ -15,7 +15,7 @@ for (const id of ['a', 'b', 'c', 'd']) {
       console.log(id, ms);
     });
 }`,
-    answer: 'a ~360 · b ~360 · c ~690 · d ~690 (two waves; a/b and c/d may swap)',
+    answer: 'a ~200 · b ~200 · c ~350 · d ~350 (two waves; a/b and c/d may swap)',
   },
   {
     code: `const crypto = require('node:crypto');
@@ -31,7 +31,7 @@ for (let i = 0; i < 4; i++) {
 fs.readFile(__filename, () => {
   console.log('readFile', t());
 });`,
-    answer: 'readFile ~400, in among the four hash lines (not at ~1 ms)',
+    answer: 'readFile ~200, in among the four hash lines (not at ~1 ms)',
   },
   {
     code: `const crypto = require('node:crypto');

@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Buffers and encodings, as pure data. Run with Node 20 (buffers.js in the scratchpad);
+ * Buffers and encodings, as pure data. Run with Node 26.15 (buffers.js in the scratchpad);
  * every `out` line is copied from that run.
  */
 export const code = `const { StringDecoder } =

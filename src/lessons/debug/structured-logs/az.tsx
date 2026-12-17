@@ -125,7 +125,7 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Console nə göstərir">
             10 ms və 20 ms timer-lər qarışma sırasını hər run-da eyni edir. Real yük altında sıra run-dan run-a
-            dəyişir, məhz buna görə id sətirdə olmalıdır. Node 20 ilə işlət.
+            dəyişir, məhz buna görə id sətirdə olmalıdır. Node 26.15 ilə işlət.
           </Trap>
         </Traps>
       </Section>

@@ -98,7 +98,7 @@ export default function RealDatabaseLesson() {
                 row’s id. Or select the id when the insert returns nothing.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with <Code>node:test</Code> and <Code>pg</Code> against a fresh PostgreSQL 18
+                The sample runs in Node 26 with <Code>node:test</Code> and <Code>pg</Code> against a fresh PostgreSQL 18
                 database created for each run, through a small reporter that prints ✔ / ✖ lines without timings.
               </Trap>
             </Traps>

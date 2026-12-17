@@ -17,7 +17,7 @@ export const steps: StepCopy = [
   {
     title: 'Deşik 1: yoxlamanı heç nə gözləmir',
     caption:
-      'buy() heç kimin await etmədiyi promise qaytarır, ona görə test .then işləməzdən əvvəl bitir və keçir. Assertion fail olardı, amma test bitəndən sonra. Yeganə iz run-ın sonundakı warning-dir.',
+      'buy() heç kimin await etmədiyi promise qaytarır, ona görə test .then işləməzdən əvvəl bitir və keçir. Assertion fail olardı, amma test bitəndən sonra. Yeganə iz run-ın sonundakı error sətridir, ✖ yox.',
   },
   {
     title: 'Deşik 2: kod özünü yoxlayır',
@@ -55,9 +55,9 @@ export const steps: StepCopy = [
       'Boş cart rədd edilməlidir. buy() 0 çıxır və qayıdır: Missing expected rejection. Üç failure, hamısı bir az əvvəl yaşıl olan eyni koddan.',
   },
   {
-    title: 'Warning yeganə ipucu idi',
+    title: 'Error sətri yeganə ipucu idi',
     caption:
-      'Run Node-un await olunmamış test barədə warning-i ilə bitir. Yaşıl PR-da nəyinsə səhv olduğunu deyən tək sətir bu idi. Yalnız pass sayını yox, warning-ləri də oxu.',
+      'Run Node-un await olunmamış test barədə error-u ilə bitir. Test-in özü ✔ qalır; node --test test-i yox, faylı fail sayır və exit 1 ilə bitir. Yalnız pass sayını yox, bu sətri də oxu.',
   },
 ]
 
@@ -82,7 +82,7 @@ export function ArticleAz() {
         <KeyList>
           <KeyItem swatch="bg-webapi" name="Await olunmayıb">
             test-in gözləmədiyi <Code>.then</Code>-də və ya callback-də assertion. <Code>await</Code>-siz async çağırışa
-            və runner warning-lərinə bax (bax:{' '}
+            və runner-in test bitəndən sonrakı asynchronous activity barədə <Code>ℹ Error</Code> sətrinə bax (bax:{' '}
             <LessonLink course="testing" slug="tests-that-cannot-fail">
               fail ola bilməyən test-lər
             </LessonLink>
@@ -118,7 +118,7 @@ export function ArticleAz() {
         <Rules
           items={[
             'Suite-i approve etməzdən əvvəl kodu qəsdən sındır (şərti çevir, sətri sil) və test-in qırmızı olduğunu yoxla.',
-            'Test-dəki hər async çağırış await olunub və runner heç bir warning çap etmir.',
+            'Test-dəki hər async çağırış await olunub və runner test-lərin altında heç bir warning və ya error çap etmir.',
             'Gözlənilən dəyərlər yazılıb, heç vaxt test olunan kodla hesablanmayıb.',
             'Hər double fail ola bilir: rədd, timeout, boş, səhv forma.',
             'Strict assertion-lar işlət: strictEqual, deepStrictEqual, pattern ilə rejects.',
@@ -150,8 +150,9 @@ export function ArticleAz() {
             ).
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də node:test ilə işləyir. Hər iki suite bir run-da eyni buy()-a qarşı işləyir, ona görə
-            təqdim olunan suite-in warning-i sonda, review olunmuşdan sonra çap olunur.
+            Nümunə Node 26-da node:test ilə işləyir. Hər iki suite bir run-da eyni buy()-a qarşı işləyir, ona görə
+            təqdim olunan suite-in error sətri sonda, review olunmuşdan sonra çap olunur. Node 20 eyni sətri Warning
+            kimi çap edirdi.
           </Trap>
         </Traps>
       </Section>

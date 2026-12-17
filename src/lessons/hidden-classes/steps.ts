@@ -192,7 +192,7 @@ export const steps: Step[] = [
   {
     title: 'Done',
     caption:
-      'In V8 (Node 20), a fifth shape at this site turns it megamorphic: it stops listing shapes and falls back to a slower shared lookup. Build objects the same way to stay monomorphic.',
+      'In V8 (Node 26.15), a fifth shape at this site turns it megamorphic: it stops listing shapes and falls back to a slower shared lookup. Build objects the same way to stay monomorphic.',
     shapes: allShapes,
     objs: objsFinal,
     ic: { state: 'polymorphic', cached: ['M2', 'M4', 'M5'] },

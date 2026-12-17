@@ -83,7 +83,7 @@ export default function PathTraversalLesson() {
                 hand-written route next to it: <Code>res.sendFile(req.query.file)</Code>.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs on Node 20 against a temp folder it creates and deletes. On Windows the shell is
+                The sample runs on Node 26.15 against a temp folder it creates and deletes. On Windows the shell is
                 cmd.exe; sh splits <Code>&amp;&amp;</Code> the same way. The injected command only prints a word.
               </Trap>
             </Traps>

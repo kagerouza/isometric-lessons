@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's test setup under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/storage-and-secrets`).
+ * Run with React Native 0.89's test setup under Jest (`node scripts/check-rn-lesson.mjs src/lessons/rn/storage-and-secrets`).
  * AsyncStorage and the Keychain are modelled (neither library is installed): the model AsyncStorage writes plain JSON
  * into the app's folder, as the real one does. The build is real: esbuild inlines the EXPO_PUBLIC_ variable and React
  * Native's own Hermes compiler (hermesc -O, as a release build) makes the bytecode bundle. Output identical over three

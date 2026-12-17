@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with real Node 20 (`node structured-logs.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/structured-logs`).
+ * Run with real Node 26.15 (`node structured-logs.js`, or `node scripts/check-web-lesson.mjs src/lessons/debug/structured-logs`).
  * Output copied verbatim; the timers (10 ms, 20 ms) make the order the same on every run.
  */
 export const code = `const { AsyncLocalStorage } = require('async_hooks')

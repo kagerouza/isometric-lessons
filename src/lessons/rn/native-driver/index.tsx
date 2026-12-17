@@ -94,11 +94,11 @@ export default function NativeDriverLesson() {
                 first frame it gets is already the end: no animation at all (quiz 3).
               </Trap>
               <Trap title="Unsupported props only log">
-                With <Code>useNativeDriver: true</Code> on <Code>width</Code>, React Native 0.80 logs “Style property
+                With <Code>useNativeDriver: true</Code> on <Code>width</Code>, React Native 0.89 logs “Style property
                 ’width’ is not supported by native animated module”. Read the console when an animation doesn’t move.
               </Trap>
               <Trap title="What the console shows">
-                Animated and its native-driver code path are React Native 0.80’s real JavaScript, run under Jest;
+                Animated and its native-driver code path are React Native 0.89’s real JavaScript, run under Jest;
                 NativeAnimatedModule is React Native’s test mock, so the sample counts the calls JS makes into it. There
                 is no UI thread and no screen: the frame clock is a 16 ms timer, a busy JS thread is the clock moving
                 without any timer running, and values are animated without a view. Why one busy thread matters is

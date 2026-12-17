@@ -112,7 +112,7 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Console nə göstərir">
             Nümunə map-i əllə decode edir ki, hər rəqəmi görəsən. Sütunlar stack trace-lərdəki kimi 1-dən çap olunur.
-            Node 20 ilə işlət.
+            Node 26.15 ilə işlət.
           </Trap>
         </Traps>
       </Section>

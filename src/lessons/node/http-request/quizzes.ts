@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, each run with Node 20 several times (same output every run). */
+/** Quiz code and answers: language-neutral, each run with Node 26.15 several times (same output every run). */
 export const quizzes = [
   {
     code: `const http = require('http');

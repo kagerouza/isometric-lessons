@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, verified with Node 20.11 (same output on every run). */
+/** Quiz code and answers: language-neutral, verified with Node 26.15 (same output on every run). */
 export const quizzes = [
   {
     code: `const wt = require('node:worker_threads');

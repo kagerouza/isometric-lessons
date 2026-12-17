@@ -85,7 +85,7 @@ export default function StructuredLogsLesson() {
               </Trap>
               <Trap title="What the console shows">
                 The 10 ms and 20 ms timers make the interleaving the same on every run. Under real load the order
-                changes from run to run, which is exactly why the id must be in the line. Run with Node 20.
+                changes from run to run, which is exactly why the id must be in the line. Run with Node 26.15.
               </Trap>
             </Traps>
           </Section>

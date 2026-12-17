@@ -101,7 +101,7 @@ export default function TestingHttpLesson() {
                 .
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with <Code>node:test</Code> and a server on a random local port, through a
+                The sample runs in Node 26 with <Code>node:test</Code> and a server on a random local port, through a
                 small reporter that prints ✔ / ✖ lines without timings. The port number is never printed.
               </Trap>
             </Traps>

@@ -1,14 +1,13 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with React Native 0.80's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs
+ * Run with React Native 0.89's real JavaScript under Jest (`node scripts/check-rn-lesson.mjs
  * src/lessons/rn/native-driver`): Animated, its timing curve and its native-driver code path are real;
  * NativeAnimatedModule is React Native's Jest mock (jest.fn spies), so the sample counts the calls JS makes into it.
  * There is no UI thread and no screen. The frame clock is a 16 ms timer (requestAnimationFrame), and a busy JS thread
  * is modelled by moving the clock forward without running any timer (jest.setSystemTime). The values are animated on
- * their own, not attached to a view: in this setup attaching a native-driven value to a view loads React Native's
- * bundled renderer, which is built for React 19.1 and refuses to run with 19.3. Output copied verbatim; identical
- * over three runs.
+ * their own, not attached to a view, to keep the sample short (with 0.89 and RNTL 14 attaching one to an
+ * Animated.View also runs). Output copied verbatim; identical over three runs.
  */
 export const code = `import { Animated, NativeModules } from
   'react-native'

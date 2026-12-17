@@ -73,7 +73,7 @@ export const steps: StepCopy = [
   {
     title: 'Hazırdır',
     caption:
-      'V8-də (Node 20) bu yerdə beşinci shape onu megamorphic edir: shape-ləri siyahılamağı dayandırır və daha yavaş ümumi axtarışa keçir. Monomorphic qalmaq üçün obyektləri eyni üsulla qur.',
+      'V8-də (Node 26.15) bu yerdə beşinci shape onu megamorphic edir: shape-ləri siyahılamağı dayandırır və daha yavaş ümumi axtarışa keçir. Monomorphic qalmaq üçün obyektləri eyni üsulla qur.',
   },
 ]
 

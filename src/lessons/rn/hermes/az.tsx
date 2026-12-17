@@ -5,14 +5,14 @@ import { quizzes } from './quizzes'
 
 /*
  * Azerbaijani copy for "Hermes". Technical terms (Hermes, hermesc, bytecode, Babel, preset, Metro, bundle, private
- * field, async arrow, strict mode, release build…) stay in English.
+ * field, async arrow, async generator, regex, flag, strict mode, release build…) stay in English.
  */
 
 export const steps: StepCopy = [
   {
     title: 'node_modules-dakı compiler',
     caption:
-      'React Native Hermes compiler-ini, hermesc-i, react-native paketinin içində gətirir. Release build onunla bundle-ını app quraşdırılmazdan əvvəl Hermes bytecode-una çevirir.',
+      'React Native 0.89 Hermes compiler-ini, hermesc-i, ayrıca paketdə gətirir: hermes-compiler. Release build onunla bundle-ını app quraşdırılmazdan əvvəl Hermes bytecode-una çevirir.',
   },
   {
     title: 'Əvvəlcədən compile et',
@@ -25,23 +25,24 @@ export const steps: StepCopy = [
       'React Native-in bundler-i Metro hər faylı hermesc görməzdən əvvəl @react-native/babel-preset-dən keçirir. Nümunə ikisini də edir: hermesc mənbədə, sonra Babel-in çıxışında.',
   },
   {
-    title: 'Optional chaining: qaydasındadır',
-    caption: '?. və ?? yazıldığı kimi compile olunur. Hermes müasir sintaksisin çoxunu birbaşa dəstəkləyir.',
+    title: 'Private field-lər: yazıldığı kimi compile olunur',
+    caption:
+      'Bu hermesc #n-i birbaşa compile edir, preset isə #-i yerində saxlayır (son sətir bunu təsdiqləyir). Köhnə Hermes private field-ləri rədd edirdi və preset onları yenidən yazırdı.',
   },
   {
-    title: 'Private field-lər: rədd',
+    title: 'Async: qaydasındadır, yenə də yenidən yazılır',
     caption:
-      'hermesc #n-i birbaşa rədd edir: “private properties are not supported”. Bu Hermes private class field-lərini compile edə bilmir.',
+      'hermesc async arrow-u yazıldığı kimi compile edir. Preset onu yenə də function* generator-a çevirir (son sətir bunu təsdiqləyir). Hər iki variant compile olunur.',
   },
   {
-    title: 'Babel onları yenidən yazır',
+    title: 'Async generator-lar: Babel səni xilas edir',
     caption:
-      'Preset #n-i helper çağırışları olan adi koda çevirir. Hermes onu etirazsız compile edir. Class eyni cür işləyir; sintaksis isə yoxa çıxır.',
+      'hermesc async function*-ı yazıldığı kimi rədd edir: “async generators are unsupported”. Preset onu yenidən yazır və Babel-in çıxışı compile olunur.',
   },
   {
-    title: 'Async arrow-lar: eyni hekayə',
+    title: 'v flag-ı: heç kim yenidən yazmır',
     caption:
-      'Async arrow function yazıldığı kimi rədd olunur, Babel-dən sonra isə compile olunur. Async function declaration hər iki halda qaydasındadır (quiz 2).',
+      'Regex-in v flag-ını hermesc rədd edir, preset isə onu toxunmadan buraxır. Release build-in hermesc addımında, Babel heç nə demədikdən sonra düşür.',
   },
   {
     title: 'with: ikisi də rədd edir',
@@ -49,15 +50,15 @@ export const steps: StepCopy = [
       'with-i həm hermesc, həm də hər faylı strict mode sayan Babel rədd edir. Build-in heç bir addımı onu işləyən bir şeyə çevirməyəcək.',
   },
   {
-    title: 'Hermes Babel-in çıxışını compile edir',
+    title: 'Öz hermesc-inlə yoxla',
     caption:
-      'Babel-dən sonra heç bir # qalmır. Mənbən Hermes-in rədd etdiyi sintaksisi işlədə bilər, təki preset onu yenidən yazsın; preset-i keçən kodun, məsələn birbaşa hermesc-ə verilən faylın, belə sığortası yoxdur.',
+      '# saxlanıldı, async isə yenə function*-a çevrildi: preset Hermes-i dəqiq izləmir. Async generator-u yenidən yazdı, v flag-ını isə buraxdı. Bunu yalnız React Native versiyanın gətirdiyi hermesc deyə bilər.',
   },
 ]
 
 export const legend = [
   'indi işləyir',
-  'sakit alət və ya mənbə',
+  'sakit alət, mənbə və ya çıxış',
   'compile olundu / yenidən yazıldı',
   'rədd edildi',
   'boş',
@@ -70,51 +71,60 @@ export function ArticleAz() {
         <p>
           Hermes React Native-in default işlətdiyi JavaScript engine-dir. O, telefonlar üçün qurulub:{' '}
           <Term>release build bundle-ını əvvəlcədən Hermes bytecode-una compile edir</Term>, ona görə app JavaScript-i
-          parse və ya compile etmədən açılır. Compiler, hermesc, müasir sintaksisin hər parçasını qəbul etmir, ona görə{' '}
-          <Term>Metro əvvəl Babel işlədir</Term> və @react-native/babel-preset Hermes-in compile edə bilmədiyini onun
-          bacardığı koda yenidən yazır.
+          parse və ya compile etmədən açılır. Ondan əvvəl <Term>Metro hər faylı Babel-dən keçirir</Term> və
+          @react-native/babel-preset bəzi sintaksisi yenidən yazır. Bu ikisi tam üst-üstə düşmür: preset bu hermesc-in
+          artıq compile etdiyi şeyləri yenidən yazır, rədd etdiyi şeyləri isə buraxır.
         </p>
         <KeyList>
           <KeyItem swatch="bg-micro" name="Yazıldığı kimi compile olunur">
-            optional chaining, <Code>??</Code>, destructuring və rest, <Code>for…of</Code>, generator-lar,{' '}
-            <Code>async function</Code> declaration-ları.
+            private <Code>#field</Code>-lər (preset <Code>#</Code>-i saxlayır), async arrow function-lar (preset onları
+            yenə də <Code>function*</Code>-a çevirir).
           </KeyItem>
-          <KeyItem swatch="bg-webapi" name="Bu hermesc rədd edir">
-            private <Code>#field</Code>-lər, async arrow function-lar və <Code>class</Code> sintaksisinin özü. Preset
-            hamısını yenidən yazır.
+          <KeyItem swatch="bg-micro" name="Rədd edilir, preset yenidən yazır">
+            async generator-lar (<Code>async function*</Code>): hermesc “async generators are unsupported” deyir;
+            Babel-dən sonra compile olunur.
           </KeyItem>
-          <KeyItem swatch="bg-macro" name="Hamı rədd edir">
-            <Code>with</Code>: Hermes onu compile etmir, Babel isə strict mode-da rədd edir.
+          <KeyItem swatch="bg-webapi" name="Rədd edilir, olduğu kimi keçir">
+            regex-in <Code>v</Code> flag-ı: Babel onu saxlayır, hermesc isə “Invalid regular expression: Invalid
+            flags” ilə düşür.
+          </KeyItem>
+          <KeyItem swatch="bg-webapi" name="Hamı rədd edir">
+            <Code>with</Code>: hermesc onu dəstəkləmir, Babel isə strict mode-da rədd edir.
           </KeyItem>
         </KeyList>
+        <p>
+          Hermes durmadan yetişir. Köhnə Hermes versiyaları private field-ləri rədd edirdi və preset onları yenidən
+          yazırdı; React Native 0.89-dakı Hermes onları compile edir, preset isə artıq onlara toxunmur. Hermes-in nəyi
+          rədd etdiyinin siyahısı hər upgrade-də köhnəlir: öz versiyanın gətirdiyi hermesc ilə yoxla.
+        </p>
       </Section>
 
       <Section title="Qaydalar">
         <Rules
           items={[
-            '@react-native/babel-preset-i babel.config.js-də saxla; onu “Hermes-ə lazım olan qədər” kəsmə.',
-            'Hermes-ə Metro-suz çatan hər JavaScript (inject olunan script, əl ilə qurulmuş bundle) artıq hermesc üçün kifayət qədər sadə olmalıdır.',
+            '@react-native/babel-preset-i babel.config.js-də saxla; o, async generator-lar kimi Hermes-in rədd etdiyi sintaksisi hələ də yenidən yazır.',
+            'Babel-dən keçmək hermesc-dən keçmək deyil: preset hermesc-in rədd etdiyi bəzi sintaksisi buraxır (regex-in v flag-ı).',
             'Release bundle-ı CI-da qur ki, Hermes-in rədd etdiyi sintaksis release-də yox, pull request-də düşsün.',
-            'hermesc xətasını ilk sətrindən oxu: o, konstruksiyanı və dayandığı sətir və sütunu göstərir.',
-            'Node və ya brauzer işlətdiyi üçün xüsusiyyətin işlədiyini güman etmə; Hermes ayrı engine-dir.',
+            'Hermes-ə Metro-suz çatan hər JavaScript (inject olunan script, əl ilə qurulmuş bundle) artıq hermesc üçün kifayət qədər sadə olmalıdır.',
+            'React Native upgrade-indən sonra nəyin ətrafında işlədiyini yenidən yoxla: yeni hermesc onu compile edə bilər.',
           ]}
         />
       </Section>
 
       <Section title="Bilməli olduğun tələlər">
         <Traps>
-          <Trap title="“Hermes müasir JS işlədir”">
-            Əsasən, amma tam yox. Preset-i çıxar, static field-i olan adi class belə compile olunmur (quiz 1).
+          <Trap title="“Hermes artıq müasir JS işlədir”">
+            Əvvəlkindən çoxunu, amma hamısını yox. Static və <Code>#</Code> field-lər yazıldığı kimi compile olunur (quiz
+            2), amma <Code>async *pages()</Code> metodu əlavə et, hermesc bütün faylı rədd edir (quiz 1).
           </Trap>
-          <Trap title="Async: arrow-lar və declaration-lar">
-            <Code>async function f()</Code> yazıldığı kimi compile olunur, <Code>async () =&gt; …</Code> isə yox (quiz
-            2). Preset ilə ikisi də işləyir, ona görə bunu nadir hallarda görürsən.
+          <Trap title="Babel Hermes üçün sintaksis yoxlaması deyil">
+            Preset yalnız plugin-lərinin bildiyini yenidən yazır. <Code>/…/v</Code> regex-i dəyişmədən çıxır və
+            hermesc-də düşür (quiz 3).
           </Trap>
           <Trap title="Console nə göstərir">
-            hermesc react-native/sdks-dəki real compiler-dir (burada Windows build-i; macOS və Linux özününkünü
-            gətirir). O, yalnız compile edir: bu nümunədə Hermes VM yoxdur, ona görə Hermes-də heç nə işləmir. Babel
-            çıxışı real @react-native/babel-preset-dən gəlir. Sonrakı Hermes versiyası daha çoxunu qəbul edə bilər, ona
-            görə öz React Native versiyanın gətirdiyi hermesc ilə yoxla.
+            hermesc React Native 0.89-un işlətdiyi hermes-compiler paketindəki real compiler-dir (burada Windows build-i;
+            macOS və Linux özününkünü gətirir). O, yalnız compile edir: bu nümunədə Hermes VM yoxdur, ona görə Hermes-də
+            heç nə işləmir. Babel çıxışı default Hermes profili ilə real @react-native/babel-preset-dən gəlir.
           </Trap>
         </Traps>
       </Section>
@@ -123,24 +133,24 @@ export function ArticleAz() {
         <div className="space-y-8">
           <Quiz
             filename="predict.jsx"
-            question="Bu pull request-i approve edərdinmi? O, release build-lərdə Babel-i ötürür və kodu yazıldığı kimi hermesc-ə verir, çünki “Hermes müasir JS işlədir”. hermesc Cart haqqında nə deyir?"
+            question="Bu pull request-i approve edərdinmi? O, release build-lərdə Babel-i ötürür və kodu yazıldığı kimi hermesc-ə verir, çünki “Hermes müasir JS işlədir”. hermesc Feed haqqında nə deyir?"
             code={quizzes[0].code}
             answer={quizzes[0].answer}
-            explanation="Xeyr. Bu hermesc static field-i olan class-ı yazıldığı kimi rədd edir (“invalid statement encountered.”), private field-lər və async arrow-lar da eyni cür düşərdi. O kodu compile olunan edən Babel-dir; preset-i saxla."
+            explanation="Xeyr. Static field və #page field bu hermesc üçün qaydasındadır, async generator metodu isə yox. Metro ilə preset onu yenidən yazır və fayl compile olunur; Babel-siz release build düşür. Preset-i saxla."
           />
           <Quiz
             filename="predict.jsx"
             question="Üç sətir Babel-siz, birbaşa hermesc ilə compile olunur. Hansıları compile olunur?"
             code={quizzes[1].code}
             answer={quizzes[1].answer}
-            explanation="Optional chaining və async function declaration compile olunur; async arrow rədd edilir. Metro ilə Babel arrow-u yenidən yazır və üçü də işləyir."
+            explanation="Static private field və async arrow yazıldığı kimi compile olunur; async generator rədd edilir. Metro ilə preset generator-u yenidən yazır və üçü də işləyir."
           />
           <Quiz
             filename="predict.jsx"
-            question="Private #code-u olan class əvvəl preset-dən, sonra hermesc-dən keçir. # qalırmı və compile olunurmu?"
+            question="v flag-ı olan regex əvvəl preset-dən, sonra hermesc-dən keçir. /v hələ də yerindədirmi və compile olunurmu?"
             code={quizzes[2].code}
             answer={quizzes[2].answer}
-            explanation="Heç bir # qalmır və compile olunur: preset private field-i Hermes-in qəbul etdiyi helper çağırışlarına yenidən yazdı."
+            explanation="Preset regex-ə toxunmur, hermesc isə flag-ı rədd edir. Babel-in təmiz keçməsi Hermes-in nəticəni compile edəcəyi barədə heç nə demir."
           />
         </div>
       </Section>

@@ -5,7 +5,7 @@ import type { BaseStep } from '../../../components/LessonPlayer'
  * A callback keeps its id from the moment it is queued until it runs, so its block
  * slides from the phase pad to the main thread instead of being re-created.
  *
- * Output verified with Node 20 (100 runs, same order every time).
+ * Output verified with Node 26.15 (100 runs, same order every time).
  */
 
 export const code = `const fs = require('fs');

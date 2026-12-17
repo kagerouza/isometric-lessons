@@ -44,9 +44,9 @@ export default function PreloadAndIsolationLesson() {
                 page, and changes the page makes don’t reach the preload’s copy.
               </KeyItem>
               <KeyItem swatch="bg-macro" name="Sandbox">
-                on by default since Electron 20: the preload’s <Code>require</Code> gets <Code>electron</Code> and a few
-                modules (<Code>events</Code>, <Code>timers</Code>, <Code>url</Code>), not <Code>fs</Code> or{' '}
-                <Code>path</Code>. Node work belongs in main.
+                on by default since Electron 20: in Electron 45 the preload’s <Code>require</Code> gets only{' '}
+                <Code>electron</Code> (older versions also allowed <Code>events</Code>, <Code>timers</Code> and{' '}
+                <Code>url</Code>), never <Code>fs</Code> or <Code>path</Code>. Node work belongs in main.
               </KeyItem>
               <KeyItem swatch="bg-webapi" name="Isolation off">
                 one world for both. The page can read whatever the preload put on <Code>window</Code>, and can redefine
@@ -106,7 +106,7 @@ export default function PreloadAndIsolationLesson() {
                 question="A sandboxed preload (the default) tries to require three modules. What does it print?"
                 code={quizzes[1].code}
                 answer={quizzes[1].answer}
-                explanation="A sandboxed preload gets a short list of modules: electron, events, timers, url and a few others. path and fs are not on it, even though they are harmless-looking."
+                explanation="In Electron 45 a sandboxed preload can require only electron. events (allowed in older versions) and fs both throw, so anything else has to come from main over IPC."
               />
               <Quiz
                 filename="predict.js"

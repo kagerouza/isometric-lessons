@@ -84,11 +84,11 @@ export function LessonPlayer<S extends BaseStep>({
   const slug = pathname.split('/').pop() ?? ''
   const activeCode = step.line ? code.split('\n')[step.line - 1]?.trim() : undefined
   const seen = useRef(new Set<number>())
-  seen.current.add(stepper.index)
   const key = lessonKey(courseFromPath(pathname), slug)
   useEffect(() => {
+    seen.current.add(stepper.index)
     if (atEnd && seen.current.size >= Math.ceil(steps.length * 0.6)) markDone(key)
-  }, [atEnd, key, steps.length])
+  }, [stepper.index, atEnd, key, steps.length])
 
   // A lesson left part-way offers to pick up at that step (read once, when the lesson opens).
   const [resumeAt, setResumeAt] = useState(() => {

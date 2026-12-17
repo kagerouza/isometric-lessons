@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20 and node:crypto only (`node scripts/check-pg-lesson.mjs src/lessons/sec/oauth-pkce`). Output
+ * Run with Node 26.15 and node:crypto only (`node scripts/check-pg-lesson.mjs src/lessons/sec/oauth-pkce`). Output
  * copied verbatim; identical over repeated runs. A simulation in one process: authorize() and redeem() stand in for
  * the authorization server's /authorize and /token endpoints, and the stolen code stands in for one read from a log,
  * a referrer or another app registered for the same redirect.

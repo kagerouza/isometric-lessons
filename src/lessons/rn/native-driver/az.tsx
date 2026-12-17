@@ -129,11 +129,11 @@ export function ArticleAz() {
             sonluqdur: heç bir animasiya olmur (quiz 3).
           </Trap>
           <Trap title="Dəstəklənməyən props yalnız log yazır">
-            <Code>width</Code>-də <Code>useNativeDriver: true</Code> ilə React Native 0.80 “Style property ’width’ is not
+            <Code>width</Code>-də <Code>useNativeDriver: true</Code> ilə React Native 0.89 “Style property ’width’ is not
             supported by native animated module” yazır. Animasiya tərpənməyəndə console-u oxu.
           </Trap>
           <Trap title="Console nə göstərir">
-            Animated və onun native-driver kodu React Native 0.80-in Jest altında işləyən real JavaScript-idir;
+            Animated və onun native-driver kodu React Native 0.89-un Jest altında işləyən real JavaScript-idir;
             NativeAnimatedModule React Native-in test mock-udur, ona görə nümunə JS-in ona etdiyi çağırışları sayır. UI
             thread və ekran yoxdur: frame saatı 16 ms-lik timer-dir, məşğul JS thread heç bir timer işləmədən irəliləyən
             saatdır, dəyərlər isə view olmadan animasiya olunur. Bir məşğul thread-in niyə önəmli olduğu{' '}

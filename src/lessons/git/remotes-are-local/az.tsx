@@ -150,7 +150,7 @@ export function ArticleAz() {
             question="Ben origin-də feature branch-ını silir. İki git branch -r çağırışı nə çap edir?"
             code={quizzes[2].code}
             answer={quizzes[2].answer}
-            explanation="Adi fetch remote-tracking ref-ləri əlavə edir və tərpədir, amma heç vaxt silmir, ona görə origin/feature qalır. --prune branch-ı remote-dan getmiş ref-ləri silir."
+            explanation="Adi fetch remote-tracking ref-ləri əlavə edir və tərpədir, amma heç vaxt silmir, ona görə origin/feature qalır. --prune branch-ı remote-dan getmiş ref-ləri silir. origin/HEAD Git 2.48-dən yenidir: ilk fetch, clone kimi, origin-in HEAD-inin hansı branch-a baxdığını yazır və saxlayır."
           />
         </div>
       </Section>

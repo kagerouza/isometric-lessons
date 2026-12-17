@@ -1,6 +1,6 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
-// Verified with scripts/check-ts.mjs (TypeScript 5.8, strict, --run). The panel shows what tsc
+// Verified with scripts/check-ts.mjs (TypeScript 6.0, strict, --run). The panel shows what tsc
 // reports (types from ^? queries, errors trimmed after their first sentence) and the runtime output.
 export const code = `type UserId = string & {
   readonly __brand: 'UserId';

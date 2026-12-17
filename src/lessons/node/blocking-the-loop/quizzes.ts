@@ -1,4 +1,4 @@
-/** Quiz code and answers: language-neutral, each run with Node 20 (12 runs, same output every time). */
+/** Quiz code and answers: language-neutral, each run with Node 26.15 (12 runs, same output every time). */
 export const quizzes = [
   {
     code: `let ticks = 0;

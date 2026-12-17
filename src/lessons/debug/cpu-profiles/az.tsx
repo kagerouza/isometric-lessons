@@ -22,7 +22,7 @@ export const steps: StepCopy = [
   {
     title: 'Çoxlu sample, heç bir ölçmə',
     caption:
-      'handle 100 dəfə işləyərkən minlərlə sample yığılır. Heç bir funksiya ölçülmür: daha uzun işləyən funksiya sadəcə daha çox sample-da stack-də olur.',
+      'handle 300 dəfə işləyərkən təxminən 1 500 sample yığılır. Heç bir funksiya ölçülmür: daha uzun işləyən funksiya sadəcə daha çox sample-da stack-də olur.',
   },
   {
     title: 'Onları flame graph-a birləşdir',
@@ -37,12 +37,12 @@ export const steps: StepCopy = [
   {
     title: 'sortRows: enli, amma məşğul deyil',
     caption:
-      'sortRows sample-ların təxminən 60%-ində var, amma onun çox hissəsini byName örtür. Yalnız təxminən 10%-i özününküdür: sort alqoritminin özü. sortRows-u sürətləndirmək byName-i sürətləndirmək deməkdir.',
+      'sortRows sample-ların təxminən 70%-ində var, amma onun çox hissəsini byName örtür. Yalnız təxminən 10%-i özününküdür: sort alqoritminin özü. sortRows-u sürətləndirmək byName-i sürətləndirmək deməkdir.',
   },
   {
     title: 'byName: ən enli plato',
     caption:
-      'byName-in üstündə heç nə yoxdur: onun ~50%-inin hamısı self time-dır. Bu comparator-dur, hər sort-da təxminən 19 000 dəfə çağırılır və hər çağırış localeCompare-dən locale qaydalarını axtarmağı istəyir. Hot spot budur.',
+      'byName-in üstündə heç nə yoxdur: onun ~60%-inin hamısı self time-dır. Bu comparator-dur, hər sort-da təxminən 19 000 dəfə çağırılır və hər çağırış localeCompare-dən locale qaydalarını axtarmağı istəyir. Hot spot budur.',
   },
   {
     title: 'render işi ötürür',
@@ -57,7 +57,7 @@ export const steps: StepCopy = [
   {
     title: 'Platoları oxu',
     caption:
-      'Üstündə heç nə olmayan enli bloklara bax. byName vaxtın yarısıdır; onu iki dəfə sürətləndir, request üçdə bir sürətlənir. Mükəmməl escape ən çoxu beşdə birə qənaət edərdi.',
+      'Üstündə heç nə olmayan enli bloklara bax. byName vaxtın 60%-idir; onu iki dəfə sürətləndir, request təxminən 40% sürətlənir. Mükəmməl escape ən çoxu beşdə birə qənaət edərdi.',
   },
 ]
 
@@ -119,8 +119,9 @@ export function ArticleAz() {
             Brauzerdə Performance panelindən istifadə et və self time üçün bottom-up tab-ı oxu.
           </Trap>
           <Trap title="Console nə göstərir">
-            Paylar ən yaxın 10%-ə yuvarlaqlaşdırılır ki, hər run-da eyni oxunsun. Bir laptop-da xam dəyərlər: sortRows
-            9% self / 60% total, byName 51%, render 2% / 23%, escape 22%, parse 12%. Node 20 ilə işlət.
+            Paylar ən yaxın 10%-ə yuvarlaqlaşdırılır ki, hər run-da eyni oxunsun. Bir laptop-da 15 run-un xam
+            dəyərləri: sortRows 9–12% self / 69–73% total, byName 57–62%, render 1–2% / 18–21%, escape 17–20%, parse
+            6–8%. Node 26 ilə işlət.
           </Trap>
         </Traps>
       </Section>
@@ -146,7 +147,7 @@ export function ArticleAz() {
             question="PR handle()-ı sürətləndirmək üçün escape-i iki dəfə sürətləndirir. Bunu düzəliş kimi təsdiqləyərdinmi? Bütün request nə qədər sürətlənir?"
             code={quizzes[2].code}
             answer={quizzes[2].answer}
-            explanation="Bir hissəni sürətləndirmək yalnız həmin hissənin payına qənaət edir. escape vaxtın 20%-idir, ona görə onu iki dəfə sürətləndirmək 10%-ə qənaət edir və request 11% sürətlənir. byName üzərində eyni iş, 50%-də, 33% verir. Ucuzdursa təsdiqlə, amma daha böyük platonu göstər."
+            explanation="Bir hissəni sürətləndirmək yalnız həmin hissənin payına qənaət edir. escape vaxtın 20%-idir, ona görə onu iki dəfə sürətləndirmək 10%-ə qənaət edir və request 11% sürətlənir. byName üzərində eyni iş, 60%-də, 43% verir. Ucuzdursa təsdiqlə, amma daha böyük platonu göstər."
           />
         </div>
       </Section>

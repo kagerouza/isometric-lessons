@@ -136,7 +136,7 @@ export function ArticleAz() {
             görünmür. O, yeniləməyən istifadəçilərin telefonlarında görünür.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə React Native 0.80-in real JavaScript-ini Jest altında işlədir; <Code>TurboModuleRegistry</Code> və onun
+            Nümunə React Native 0.89-un real JavaScript-ini Jest altında işlədir; <Code>TurboModuleRegistry</Code> və onun
             error mesajı React Native-in özününküdür. Hər binary-nin native modulları test setup-ın{' '}
             <Code>NativeModules</Code>-ına əlavə olunaraq modelləşdirilib, OTA servisi isə bir neçə sətirdə
             modelləşdirilib; telefon və store yoxdur. Web-də eyni problem{' '}

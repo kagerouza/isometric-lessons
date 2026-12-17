@@ -105,7 +105,7 @@ export default function TestDoublesLesson() {
                 .
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with <Code>node:test</Code> and a small reporter that prints ✔ / ✖ lines
+                The sample runs in Node 26 with <Code>node:test</Code> and a small reporter that prints ✔ / ✖ lines
                 without timings. The spy is <Code>t.mock.fn</Code>; no other test library is used.
               </Trap>
             </Traps>

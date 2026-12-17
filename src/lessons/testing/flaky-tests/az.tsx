@@ -134,7 +134,7 @@ export function ArticleAz() {
             ).
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də node:test ilə işləyir. İki sıra iki describe bloku kimi yazılıb ki, output hər run-da eyni
+            Nümunə Node 26-da node:test ilə işləyir. İki sıra iki describe bloku kimi yazılıb ki, output hər run-da eyni
             olsun; hər blokun before(reset)-i təzə prosesi əvəz edir.
           </Trap>
         </Traps>

@@ -83,7 +83,7 @@ export default function PasswordHashingLesson() {
                 limit the length you accept.
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with <Code>node:crypto</Code> only. Salts and keys are random each run and
+                The sample runs in Node 26.15 with <Code>node:crypto</Code> only. Salts and keys are random each run and
                 never printed; the scrypt time is shown bucketed (more than 10 ms; about 30–60 ms on a laptop).
               </Trap>
             </Traps>

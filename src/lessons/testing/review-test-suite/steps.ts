@@ -1,7 +1,7 @@
 import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
- * Run with Node 20's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/review-test-suite`, which uses
+ * Run with Node 26's built-in runner (`node scripts/check-pg-lesson.mjs src/lessons/testing/review-test-suite`, which uses
  * scripts/test-reporter.mjs: ✔ / ✖ lines, no timings). Output copied verbatim; identical over repeated runs. The
  * reporter prints each top-level describe when it finishes; the steps reveal the lines as their tests run.
  */
@@ -97,7 +97,7 @@ const RV = [
   '  ✖ an empty cart is refused → Missing expected rejection.',
 ]
 const END = [
-  'ℹ Warning: Test "charges the cart" generated asynchronous activity after the test ended.',
+  'ℹ Error: Test "charges the cart" generated asynchronous activity after the test ended.',
   'pass 4 · fail 3',
 ]
 
@@ -116,7 +116,7 @@ export const steps: Step[] = [
   {
     title: 'Hole 1: nothing waits for the check',
     caption:
-      'buy() returns a promise that nobody awaits, so the test ends and passes before .then runs. The assertion would fail, after the test is over. The only trace is a warning at the end of the run.',
+      'buy() returns a promise that nobody awaits, so the test ends and passes before .then runs. The assertion would fail, after the test is over. The only trace is an error line at the end of the run, not a ✖.',
     line: 17,
     pads: P,
     code: code3('wait', 'wait', 'wait'),
@@ -229,9 +229,9 @@ export const steps: Step[] = [
     out: [...AS, ...RV],
   },
   {
-    title: 'The warning was the only clue',
+    title: 'The error line was the only clue',
     caption:
-      'The run ends with Node’s warning about the un-awaited test. In the green PR it was the one line that said something was wrong. Read warnings, not just the pass count.',
+      'The run ends with Node’s error about the un-awaited test. The test itself stays ✔; node --test marks the file, not the test, as failed and exits 1. Read that line, not just the pass count.',
     line: 17,
     pads: P,
     code: code3('bad', 'bad', 'bad'),

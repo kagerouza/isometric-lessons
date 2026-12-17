@@ -123,7 +123,7 @@ export function ArticleAz() {
             əmr işlətməyə çevrilə bilər; buna görə bu, sadəcə səhv boolean yox, ciddi məsələ sayılır.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də bir process-də işləyir. <Code>Object.prototype.isAdmin</Code>-i 1-ci hissədən sonra yalnız
+            Nümunə Node 26-da bir process-də işləyir. <Code>Object.prototype.isAdmin</Code>-i 1-ci hissədən sonra yalnız
             2-ci hissə təmiz başlasın deyə silir.
           </Trap>
         </Traps>

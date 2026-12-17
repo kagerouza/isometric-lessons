@@ -1,5 +1,5 @@
 /**
- * Quiz code and answers: language-neutral. Diagnostics verified with scripts/check-ts.mjs (TypeScript 5.8,
+ * Quiz code and answers: language-neutral. Diagnostics verified with scripts/check-ts.mjs (TypeScript 6.0,
  * strict; quiz 2 with `// @erasableSyntaxOnly: true`), emitted JS with ts.transpileModule (target ES2022),
  * runtime output with check-ts --run.
  */

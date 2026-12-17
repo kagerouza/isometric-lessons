@@ -17,7 +17,7 @@ export const steps: StepCopy = [
   {
     title: 'V8 və libuv ayrı layihələrdir',
     caption:
-      'process.versions Node-un içində gələn hər kitabxananı göstərir. Bu run Node 20.11 ilə idi; səndə versiyalar fərqli olacaq.',
+      'process.versions Node-un içində gələn hər kitabxananı göstərir. Bu run Node 26.15 ilə idi; səndə versiyalar fərqli olacaq.',
   },
   {
     title: "log('A') işləyir",
@@ -31,21 +31,21 @@ export const steps: StepCopy = [
   {
     title: 'C++-a keçid',
     caption:
-      'readFile binding.open-u çağırır: V8-in JavaScript-ə açdığı C++ funksiyası. Request obyekti (FSReqCallback) onunla gedir. Hələ main thread-dir, indi C++ işləyir.',
+      'readFile ReadFileJob yaradır (V8-in JavaScript-ə açdığı C++ obyekti) və onun run()-ını çağırır. Hələ main thread-dir, indi C++ işləyir.',
   },
   {
     title: 'libuv request-i götürür',
     caption:
-      'Binding uv_fs_open-u çağırır. libuv işi threadpool üçün queue-ya qoyur və dərhal qayıdır. binding.open qayıdır, readFile undefined qaytarır və stack yenə modulundadır.',
+      'run() libuv-ə threadpool üçün bir iş verir və dərhal qayıdır. readFile undefined qaytarır və stack yenə modulundadır.',
   },
   {
     title: 'Pool thread-i diski gözləyir',
     caption:
-      'Pool thread-i bloklayan open() system call-u edir. O thread OS cavab verənə qədər ilişib qalır, amma main thread deyil.',
+      'Pool thread-i bloklayan system call-ları bir-birinin ardınca edir: open, fstat, read, close. O thread OS cavab verənə qədər ilişib qalır, amma main thread deyil.',
   },
   {
     title: "Bu arada log('B') işləyir",
-    caption: 'Main thread heç gözləmədi. Fayl hələ açılarkən B çap olunur.',
+    caption: 'Main thread heç gözləmədi. Fayl hələ oxunarkən B çap olunur.',
   },
   {
     title: 'Script bitir, loop başlayır',
@@ -53,18 +53,9 @@ export const steps: StepCopy = [
       'Modulun qayıdır və stack boşalır. Bir request hələ gözləyir, ona görə process yaşayır: libuv loop-u fırladır və xəbər gözləyərək poll phase-də dayanır.',
   },
   {
-    title: 'open bitir',
+    title: 'Fayl bir gedişdə qayıdır',
     caption:
-      'OS file descriptor qaytarır. Pool thread-i request-i bitmiş kimi işarələyir və loop-u oyadır. Nəticə poll phase-də çatdırılır.',
-  },
-  {
-    title: 'Daha üç gediş-gəliş',
-    caption:
-      'Bu hələ sənin callback-in deyildi. Node-un daxili callback-i main thread-də işləyir və növbəti request-i göndərir: fstat, sonra read, sonra close. Hər biri pool-dan eyni yolu keçir.',
-  },
-  {
-    title: 'Son request qayıdır',
-    caption: 'close poll phase-də tamamlanır. Byte-lar Buffer-dədir, fayl bağlanıb. Yalnız indi sənin callback-inin vaxtıdır.',
+      'Pool thread-i dörd çağırışın hamısını bir işdə etdi (Node 20 hər çağırış üçün ayrıca, dörd gediş edirdi). İşi bitmiş kimi işarələyir və loop-u oyadır; byte-lar poll phase-də çatır. Yalnız indi sənin callback-inin vaxtıdır.',
   },
   {
     title: 'Callback-in main thread-də işləyir',
@@ -128,9 +119,10 @@ export function ArticleAz() {
             Sənin JavaScript-in təkdir. Altda threadpool, V8-in garbage collector-u və compiler thread-ləri paralel
             işləyir. Sənin obyektlərinə yalnız main thread toxunur.
           </Trap>
-          <Trap title="Bir readFile bir neçə gedişdir">
-            <Code>fs.readFile</Code> open, fstat, read və close-dur: dörd request, hər biri pool-dan keçib poll
-            phase-dən qayıdır. Böyük fayllar üçün <Code>fs.createReadStream</Code> bütün faylı saxlamaq əvəzinə hissə-hissə
+          <Trap title="Kiçik fayl üçün readFile bir gedişdir">
+            Node 26-da adi kiçik faylın <Code>fs.readFile</Code>-ı open, fstat, read və close-u pool-da bir işdə edir
+            və bir dəfə poll phase-dən qayıdır; Node 20 dörd ayrı request göndərirdi. Böyük fayllar hissə-hissə, hər
+            hissə üçün bir gedişlə oxunur. Böyük fayllar üçün <Code>fs.createReadStream</Code> bütün faylı saxlamaq əvəzinə hissə-hissə
             oxuyur.
           </Trap>
           <Trap title="Məşğul main thread hər callback-i gecikdirir">
@@ -146,7 +138,7 @@ export function ArticleAz() {
             question="readFile, setImmediate, nextTick: ardıcıllıq necədir?"
             code={quizzes[0].code}
             answer={quizzes[0].answer}
-            explanation="Əvvəl sync işləyir, script bitən kimi nextTick queue. setImmediate ilk check phase-də işləyir. readFile-a pool-dan dörd gediş-gəliş lazımdır, ona görə onun callback-i sonra gəlir."
+            explanation="Əvvəl sync işləyir, script bitən kimi nextTick queue. readFile-ın callback-i thread pool-dan qayıdır: Node 26-da bu kiçik oxuma loop ilk poll phase-dən çıxmamış bitir, ona görə read setImmediate-in check phase-indən əvvəl çap olunur (iyirmi işləmədən iyirmisində). Bu pool-dan və diskdən asılıdır, ona görə kod buna arxalanmamalıdır."
           />
           <Quiz
             question="Main thread 200 ms məşğuldur. Nə çap olunur?"

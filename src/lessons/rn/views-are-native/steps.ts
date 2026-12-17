@@ -2,7 +2,7 @@ import type { BaseStep } from '../../../components/LessonPlayer'
 
 /*
  * Run with `node scripts/check-rn-lesson.mjs src/lessons/rn/views-are-native`. StyleSheet, Text, View and the renderer
- * are React Native 0.80's real JavaScript; the native views are its test mocks, so the output shows the props each view
+ * are React Native 0.89's real JavaScript; the native views are its test mocks, so the output shows the props each view
  * receives, not pixels. Yoga (layout) and text inheritance run in native code, which Jest doesn't have. Output copied
  * verbatim; identical over three runs.
  */
@@ -18,7 +18,7 @@ const s = StyleSheet.create({
 // A style array merges left to right: later wins.
 console.log(StyleSheet.flatten([s.card, s.wide]))
 
-render(
+await render(
   <View testID="card" style={s.card}>
     <Text testID="label">Total</Text>
     <Text testID="price" style={{ color: 'green' }}>

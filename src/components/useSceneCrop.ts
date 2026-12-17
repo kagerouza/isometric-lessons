@@ -59,6 +59,8 @@ export function useSceneCrop(
       // Only worth it when it removes at least a tenth of the height.
       if (y1 - y0 < h * 0.9) box = `${x} ${round(y0)} ${w} ${round(y1 - y0)}`
     }
+    // Measured from the DOM after layout, so it can only be set here.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCrop({ key, box })
   }, [done, key, pad, probe])
 

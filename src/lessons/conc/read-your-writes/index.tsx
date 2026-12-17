@@ -101,7 +101,7 @@ export default function ReadYourWritesLesson() {
               </Trap>
               <Trap title="What the console shows">
                 Real PostgreSQL 18 with node-postgres in a fresh database, but replication is simulated: two tables and
-                a counter. Runs with Node 20 and prints the same output every time.
+                a counter. Runs with Node 26.15 and prints the same output every time.
               </Trap>
             </Traps>
           </Section>

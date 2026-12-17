@@ -110,7 +110,7 @@ export function ArticleAz() {
           </Trap>
           <Trap title="Console nə göstərir">
             Nümunədəki shrink() delta debugging-in sadə versiyasıdır. fast-check kimi property-testing alətləri fail
-            edən input-ları eyni cür kiçildir. <Code>node minimal-repro.js</Code> ilə, Node 20-də işlət.
+            edən input-ları eyni cür kiçildir. <Code>node minimal-repro.js</Code> ilə, Node 26-da işlət.
           </Trap>
         </Traps>
       </Section>

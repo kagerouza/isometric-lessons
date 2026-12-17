@@ -122,7 +122,7 @@ export function ArticleAz() {
             olmaq və ya pis data qaytarmaq imkanı ver və hər birini test et.
           </Trap>
           <Trap title="Console nə göstərir">
-            Nümunə Node 20-də node:test ilə işləyir. Bank yaddaşda yaşayır, bank() onu hər test üçün yenidən qurur.
+            Nümunə Node 26-da node:test ilə işləyir. Bank yaddaşda yaşayır, bank() onu hər test üçün yenidən qurur.
           </Trap>
         </Traps>
       </Section>

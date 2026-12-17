@@ -41,7 +41,7 @@ export default function ReviewTestSuiteLesson() {
             <KeyList>
               <KeyItem swatch="bg-webapi" name="Not awaited">
                 an assertion in a <Code>.then</Code> or a callback the test doesn’t wait for. Look for an async call
-                without <Code>await</Code>, and for runner warnings (see{' '}
+                without <Code>await</Code>, and for the runner’s <Code>ℹ Error</Code> line about asynchronous activity after a test ended (see{' '}
                 <LessonLink course="testing" slug="tests-that-cannot-fail">
                   tests that can’t fail
                 </LessonLink>
@@ -77,7 +77,7 @@ export default function ReviewTestSuiteLesson() {
             <Rules
               items={[
                 'Before approving a suite, break the code on purpose (flip a condition, drop a line) and check that a test goes red.',
-                'Every async call in a test is awaited, and the runner prints no warnings.',
+                'Every async call in a test is awaited, and the runner prints no warnings or errors below the tests.',
                 'Expected values are written out, never computed with the code under test.',
                 'Every double can fail: declined, timed out, empty, wrong shape.',
                 'Use strict assertions: strictEqual, deepStrictEqual, rejects with a pattern.',
@@ -110,8 +110,9 @@ export default function ReviewTestSuiteLesson() {
                 ).
               </Trap>
               <Trap title="What the console shows">
-                The sample runs in Node 20 with node:test. Both suites run against the same buy() in one run, so the
-                warning from the submitted suite prints at the end, after the reviewed one.
+                The sample runs in Node 26 with node:test. Both suites run against the same buy() in one run, so the
+                error line from the submitted suite prints at the end, after the reviewed one. Node 20 printed the same
+                line as a Warning.
               </Trap>
             </Traps>
           </Section>

@@ -83,7 +83,7 @@ export default function AsyncIteratorsLesson() {
             <Trap title="for await over an array of promises">
               The promises were created before the loop, so they already run in parallel. The loop only controls the
               order they are read in. If a later item rejects while the loop is still waiting on an earlier one, that
-              rejection has no handler yet: Node 20 exits with an unhandled rejection, even with a{' '}
+              rejection has no handler yet: Node exits with an unhandled rejection, even with a{' '}
               <Code>try/catch</Code> around the loop.
             </Trap>
             <Trap title="return() cannot interrupt an await">
