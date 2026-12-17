@@ -12,7 +12,8 @@ import { lessonKey, useProgress } from '../learn/progress'
 import { HeroScene } from './HeroScene'
 import { PracticeStrip } from '../components/PracticeStrip'
 import { hero } from './courseHero'
-
+import { courseTheme } from '../courseColors'
+import type { CSSProperties } from 'react'
 
 export function Home({ course }: { course: CourseId }) {
   const reduce = useReducedMotion()
@@ -20,6 +21,7 @@ export function Home({ course }: { course: CourseId }) {
   const t = useT()
   const lang = useLang()
   const copy = hero[course]
+  const theme = courseTheme(course)
   const tracks = tracksFor(course)
   const lessons = lessonsFor(course)
   const { done } = useProgress()
@@ -47,57 +49,79 @@ export function Home({ course }: { course: CourseId }) {
         }
 
   return (
-    <>
-      <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-14 sm:px-8 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1fr_1.1fr] lg:py-0">
-        <div>
-          <motion.p {...enter(0)} className="font-mono text-xs uppercase tracking-[0.14em] text-stack">
-            {t(copy.kicker)}
-          </motion.p>
-          <motion.h1
-            {...enter(0.06)}
-            className="mt-4 font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-balance"
-          >
-            {t(copy.title)}
-          </motion.h1>
-          <motion.p {...enter(0.12)} className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted">
-            {t(copy.body)}
-          </motion.p>
-          <motion.div {...enter(0.18)} className="mt-9 flex flex-wrap gap-3">
-            <LangLink
-              to={coursePath(course, `/lessons/${(resume ?? lessons[0]).slug}`)}
-              className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-md)] bg-stack px-5 font-medium text-[#1c1203] transition-[transform,background-color] duration-150 hover:bg-[#fbbf24] active:scale-[0.97]"
-            >
-              {resume ? `${t(ui.heroContinue)}: ${lessonText(resume, lang).title}` : t(ui.heroCta)}
-              <svg
-                viewBox="0 0 24 24"
-                width={18}
-                height={18}
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </LangLink>
-            <LangLink
-              to={coursePath(course, '/?section=lessons')}
-              className="inline-flex h-12 items-center rounded-[var(--radius-md)] border border-line px-5 text-ink transition-[transform,border-color] duration-150 hover:border-muted active:scale-[0.97]"
-            >
-              {t(ui.heroBrowse)}
-            </LangLink>
-          </motion.div>
-        </div>
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      style={
+        {
+          '--course': theme.accent,
+          '--course-text': theme.text,
+          '--course-on': theme.on,
+        } as CSSProperties
+      }
+    >
+      <div
+        className="relative overflow-hidden border-b border-line"
+        style={{ background: `linear-gradient(160deg, ${theme.bandTop} 0%, ${theme.bandDeep} 55%, var(--bg) 100%)` }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-16 lg:right-[4%] lg:top-[8%]"
+          style={{ opacity: theme.mark }}
         >
-          <HeroScene labels={copy.blocks} label={t(copy.scene)} />
-        </motion.div>
-      </section>
+          <CourseIcon course={course} className="size-[min(40rem,110vw)]" />
+        </div>
+        <section className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-5 pb-16 pt-14 sm:px-8 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1fr_1.1fr] lg:py-0">
+          <div>
+            <motion.p {...enter(0)} className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--course-text)]">
+              {t(copy.kicker)}
+            </motion.p>
+            <motion.h1
+              {...enter(0.06)}
+              className="mt-4 font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-balance"
+            >
+              {t(copy.title)}
+            </motion.h1>
+            <motion.p {...enter(0.12)} className="mt-6 max-w-[48ch] text-lg leading-relaxed text-[#c9d4e2]">
+              {t(copy.body)}
+            </motion.p>
+            <motion.div {...enter(0.18)} className="mt-9 flex flex-wrap gap-3">
+              <LangLink
+                to={coursePath(course, `/lessons/${(resume ?? lessons[0]).slug}`)}
+                className="inline-flex h-12 items-center gap-2 rounded-[var(--radius-md)] bg-[var(--course)] px-5 font-medium text-[var(--course-on)] transition-[transform,filter] duration-150 hover:brightness-110 active:scale-[0.97]"
+              >
+                {resume ? `${t(ui.heroContinue)}: ${lessonText(resume, lang).title}` : t(ui.heroCta)}
+                <svg
+                  viewBox="0 0 24 24"
+                  width={18}
+                  height={18}
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </LangLink>
+              <LangLink
+                to={coursePath(course, '/?section=lessons')}
+                className="inline-flex h-12 items-center rounded-[var(--radius-md)] border border-white/20 px-5 text-ink transition-[transform,border-color] duration-150 hover:border-white/50 active:scale-[0.97]"
+              >
+                {t(ui.heroBrowse)}
+              </LangLink>
+            </motion.div>
+          </div>
+          <motion.div
+            initial={reduce ? false : { opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <HeroScene labels={copy.blocks} label={t(copy.scene)} />
+          </motion.div>
+        </section>
+      </div>
 
-      <PracticeStrip />
+      <div className="pt-12">
+        <PracticeStrip />
+      </div>
 
       <section id="lessons" className="mx-auto max-w-[1240px] scroll-mt-8 px-5 pb-28 sm:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-14">
@@ -117,7 +141,7 @@ export function Home({ course }: { course: CourseId }) {
             return (
               <section key={tr.id} aria-labelledby={`track-${tr.id}`}>
                 <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <span className="font-mono text-xs text-stack">
+                  <span className="font-mono text-xs text-[var(--course-text)]">
                     {t(ui.track)} {ti + 1}
                   </span>
                   <h3 id={`track-${tr.id}`} className="font-display text-xl font-semibold tracking-tight">
@@ -137,7 +161,7 @@ export function Home({ course }: { course: CourseId }) {
           })}
         </div>
       </section>
-    </>
+    </div>
   )
 }
 
@@ -190,7 +214,7 @@ function LessonCard({ lesson: l, index, course }: { lesson: LessonMeta; index: n
           onMouseLeave={() => setHover(false)}
           onFocus={() => setHover(true)}
           onBlur={() => setHover(false)}
-          className={`${cls} hover:-translate-y-0.5 hover:border-stack/50`}
+          className={`${cls} hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--course)_55%,transparent)]`}
         >
           {body}
         </LangLink>

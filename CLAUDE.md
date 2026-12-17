@@ -126,7 +126,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   The navbar (`components/CourseMenu.tsx`) has one menu per group of `COURSE_GROUPS` (`courses.ts`) from xl up (1280 px), the current course's
   group marked with an amber dot; below xl, one button showing the current course opens every group. Each course shows its lesson count
   and its icon (`components/CourseIcon.tsx`: a tool's logo in its own colour from Simple Icons, CC0, or a line icon for a topic
-  course). **A new course needs an icon there** too.
+  course). **A new course needs an icon there** too, and a colour in `src/courseColors.ts` (no two courses share one;
+  icons draw in it). A course page's hero sits on a band in that colour with its logo large and faint behind it, and the
+  colour replaces amber as the page accent (`courseTheme()`: a text tint that reads at 4.5:1, button text, band shades).
   The logo always goes to the home page (`/`). **A new course must go into a group**: a type check
   in `courses.ts` fails until it does. On phones the panel spans the screen under the header.
   Pass `coursePath(...)` results to `LangLink`.
