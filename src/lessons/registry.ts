@@ -22,6 +22,7 @@ import { shellLessons, shellTracks } from './shell/registry'
 import { nestLessons, nestTracks } from './nest/registry'
 import { vueLessons, vueTracks } from './vue/registry'
 import { nuxtLessons, nuxtTracks } from './nuxt/registry'
+import { mfeLessons, mfeTracks } from './mfe/registry'
 
 /** Azerbaijani text. Technical terms (closure, event loop, promise…) stay in English. */
 export interface AzCopy {
@@ -305,8 +306,8 @@ const jsLessons: LessonMeta[] = [
   },
 ]
 
-export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks, ...nextTracks, ...cssTracks, ...dsaTracks, ...webTracks, ...debugTracks, ...pgTracks, ...concTracks, ...secTracks, ...testingTracks, ...gitTracks, ...shipTracks, ...electronTracks, ...rnTracks, ...llmTracks, ...shellTracks, ...nestTracks, ...vueTracks, ...nuxtTracks]
-export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons, ...nextLessons, ...cssLessons, ...dsaLessons, ...webLessons, ...debugLessons, ...pgLessons, ...concLessons, ...secLessons, ...testingLessons, ...gitLessons, ...shipLessons, ...electronLessons, ...rnLessons, ...llmLessons, ...shellLessons, ...nestLessons, ...vueLessons, ...nuxtLessons]
+export const tracks: Track[] = [...jsTracks, ...reactTracks, ...tsTracks, ...nodeTracks, ...nextTracks, ...cssTracks, ...dsaTracks, ...webTracks, ...debugTracks, ...pgTracks, ...concTracks, ...secTracks, ...testingTracks, ...gitTracks, ...shipTracks, ...electronTracks, ...rnTracks, ...llmTracks, ...shellTracks, ...nestTracks, ...vueTracks, ...nuxtTracks, ...mfeTracks]
+export const lessons: LessonMeta[] = [...jsLessons, ...reactLessons, ...tsLessons, ...nodeLessons, ...nextLessons, ...cssLessons, ...dsaLessons, ...webLessons, ...debugLessons, ...pgLessons, ...concLessons, ...secLessons, ...testingLessons, ...gitLessons, ...shipLessons, ...electronLessons, ...rnLessons, ...llmLessons, ...shellLessons, ...nestLessons, ...vueLessons, ...nuxtLessons, ...mfeLessons]
 
 export const tracksFor = (course: CourseId) => tracks.filter((t) => t.course === course)
 

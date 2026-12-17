@@ -180,6 +180,13 @@ export const ui = {
     az: 'Qovluqlarının çevrildiyi route cədvəlini, server data-sını brauzerə daşıyan payload-u, iki dəfə yox, bir dəfə işləyən fetch-i və hər ziyarətçinin nə alacağını həll edən caching və config-i gör.',
   },
   nuxtSceneLabel: { en: 'Isometric blocks around Nuxt rendering', az: 'Nuxt render-i ətrafında izometrik bloklar' },
+  mfeKicker: { en: 'Micro-frontends, visualised', az: 'Micro-frontend-lər, vizual şəkildə' },
+  mfeTitle: { en: 'One page, several builds. See where they meet.', az: 'Bir səhifə, bir neçə build. Harada birləşdiklərini gör.' },
+  mfeBody: {
+    en: 'Watch a host load another team’s code at runtime: the entry file it fetches, the one copy of React both must share, the remote that goes down, and the deploy that breaks a cached page. Real webpack and Vite builds, run in a real browser.',
+    az: 'Host-un başqa komandanın kodunu runtime-da necə yüklədiyini izlə: fetch etdiyi entry faylı, ikisinin də paylaşmalı olduğu React-in bir nüsxəsi, çökən remote və cache-dəki səhifəni sındıran deploy. Real webpack və Vite build-ləri, real brauzerdə.',
+  },
+  mfeSceneLabel: { en: 'Isometric blocks around a host loading remotes', az: 'Remote-ları yükləyən host ətrafında izometrik bloklar' },
   heroCta: { en: 'Start with the basics', az: 'Əsaslardan başla' },
   heroBrowse: { en: 'Browse lessons', az: 'Dərslərə bax' },
   heroContinue: { en: 'Continue', az: 'Davam et' },

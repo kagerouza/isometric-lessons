@@ -122,6 +122,13 @@ export const hero = {
     scene: ui.llmSceneLabel,
     blocks: ['prompt', 'token', 'tool', 'cache', 'eval'],
   },
+  mfe: {
+    kicker: ui.mfeKicker,
+    title: ui.mfeTitle,
+    body: ui.mfeBody,
+    scene: ui.mfeSceneLabel,
+    blocks: ['host', 'remote', 'entry', 'shared', 'chunk'],
+  },
   nuxt: {
     kicker: ui.nuxtKicker,
     title: ui.nuxtTitle,

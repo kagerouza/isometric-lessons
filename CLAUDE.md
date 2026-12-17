@@ -110,9 +110,9 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
   Azerbaijani suffixes with a hyphen: `closure-lar`, `promise-in`, `record-u`.
 - Voice: address the reader with informal "sən" imperatives (gör, öyrən), plain and concrete.
 
-## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell, NestJS, Vue, Nuxt)
+## Courses (JavaScript, React, TypeScript, Node.js, Next.js, CSS, Algorithms, Web platform, Debugging, PostgreSQL, Concurrency, Security, Testing, Git, Shipping, Electron, React Native, LLM apps, The shell, NestJS, Vue, Nuxt, Micro-frontends)
 
-- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest' | 'vue' | 'nuxt'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
+- `src/courses.ts`: `CourseId` ('js' | 'react' | 'typescript' | 'node' | 'next' | 'css' | 'dsa' | 'web' | 'debug' | 'pg' | 'conc' | 'sec' | 'testing' | 'git' | 'ship' | 'electron' | 'rn' | 'llm' | 'shell' | 'nest' | 'vue' | 'nuxt' | 'mfe'), `coursePath(course, path)`, `courseFromPath()`. JavaScript
   keeps its lesson URLs (`/lessons/x`) but its home is `/javascript` (`coursePath('js')`); `/` is the front page listing
   every course by group with progress (`pages/Courses.tsx`, hero copy shared from `pages/courseHero.ts`; old
   `/?section=…` links redirect to `/javascript`). The navbar marks no course there. React lives at `/react`, `/react/lessons/x` (and `/az/react/…`).
@@ -718,3 +718,38 @@ three verified quizzes. Shared parts must not be forked per lesson; extend them 
 - Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: your files or the request on the left, Nuxt's
   machinery in the middle (the route table, the payload, Nitro, route rules, middleware in order), what resulted on the right
   (server HTML, the browser, the response). Plates w=3.2 hold about 15 characters.
+
+## Micro-frontends course
+
+- Lessons: `src/lessons/mfe/<slug>/` (same five files; imports go up three levels), listed in `src/lessons/mfe/registry.ts`
+  (a lesson is built once its line in `built` is uncommented), served at `/micro-frontends/lessons/<slug>` (and
+  `/az/micro-frontends/…`); CourseId `mfe`, navbar group "Building for real". Reference lesson:
+  `src/lessons/mfe/what-is-a-microfrontend/`. Tracks: how the pieces join, webpack and Vite, living with it. One of each
+  lesson's three quizzes is a "would you approve this?" review. Link instead of repeating: React `forms-error-boundaries`
+  and lazy loading, Web `caching` / `shadow-dom` / `dom-events`, Shipping lessons, Security `dependencies`.
+- webpack 5 with `@module-federation/enhanced` 2.9 (`import { ModuleFederationPlugin } from '@module-federation/enhanced/webpack'`),
+  Vite 8 with `@module-federation/vite` 1.26 (`import { federation } from '@module-federation/vite'`) and `esbuild-loader` are dev
+  dependencies; React 19 is there too. A sample is one listing split by column-0 `// @file: <app>/<path>` lines; each top-level
+  folder with a `webpack.config.js` or `vite.config.js` is an app; `run.js` (or anything before the first marker) is the driver.
+  **Verify for real:** `node scripts/check-mfe.mjs sample.js` builds every app for production, serves each `dist` on a fixed
+  port (`host` or `shell` on http://localhost:3000, the others 3001, 3002… in order of appearance; `// @port: name 3005`), with
+  CORS on and `Cache-Control: no-store` unless the driver changes it, and runs the driver. Defaults merged under the sample's
+  config, so configs show only what the lesson is about: webpack mode production, entry `./src/index.js`, publicPath auto,
+  JSX through esbuild-loader (automatic runtime), no minifying; Vite builds to dist, target esnext, no minifying, entry
+  `/src/main.jsx`; a default `index.html` with `<div id="root">`; federation type generation off. Driver helpers: `open(path, app =
+  'host')` (headless Edge; returns `text(sel)`, `html`, `click`, `eval`, `url`, `reload`, `go(path)`), `requests()` (each
+  request since the last call as `remote GET /remoteEntry.js 200`), `files(app)` (built file names), `write(file, text)` +
+  `build(app)` (a redeploy), `stop(app)` / `start(app)` (a remote going down), `cache(app, /re/, 'max-age=…')`, `wait(ms)`.
+  Output: driver lines as they are, `browser · …` (`warn · `, `error · `), `build · <app> · warn|error · …`. Runs one at a time
+  (fixed ports, a lock), ~4 s per sample. `node scripts/check-mfe-lesson.mjs src/lessons/mfe/<slug>` re-runs the lesson's `code`
+  and quizzes. Copy output verbatim; run three times; only show output that holds. Built file names with content hashes
+  change when code changes: print facts about them (`has Header: false`, a count, `hashed: yes`), never the names. Steps find
+  their line with `at('text on that line')`.
+- `filename` is `<slug>.js` (quizzes `predict.js`), `outputTitle="browser"`. At most ~52 characters per line and ~50 lines.
+  Keep configs short (the defaults above do the rest) and use plain JS remotes (`mount(el)`) unless the lesson is about React.
+- Colours: amber (`stack`) = in play now; sky (`macro`) = a file, config or setting at rest; green (`micro`) = loaded, ran,
+  shared once, the fix; coral (`webapi`) = crossing between apps, duplicated, failed, stale; slate (`neutral`, swatch
+  `bg-neutral`) = built but unused, skipped. What failed gets `<IsoRing tone="alert">` (drawn before the plates).
+- Shared scene vocabulary: three pads stepping (+3.8, −2.6) so they read level: the host app on the left, the page in the
+  browser in the middle (what it fetched, in order, and what it shows), the remote(s) on the right. Plates w=3.2 hold about
+  15 characters.
