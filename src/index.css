@@ -91,3 +91,39 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The logo cube bobs while its link is hovered or focused, like the blocks on a lesson card. */
+.mark-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .mark-cube,
+  .group:focus-visible .mark-cube {
+    animation: mark-bob 1.6s ease-in-out infinite;
+  }
+  .group:hover .mark-shadow,
+  .group:focus-visible .mark-shadow {
+    animation: mark-shadow 1.6s ease-in-out infinite;
+  }
+}
+@keyframes mark-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes mark-shadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.2;
+  }
+}

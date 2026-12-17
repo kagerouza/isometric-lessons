@@ -31,7 +31,7 @@ export function Layout() {
           <LangLink
             to="/"
             aria-label={`isometric${suffix}`}
-            className="flex h-11 shrink-0 items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight"
+            className="group flex h-11 shrink-0 items-center gap-2.5 font-display text-[17px] font-semibold tracking-tight"
           >
             <Mark />
             <span className="hidden sm:inline">
@@ -69,12 +69,16 @@ export function Layout() {
   )
 }
 
+/** The logo's cube. While the link is hovered or focused it bobs like a lesson card's blocks (see index.css). */
 function Mark() {
   return (
-    <svg viewBox="0 0 32 32" width={22} height={22} aria-hidden="true">
-      <polygon points="16,3 29,10 16,17 3,10" fill="#fcd34d" />
-      <polygon points="3,10 16,17 16,29 3,22" fill="#f5a524" />
-      <polygon points="29,10 16,17 16,29 29,22" fill="#b45309" />
+    <svg viewBox="0 0 32 34" width={22} height={23} aria-hidden="true" className="overflow-visible">
+      <ellipse className="mark-shadow" cx="16" cy="31" rx="10" ry="2" fill="#000" opacity="0.45" />
+      <g className="mark-cube">
+        <polygon points="16,3 29,10 16,17 3,10" fill="#fcd34d" />
+        <polygon points="3,10 16,17 16,29 3,22" fill="#f5a524" />
+        <polygon points="29,10 16,17 16,29 29,22" fill="#b45309" />
+      </g>
     </svg>
   )
 }
