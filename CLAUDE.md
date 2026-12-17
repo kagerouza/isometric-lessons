@@ -41,12 +41,19 @@ src/
       Scene.tsx        renders one Step as an isometric SVG
       index.tsx        default export: scene + controls + code + console + article
   components/          LessonPlayer (scene+controls+code+console), Prose (article parts), Quiz,
-                       CodePanel, ConsolePanel, StepControls, Layout, LessonThumb, NextLesson (end-of-lesson
+                       CodePanel, ConsolePanel, StepControls, Layout, LessonScene (lesson card picture), NextLesson (end-of-lesson
                        card), PhoneStepBar (step bar pinned to the bottom below lg),
                        SceneZoom (below lg, the scene's corner button opens it full screen; 2× pans)
   pages/               Courses (/, every course), Home (one course), HeroScene, LessonPage (/lessons/:slug)
   styles/tokens.css    colours, radii, motion durations
 ```
+
+## Lesson cards
+
+Each lesson card on a course page shows a small isometric scene drawn for that lesson (`scene` in its registry entry,
+required) and a chip with the course's icon and name. A scene is 2–8 blocks `[x, y, z, w, d, h, tone?, 'ghost'?]` on a
+4 × 4 floor, listed back to front; no tone = the lesson's own tone, 'ghost' = faint and dashed. Rules and limits are in
+`components/sceneSpec.ts`; in development the console reports a scene that leaves the picture or repeats another.
 
 ## Step links
 

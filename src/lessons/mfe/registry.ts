@@ -50,6 +50,7 @@ const plan: Plan[] = [
     topic: 'Basics',
     minutes: 9,
     tone: 'stack',
+    scene: [[0.5, 0.5, 0, 3, 3, 0.12, 'neutral'], [0.7, 0.7, 0.12, 2.6, 0.6, 0.4], [0.7, 1.5, 0.12, 0.7, 1.8, 0.3, 'macro'], [1.6, 1.5, 0.12, 1.7, 1.8, 0.5, 'micro']],
     az: {
       title: 'Micro-frontend nədir',
       summary: 'Bir səhifə, bir neçə build: hər komanda öz hissəsini build və deploy edir, səhifə onları brauzerdə birləşdirir.',
@@ -64,6 +65,7 @@ const plan: Plan[] = [
     topic: 'Composition',
     minutes: 10,
     tone: 'macro',
+    scene: [[0.4, 1.2, 0, 1.4, 1.4, 0.6, 'neutral'], [0.6, 1.4, 0.6, 1, 1, 0.2, 'stack'], [1.8, 1.8, 0.3, 0.9, 0.2, 0.1], [2.7, 1.4, 0, 1, 1, 0.8]],
     az: {
       title: 'Build zamanı və ya runtime-da birləşmək',
       summary: 'Paylaşılan npm package host yenidən build olunana qədər onun içində donur. Federated remote isə redeploy olunan kimi canlı səhifədə dəyişir.',
@@ -78,6 +80,7 @@ const plan: Plan[] = [
     topic: 'Federation',
     minutes: 10,
     tone: 'micro',
+    scene: [[0.6, 1.3, 0, 0.9, 1.2, 0.5], [1.8, 1.5, 0, 0.6, 0.6, 0.4, 'stack'], [2.6, 1.5, 0, 0.6, 0.6, 0.4, 'stack'], [3.3, 1.5, 0, 0.6, 0.6, 0.4, 'stack', 'ghost']],
     az: {
       title: 'remoteEntry.js',
       summary: 'Remote-un dərc etdiyi fayl: nəyi siyahıya alır, nəyi daşıyır, brauzer ondan sonra nəyi və hansı ardıcıllıqla yükləyir.',
@@ -92,6 +95,7 @@ const plan: Plan[] = [
     topic: 'Shared',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.4, 0.8, 0, 1.6, 2.4, 0.15, 'neutral'], [0.9, 1.6, 0.15, 0.7, 0.7, 0.6], [2.5, 1.4, 0, 1.2, 1.2, 0.15, 'neutral'], [1.6, 1.85, 0.35, 1.15, 0.2, 0.1], [2.75, 1.65, 0.15, 0.7, 0.7, 0.6, null, 'ghost']],
     az: {
       title: 'React-in iki nüsxəsi',
       summary: 'Host və remote hər biri React-i bundle edir və remote-un hook-ları sınır. React-i singleton kimi paylaşmaq səhifəyə bir nüsxə verir.',
@@ -106,6 +110,7 @@ const plan: Plan[] = [
     topic: 'Shared',
     minutes: 11,
     tone: 'neutral',
+    scene: [[0.8, 1, 0, 2.4, 2, 0.15], [1.1, 1.4, 0.15, 0.7, 0.7, 0.6, null, 'ghost'], [2.2, 1.4, 0.15, 0.7, 0.7, 1, 'macro']],
     az: {
       title: 'Hansı versiya qalib gəlir',
       summary: 'Host və remote paylaşılan library-nin fərqli versiyalarını istəyəndə runtime birini seçir: requiredVersion, singleton və strictVersion hansını və xəbərdarlıq edəcəyini, ya da dayanacağını həll edir.',
@@ -120,6 +125,7 @@ const plan: Plan[] = [
     topic: 'Webpack',
     minutes: 11,
     tone: 'stack',
+    scene: [[0.5, 1.6, 0, 0.6, 0.6, 0.4], [1.1, 1.8, 0.1, 0.6, 0.2, 0.1, 'neutral'], [1.7, 1.4, 0, 1, 1, 0.9], [3, 1.5, 0, 0.8, 0.8, 0.5, 'macro']],
     az: {
       title: 'Webpack-də Module Federation',
       summary: 'Host və remote config-ləri sətir-sətir və niyə entry app-i başlatmaq əvəzinə bootstrap faylını import etməlidir.',
@@ -134,6 +140,7 @@ const plan: Plan[] = [
     topic: 'Vite',
     minutes: 10,
     tone: 'micro',
+    scene: [[2.5, 0.6, 0, 1, 1, 0.7], [0.6, 1.6, 0, 1.8, 1.8, 0.25, 'stack'], [1.1, 2.1, 0.25, 0.8, 0.8, 0.5, null, 'ghost']],
     az: {
       title: 'Vite-da federation',
       summary: 'Vite ilə build olunmuş eyni remote: webpack host-unun da yükləyə bildiyi ES module remote entry.',
@@ -148,6 +155,7 @@ const plan: Plan[] = [
     topic: 'Runtime',
     minutes: 10,
     tone: 'macro',
+    scene: [[1.4, 0.4, 0, 1.2, 0.8, 0.5, 'stack'], [1.9, 1.2, 0, 0.2, 0.6, 0.1, 'neutral'], [0.8, 1.8, 0, 2.4, 0.2, 0.1, 'neutral'], [0.6, 2, 0, 0.8, 0.8, 0.4], [1.6, 2, 0, 0.8, 0.8, 0.4], [2.6, 2, 0, 0.8, 0.8, 0.4]],
     az: {
       title: 'Remote-ları runtime-da seçmək',
       summary: 'Remote ünvanları build-ə yazılmır, səhifə başlayanda manifest-dən oxunur, ona görə bir build hər mühitdə işləyir.',
@@ -162,6 +170,7 @@ const plan: Plan[] = [
     topic: 'Failure',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.6, 0.8, 0, 2.8, 2.4, 0.12, 'neutral'], [0.8, 1, 0.12, 1.1, 1, 0.5, 'macro'], [2.1, 1, 0.12, 1.1, 1, 0.5, 'macro'], [0.8, 2.1, 0.12, 2.4, 0.9, 0.12, 'micro'], [1.2, 2.25, 0.24, 1.6, 0.6, 0.5, null, 'ghost']],
     az: {
       title: 'Remote çökəndə',
       summary: 'Remote-un statik import-u bütün səhifəni özü ilə aparır. Error boundary arxasındakı lazy import isə yalnız həmin hissəni itirir.',
@@ -176,6 +185,7 @@ const plan: Plan[] = [
     topic: 'Routing',
     minutes: 10,
     tone: 'neutral',
+    scene: [[0.4, 0.6, 0, 3.2, 0.4, 0.25, 'macro'], [0.9, 1, 0, 0.2, 0.8, 0.1], [2.6, 1, 0, 0.2, 0.8, 0.1], [0.5, 1.8, 0, 1, 1, 0.6], [2.2, 1.8, 0, 1, 1, 0.6, 'macro']],
     az: {
       title: 'App-lar arası routing',
       summary: 'URL host-a məxsusdur, o hər komandaya path prefix-i verir. Yalnız bir router history yazanda deep link-lər və geri düyməsi işləyir.',
@@ -190,6 +200,7 @@ const plan: Plan[] = [
     topic: 'Contracts',
     minutes: 10,
     tone: 'stack',
+    scene: [[0.4, 1.2, 0, 1, 1.4, 0.9], [1.4, 1.35, 0.7, 1.2, 0.2, 0.12, 'macro'], [1.4, 1.8, 0.4, 1.2, 0.2, 0.12, 'micro'], [1.4, 2.25, 0.1, 1.2, 0.2, 0.12, 'webapi'], [2.6, 1.2, 0, 1, 1.4, 0.9]],
     az: {
       title: 'App-lar arası danışıq',
       summary: 'Props, brauzer event-ləri və paylaşılan store: hər biri app-ları necə danışdırır və onların release-lərini bir-birinə nə qədər bağlayır.',
@@ -204,6 +215,7 @@ const plan: Plan[] = [
     topic: 'Styles',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.6, 1.2, 0, 1.2, 1.4, 0.6, 'neutral'], [2.2, 1.2, 0, 1.2, 1.4, 0.6, 'macro'], [0.8, 1.4, 0.6, 0.35, 0.35, 0.35], [1.2, 1.3, 0.6, 1.6, 1.2, 0.12]],
     az: {
       title: 'Sızan CSS',
       summary: 'Hər app-in CSS-i eyni səhifəyə düşür, ona görə bir komandanın button qaydası digərininkini dəyişir. Prefix-lər, CSS modules və Shadow DOM onları ayrı saxlayır.',
@@ -218,6 +230,7 @@ const plan: Plan[] = [
     topic: 'Deploys',
     minutes: 11,
     tone: 'macro',
+    scene: [[0.5, 1.3, 0, 0.9, 0.9, 0.8], [1.4, 1.65, 0.2, 0.8, 0.2, 0.1, 'neutral'], [2.2, 0.8, 0, 0.7, 0.7, 0.5, 'stack', 'ghost'], [2.2, 1.8, 0, 0.7, 0.7, 0.5, 'stack', 'ghost'], [3.1, 0.8, 0, 0.7, 0.7, 0.5, 'stack'], [3.1, 1.8, 0, 0.7, 0.7, 0.5, 'stack']],
     az: {
       title: 'Deploy-lar və caching',
       summary: 'Cache-dəki remoteEntry.js yeni deploy-un sildiyi chunk-lara işarə edir. Entry üçün qısa caching, qalanı üçün hash-li adlar bunu düzəldir.',
@@ -232,6 +245,7 @@ const plan: Plan[] = [
     topic: 'Performance',
     minutes: 10,
     tone: 'micro',
+    scene: [[2, 0.3, 0, 0.5, 0.5, 0.5, 'stack'], [0.3, 0.8, 0, 1.2, 0.4, 0.3], [2.9, 0.9, 0, 0.5, 0.5, 0.5, 'stack'], [1.5, 1.4, 0, 1, 0.4, 0.3], [2.5, 2, 0, 1, 0.4, 0.3]],
     az: {
       title: 'Bunun qiyməti',
       summary: 'Remote-lar arasında təkrarlanan library-lər və host, entry və chunk sorğularından ibarət şəlalə: byte-ları və gediş-gəlişləri say.',
@@ -246,6 +260,7 @@ const plan: Plan[] = [
     topic: 'Design',
     minutes: 9,
     tone: 'neutral',
+    scene: [[0.6, 0.6, 0, 2.8, 2.8, 0.12], [1.1, 1.1, 0.12, 1.8, 1.8, 0.8, 'micro'], [1.1, 1.1, 1.3, 0.85, 1.8, 0.5, null, 'ghost'], [2.05, 1.1, 1.3, 0.85, 1.8, 0.5, null, 'ghost']],
     az: {
       title: 'Nə vaxt bölməmək lazımdır',
       summary: 'Micro-frontend-lər kod problemini yox, komanda problemini həll edir. Səhifə bir komandaya məxsus olanda monorepo və ya adi package-lər daha ucuz başa gəlir.',

@@ -51,6 +51,7 @@ const plan: Plan[] = [
     topic: 'Reactivity',
     minutes: 10,
     tone: 'stack',
+    scene: [[1.2, 1.2, 0, 1.2, 1.2, 0.8], [2.5, 1.1, 0, 0.1, 1.4, 1, 'macro'], [1.1, 2.5, 0, 1.5, 0.1, 1, 'macro'], [3.1, 1.6, 0, 0.5, 0.5, 0.4, 'micro'], [1.6, 3, 0, 0.5, 0.5, 0.4, 'micro']],
     az: {
       title: 'Reactive proxy-lər',
       summary: 'reactive() hər key-i kimin oxuduğunu qeyd edən və dəyişəndə onları yenidən işlədən Proxy qaytarır. Destructure et, əlaqə itir.',
@@ -65,6 +66,7 @@ const plan: Plan[] = [
     topic: 'Reactivity',
     minutes: 9,
     tone: 'macro',
+    scene: [[0.5, 1.4, 0, 1.2, 1.2, 0.12], [0.5, 1.4, 0.12, 1.2, 0.1, 0.6], [0.5, 1.5, 0.12, 0.1, 1.1, 0.6], [0.9, 1.8, 0.12, 0.5, 0.5, 0.5, 'stack'], [2.4, 1.6, 0, 1, 1, 0.7, 'stack']],
     az: {
       title: 'ref və reactive',
       summary: 'ref .value-su olan qutudur; reactive isə object-in özüdür. Reactive object-i əvəz et, hamı köhnəsini saxlamağa davam edir.',
@@ -79,6 +81,7 @@ const plan: Plan[] = [
     topic: 'Computed',
     minutes: 9,
     tone: 'micro',
+    scene: [[0.4, 1, 0, 0.7, 0.7, 0.5, 'macro'], [0.4, 2.1, 0, 0.7, 0.7, 0.5, 'macro'], [1.1, 1.45, 0.2, 1.1, 0.2, 0.1, 'neutral'], [1.1, 2.2, 0.2, 1.1, 0.2, 0.1, 'neutral'], [2.2, 1.4, 0, 1.2, 1.2, 0.8], [2.3, 1.5, 0.8, 1, 1, 0.15, 'stack']],
     az: {
       title: 'Computed cache-i',
       summary: 'Computed yalnız oxunanda işləyir, yenidən isə yalnız asılılığı dəyişəndən sonra. İçindəki side effect-lər bir dəfə və ya heç vaxt işləyir.',
@@ -93,6 +96,7 @@ const plan: Plan[] = [
     topic: 'Watchers',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.5, 1.4, 0, 1, 1, 0.9, 'neutral'], [2.2, 1.2, 0, 1.4, 1.4, 0.15, 'neutral'], [2.5, 1.5, 0.15, 0.8, 0.8, 0.5, 'macro'], [2.5, 1.5, 1, 0.8, 0.8, 0.5]],
     az: {
       title: 'Watcher-lər',
       summary: 'watch mənbə dəyişəndə işləyir, watchEffect isə oxuduğu hər şeyi izləyir. Təmizləməsən, yavaş request yenisindən sonra gələ bilər.',
@@ -107,6 +111,7 @@ const plan: Plan[] = [
     topic: 'Scheduler',
     minutes: 9,
     tone: 'neutral',
+    scene: [[0.6, 1.4, 0, 0.9, 0.9, 0.1, 'macro'], [0.6, 1.4, 0.2, 0.9, 0.9, 0.1, 'macro'], [0.6, 1.4, 0.4, 0.9, 0.9, 0.1, 'macro'], [0.6, 1.4, 0.6, 0.9, 0.9, 0.1, 'macro'], [1.5, 1.75, 0, 1, 0.2, 0.1], [2.5, 1.4, 0, 1, 1, 0.9]],
     az: {
       title: 'Scheduler və nextTick',
       summary: 'Ardıcıl on dəyişiklik sonradan bir render edir. nextTick-i await edənə qədər DOM köhnə dəyəri göstərir.',
@@ -122,6 +127,7 @@ const plan: Plan[] = [
     topic: 'Compiler',
     minutes: 10,
     tone: 'stack',
+    scene: [[0.3, 1.5, 0, 1, 1, 0.15, 'neutral'], [1.5, 1.3, 0, 1, 1.4, 0.9], [2.8, 1.5, 0, 0.9, 1, 0.5, 'macro'], [2.8, 1.5, 0.8, 0.9, 1, 0.15, 'micro']],
     az: {
       title: 'Template nəyə compile olunur',
       summary: 'Vue-nun compiler-i template-i render funksiyasına çevirir, heç vaxt dəyişməyəni qaldırır, dəyişə biləni işarələyir. Diff qalanını buraxır.',
@@ -136,6 +142,7 @@ const plan: Plan[] = [
     topic: 'Props',
     minutes: 10,
     tone: 'macro',
+    scene: [[1, 0.5, 0, 2, 0.9, 0.7], [1.4, 1.4, 0.1, 0.25, 1, 0.15], [2.35, 1.4, 0.1, 0.25, 1, 0.15, 'stack'], [1, 2.4, 0, 2, 0.9, 0.5, 'neutral']],
     az: {
       title: 'Props, emits və v-model',
       summary: 'Props aşağı axır və yalnız oxunandır; dəyişikliklər event kimi yuxarı gedir. v-model sadəcə bir prop və bir event-dir, defineModel ikisini də yazır.',
@@ -150,6 +157,7 @@ const plan: Plan[] = [
     topic: 'Lists',
     minutes: 9,
     tone: 'webapi',
+    scene: [[0.8, 0.7, 0, 2.2, 0.5, 0.15, 'neutral'], [2.4, 0.75, 0.15, 0.4, 0.4, 0.35, 'micro'], [0.8, 1.4, 0, 2.2, 0.5, 0.15, 'neutral', 'ghost'], [0.8, 2.1, 0, 2.2, 0.5, 0.15, 'neutral'], [2.4, 2.15, 0.15, 0.4, 0.4, 0.35], [0.8, 2.8, 0, 2.2, 0.5, 0.15, 'neutral']],
     az: {
       title: 'Key-lər və siyahılar',
       summary: 'v-for element-ləri key-ə görə təkrar istifadə edir. Index key olanda bir sətri silmək növbəti sətrin state-ini onun yerinə köçürür.',
@@ -164,6 +172,7 @@ const plan: Plan[] = [
     topic: 'Composition',
     minutes: 10,
     tone: 'micro',
+    scene: [[0.6, 0.6, 0, 2.8, 2.8, 0.15], [1.4, 1.4, 0.15, 1.2, 1.2, 0.6, 'macro'], [1.75, 1.75, 1.05, 0.5, 0.5, 0.35, 'stack'], [0.8, 0.8, 0.15, 0.4, 0.4, 1, 'neutral', 'ghost']],
     az: {
       title: 'Slot-lar və provide/inject',
       summary: 'Scoped slot child-a data-nı parent-in template-inə qaytarmağa imkan verir. Adi dəyəri provide et, heç vaxt yenilənmir; ref provide et, yenilənir.',
@@ -178,6 +187,7 @@ const plan: Plan[] = [
     topic: 'Lifecycle',
     minutes: 9,
     tone: 'neutral',
+    scene: [[0.6, 1.4, 0, 1, 1, 0.8, null, 'ghost'], [1.6, 1.75, 0.3, 0.7, 0.2, 0.12, 'webapi'], [2.3, 1.7, 0.2, 0.2, 0.4, 0.4, 'webapi'], [2.5, 1.3, 0, 1.1, 1.2, 1]],
     az: {
       title: 'Lifecycle və təmizlik',
       summary: 'onMounted-də əlavə olunan listener onUnmounted onu silməsə, komponentdən çox yaşayır. KeepAlive unmount etmək əvəzinə deaktiv edir.',
@@ -193,6 +203,7 @@ const plan: Plan[] = [
     topic: 'Composables',
     minutes: 9,
     tone: 'stack',
+    scene: [[0.5, 1.3, 0, 1, 1, 0.8], [2.3, 0.7, 0, 0.8, 0.8, 0.5, 'macro'], [2.5, 0.9, 0.5, 0.4, 0.4, 0.3, 'micro'], [2.3, 2.2, 0, 0.8, 0.8, 0.5, 'macro'], [2.5, 2.4, 0.5, 0.4, 0.4, 0.3, 'micro']],
     az: {
       title: 'Composable-lar',
       summary: 'Composable hər çağırışda state yaradan funksiyadır. ref-i funksiyadan kənara qoy, hər komponent eyni birini paylaşır.',
@@ -207,6 +218,7 @@ const plan: Plan[] = [
     topic: 'State',
     minutes: 10,
     tone: 'macro',
+    scene: [[0.2, 1.7, 0, 0.7, 0.6, 0.5, 'neutral'], [0.9, 1.9, 0.2, 0.6, 0.2, 0.1, 'neutral'], [1.5, 1.5, 0, 1, 1, 1], [2.5, 1.9, 0.2, 0.6, 0.2, 0.1, 'neutral'], [3.1, 1.7, 0, 0.7, 0.6, 0.5, 'neutral'], [3.25, 1.75, 0.5, 0.4, 0.4, 0.4, 'stack', 'ghost']],
     az: {
       title: 'Pinia store-ları',
       summary: 'Store bir paylaşılan reactive object-dir. Onu destructure et, dəyərləri kopyalayırsan; storeToRefs onları canlı saxlayır.',
@@ -221,6 +233,7 @@ const plan: Plan[] = [
     topic: 'Async',
     minutes: 10,
     tone: 'micro',
+    scene: [[3.2, 0.4, 0, 0.6, 0.6, 0.6], [1, 1.2, 0, 2, 2, 0.12, 'neutral'], [1.4, 1.6, 0.12, 1.2, 1.2, 0.8, null, 'ghost'], [1.1, 2.9, 0.12, 0.25, 0.25, 0.25, 'stack']],
     az: {
       title: 'Async komponentlər və Suspense',
       summary: 'defineAsyncComponent komponenti ilk render olunanda yükləyir. Suspense async setup-ı gözləyir, oradakı error-a isə ayrıca handler lazımdır.',
@@ -235,6 +248,7 @@ const plan: Plan[] = [
     topic: 'SSR',
     minutes: 11,
     tone: 'webapi',
+    scene: [[0.4, 1, 0, 1.1, 1.1, 0.7, 'neutral'], [0.6, 1.2, 0.7, 0.7, 0.7, 0.12, 'stack'], [1.5, 1.4, 0.2, 0.9, 0.2, 0.1, 'neutral'], [2.4, 1.2, 0, 1.1, 1.1, 0.7, 'macro'], [2.6, 1.4, 0.7, 0.7, 0.7, 0.12]],
     az: {
       title: 'SSR və hydration',
       summary: 'Server HTML render edir, brauzer onu hydrate edib müqayisə edir. Tarix və ya təsadüfi dəyər fərqlənir, module state-i isə request-lər arasında sızır.',
@@ -249,6 +263,7 @@ const plan: Plan[] = [
     topic: 'Performance',
     minutes: 10,
     tone: 'neutral',
+    scene: [[0.6, 0.8, 0, 2.8, 2, 0.4], [0.8, 1, 0.4, 0.5, 0.5, 0.4, 'macro'], [1.6, 1, 0.4, 0.5, 0.5, 0.4, 'macro'], [2.4, 1, 0.4, 0.5, 0.5, 0.4, 'macro'], [1.2, 1.9, 0.4, 0.5, 0.5, 0.4], [2, 1.9, 0.4, 0.5, 0.5, 0.4]],
     az: {
       title: 'Performans',
       summary: 'Böyük object-i dərindən reactive etmək hər iç dəyəri bükür. shallowRef, markRaw və v-memo lazım olmayan işi buraxır.',

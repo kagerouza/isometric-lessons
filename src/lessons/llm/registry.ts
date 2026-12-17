@@ -42,6 +42,7 @@ const plan: Plan[] = [
     topic: 'Tokens',
     minutes: 9,
     tone: 'stack',
+    scene: [[0.4, 1, 0, 1.55, 0.6, 0.3], [2.05, 1, 0, 1.55, 0.6, 0.3], [0.4, 2, 0, 0.56, 0.6, 0.3, 'webapi'], [1.06, 2, 0, 0.56, 0.6, 0.3, 'webapi'], [1.72, 2, 0, 0.56, 0.6, 0.3, 'webapi'], [2.38, 2, 0, 0.56, 0.6, 0.3, 'webapi'], [3.04, 2, 0, 0.56, 0.6, 0.3, 'webapi']],
     az: { title: 'Söz yox, token', summary: 'Model sözlərin hissələrini oxuyur. Eyni cümlə azərbaycanca daha çox hissəyə bölünür, ona görə daha baha başa gəlir və window-u tez doldurur.', topic: 'Token-lər' },
   },
   {
@@ -52,6 +53,7 @@ const plan: Plan[] = [
     topic: 'Context',
     minutes: 10,
     tone: 'macro',
+    scene: [[0.3, 1.4, 0, 0.15, 1.2, 0.8, null, 'ghost'], [0.8, 1.3, 0, 2.5, 1.4, 0.1, 'neutral'], [1, 1.4, 0.1, 0.15, 1.2, 0.8], [1.45, 1.4, 0.1, 0.15, 1.2, 0.8], [1.9, 1.4, 0.1, 0.15, 1.2, 0.8], [2.35, 1.4, 0.1, 0.15, 1.2, 0.8], [2.8, 1.4, 0.1, 0.15, 1.2, 0.8, 'stack']],
     az: { title: 'Context window', summary: 'Model çağırışlar arasında heç nə yadda saxlamır. Bütün söhbəti yenidən göndərirsən, sığmayanda isə nəsə atılır.', topic: 'Context' },
   },
   {
@@ -62,6 +64,7 @@ const plan: Plan[] = [
     topic: 'Sampling',
     minutes: 9,
     tone: 'micro',
+    scene: [[0.6, 1.7, 0, 0.6, 0.6, 1.2], [1.3, 1.7, 0, 0.6, 0.6, 0.8], [2, 1.7, 0, 0.6, 0.6, 0.5], [2.7, 1.7, 0, 0.6, 0.6, 0.3], [1.4, 1.8, 1.2, 0.4, 0.4, 0.4, 'stack']],
     az: { title: 'Sampling və temperature', summary: 'Hər növbəti token seçimlər siyahısından çəkilir. Eyni prompt fərqli cavab verə bilər, temperature isə ehtimalları dəyişir.', topic: 'Sampling' },
   },
   {
@@ -72,6 +75,7 @@ const plan: Plan[] = [
     topic: 'Grounding',
     minutes: 10,
     tone: 'webapi',
+    scene: [[1, 1, 0, 2, 2, 0.25, 'stack'], [1.5, 1.5, 0.25, 1, 1, 0.9], [3, 0.4, 0.6, 0.7, 0.7, 0.6, null, 'ghost']],
     az: { title: 'İnamlı və səhv', summary: 'Heç vaxt görmədiyi şey haqqında soruşulan model yenə rahat cavab verir. Ona mənbəni və "bilmirəm" demək yolunu ver.', topic: 'Grounding' },
   },
   {
@@ -82,6 +86,7 @@ const plan: Plan[] = [
     topic: 'Prompts',
     minutes: 10,
     tone: 'stack',
+    scene: [[1.2, 1.2, 0, 1.6, 1.6, 0.3], [1.2, 1.2, 0.3, 1.6, 1.6, 0.06, 'macro'], [1.2, 1.2, 0.36, 1.6, 1.6, 0.3, 'neutral'], [1.2, 1.2, 0.66, 1.6, 1.6, 0.06, 'macro'], [1.2, 1.2, 0.72, 1.6, 1.6, 0.3]],
     az: { title: 'Prompt koddur', summary: 'Qeyri-müəyyən prompt qeyri-müəyyən cavab alır. Təlimatlar, nümunələr və data ətrafında aydın ayırıcılar output-u proqnozlaşdırılan edir.', topic: 'Prompt-lar' },
   },
   // Building on the API
@@ -93,6 +98,7 @@ const plan: Plan[] = [
     topic: 'Structured output',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.8, 0.8, 0, 2.4, 2.4, 0.15, 'neutral'], [1, 1, 0.15, 0.9, 0.9, 0.5, 'micro'], [2.1, 1, 0.15, 0.9, 0.9, 0.5, 'micro'], [1, 2.1, 0.15, 0.9, 0.9, 0.5], [2.1, 2.1, 0.15, 0.9, 0.9, 0.5, 'micro', 'ghost']],
     az: { title: 'Yoxla, etibar etmə', summary: 'JSON istənəndə model bəzən mətn, çatışmayan sahə və ya string kimi rəqəm qaytarır. İstifadə etməzdən əvvəl parse et və yoxla.', topic: 'Structured output' },
   },
   {
@@ -103,6 +109,7 @@ const plan: Plan[] = [
     topic: 'Tools',
     minutes: 11,
     tone: 'stack',
+    scene: [[0.6, 0.6, 0, 1, 1, 0.8], [1.6, 0.9, 0, 1.1, 0.3, 0.12, 'neutral'], [0.9, 1.6, 0, 0.3, 1.1, 0.12, 'neutral'], [2.7, 0.9, 0, 0.3, 1.5, 0.12, 'neutral'], [0.9, 2.7, 0, 1.5, 0.3, 0.12, 'neutral'], [2.4, 2.4, 0, 1, 1, 0.8, 'macro']],
     az: { title: 'Tool çağırma dövrü', summary: 'Model tool-larını işlətmir. O istəyir; kodun onları işlədir və nəticəni geri göndərir, dövr-dövr, model dayanana qədər.', topic: 'Tool-lar' },
   },
   {
@@ -113,6 +120,7 @@ const plan: Plan[] = [
     topic: 'Streaming',
     minutes: 9,
     tone: 'macro',
+    scene: [[0.4, 1.2, 0, 1, 1, 1, 'neutral'], [1.6, 1.45, 0, 0.5, 0.5, 0.4], [2.3, 1.45, 0, 0.5, 0.5, 0.4], [3, 1.45, 0, 0.5, 0.5, 0.4, null, 'ghost']],
     az: { title: 'Streaming', summary: 'Token-lər hissə-hissə gəlir. Mətni gəldikcə göstər, amma JSON-u tamamlanmamış parse etmə.', topic: 'Streaming' },
   },
   {
@@ -123,6 +131,7 @@ const plan: Plan[] = [
     topic: 'Embeddings',
     minutes: 10,
     tone: 'micro',
+    scene: [[0.6, 1.2, 0, 0.4, 0.4, 0.9], [1.1, 1.2, 0, 0.4, 0.4, 0.4], [1.6, 1.2, 0, 0.4, 0.4, 1.2], [2.1, 1.2, 0, 0.4, 0.4, 0.6], [1.4, 2.1, 0, 0.4, 0.4, 0.8, 'macro'], [1.9, 2.1, 0, 0.4, 0.4, 0.4, 'macro'], [2.4, 2.1, 0, 0.4, 0.4, 1.1, 'macro'], [2.9, 2.1, 0, 0.4, 0.4, 0.6, 'macro']],
     az: { title: 'Embedding-lər və oxşarlıq', summary: 'Mətn rəqəmlər siyahısına çevrilir, yaxın mənalar eyni tərəfə baxır. Axtarış onların arasındakı bucağa görə sıralayır.', topic: 'Embedding-lər' },
   },
   {
@@ -133,6 +142,7 @@ const plan: Plan[] = [
     topic: 'RAG',
     minutes: 11,
     tone: 'macro',
+    scene: [[0.6, 1.4, 0, 0.7, 1.2, 0.8], [1.35, 1.4, 0, 0.7, 1.2, 0.8], [2.1, 1.4, 0, 0.7, 1.2, 0.8], [1.1, 1.7, 0.8, 0.5, 0.5, 0.3, 'webapi'], [2.95, 1.4, 0.6, 0.7, 1.2, 0.8, 'stack']],
     az: { title: 'RAG və chunking', summary: 'Retrieval sənədləri yox, chunk-ları tapır. Səhv yerdən kəs, cavab heç vaxt tapılmayan chunk-a düşür.', topic: 'RAG' },
   },
   {
@@ -143,6 +153,7 @@ const plan: Plan[] = [
     topic: 'Cost',
     minutes: 10,
     tone: 'webapi',
+    scene: [[1, 1, 0, 2, 2, 0.3, 'micro'], [1, 1, 0.35, 2, 2, 0.3, 'micro'], [1.3, 1.3, 0.7, 1.4, 1.4, 0.3], [1.1, 1.1, 1.05, 0.3, 0.3, 0.3, 'stack']],
     az: { title: 'Qiymət və prompt caching', summary: 'Göndərdiyin hər token üçün hər dəfə ödəyirsən. Cache-lənmiş prefix ucuzdur, ta ki yuxarıda dəyişən bir bayt onu sındırana qədər.', topic: 'Qiymət' },
   },
   // Shipping it safely
@@ -154,6 +165,7 @@ const plan: Plan[] = [
     topic: 'Injection',
     minutes: 11,
     tone: 'webapi',
+    scene: [[0.6, 1.6, 0, 1.3, 1.3, 0.2, 'neutral'], [0.9, 1.9, 0.2, 0.5, 0.5, 0.4], [1.9, 2.1, 0.1, 0.7, 0.3, 0.12, 'neutral'], [2.6, 1.6, 0, 1.1, 1.1, 1, 'macro']],
     az: { title: 'Prompt injection', summary: 'Modelin oxuduğu veb səhifə və ya email təlimatlar saxlaya bilər. Model üçün onlar səninkilər kimi görünür.', topic: 'Injection' },
   },
   {
@@ -164,6 +176,7 @@ const plan: Plan[] = [
     topic: 'Agents',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.6, 1.2, 0, 1, 1, 0.9, 'macro'], [1.6, 1.55, 0.4, 0.4, 0.3, 0.12, 'neutral'], [2, 1.4, 0, 0.5, 0.6, 1.3], [2.6, 1.3, 0, 1.2, 1.2, 0.6, 'neutral', 'ghost']],
     az: { title: 'Həddən artıq gücü olan agent-lər', summary: 'Agent-ə delete tool-u ver, bir çaşqın addım silir. Tool-ların imkanını məhdudlaşdır və geri qaytarıla bilməyəni təsdiqlət.', topic: 'Agent-lər' },
   },
   {
@@ -174,6 +187,7 @@ const plan: Plan[] = [
     topic: 'Evals',
     minutes: 10,
     tone: 'micro',
+    scene: [[0.5, 1.1, 0, 0.6, 0.6, 0.35], [1.3, 1.1, 0, 0.6, 0.6, 0.35], [2.1, 1.1, 0, 0.6, 0.6, 0.35], [2.9, 1.1, 0, 0.6, 0.6, 0.35], [0.5, 2.1, 0, 0.6, 0.6, 0.35], [1.3, 2.1, 0, 0.6, 0.6, 0.35], [2.1, 2.1, 0, 0.6, 0.6, 0.6, 'webapi'], [2.9, 2.1, 0, 0.6, 0.6, 0.35]],
     az: { title: 'Eval-lar', summary: 'Bir halı düzəldən prompt dəyişikliyi digər üçünü sındıra bilər. Kiçik qiymətləndirilən test dəsti bunu istifadəçilərdən əvvəl deyir.', topic: 'Eval-lar' },
   },
   {
@@ -184,6 +198,7 @@ const plan: Plan[] = [
     topic: 'Failures',
     minutes: 10,
     tone: 'stack',
+    scene: [[0.4, 1.6, 0, 0.6, 0.6, 0.5, 'webapi', 'ghost'], [1.2, 1.6, 0, 0.6, 0.6, 0.5, 'webapi', 'ghost'], [2, 1.6, 0, 0.6, 0.6, 0.5], [2.9, 1.3, 0, 0.9, 1.2, 1.1, 'neutral']],
     az: { title: 'Çağırış fail olanda', summary: 'Rate limit-lər, timeout-lar və max_tokens-də kəsilən cavablar. Təkrarlamaq təhlükəsiz olanı təkrarla və modelin niyə dayandığını yoxla.', topic: 'Fail-lər' },
   },
 ]

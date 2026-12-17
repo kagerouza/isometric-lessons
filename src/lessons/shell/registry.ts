@@ -52,6 +52,7 @@ const plan: Plan[] = [
     topic: 'Expansion',
     minutes: 10,
     tone: 'stack',
+    scene: [[0.5, 0.9, 0, 0.12, 0.6, 0.6, 'macro'], [0.62, 0.9, 0, 2.2, 0.6, 0.35], [2.82, 0.9, 0, 0.12, 0.6, 0.6, 'macro'], [0.6, 2.1, 0, 0.6, 0.6, 0.35, 'webapi'], [1.4, 2.1, 0, 0.6, 0.6, 0.35, 'webapi'], [2.2, 2.1, 0, 0.6, 0.6, 0.35, 'webapi']],
     az: {
       title: 'Quoting və expansion',
       summary: 'Bash dırnaqsız dəyişənləri sözlərə bölür və glob-ları əmr işləməzdən əvvəl açır. Boş dəyişən rm -rf $DIR/-i rm -rf /-ə çevirə bilər.',
@@ -66,6 +67,7 @@ const plan: Plan[] = [
     topic: 'Environment',
     minutes: 9,
     tone: 'macro',
+    scene: [[0.4, 0.8, 0, 1.2, 1.2, 1], [0.75, 1.15, 1, 0.5, 0.5, 0.35, 'stack'], [1.6, 1.3, 0, 1.35, 0.2, 0.1, 'neutral'], [2.75, 1.5, 0, 0.2, 0.5, 0.1, 'neutral'], [2.4, 2, 0, 1, 1, 0.6], [2.65, 2.25, 0.6, 0.5, 0.5, 0.35, 'stack']],
     az: {
       title: 'Dəyişənlər və environment',
       summary: 'Child process-ə yalnız export olunmuş dəyişənlər çatır, o da surətini alır. Script-in içindəki cd və ya export heç vaxt sənin shell-inə qayıtmır.',
@@ -80,6 +82,7 @@ const plan: Plan[] = [
     topic: 'PATH',
     minutes: 9,
     tone: 'micro',
+    scene: [[0.3, 1.2, 0, 3, 0.2, 0.1], [0.4, 1.6, 0, 0.8, 0.8, 0.15, 'neutral'], [1.4, 1.6, 0, 0.8, 0.8, 0.15, 'neutral'], [2.4, 1.6, 0, 0.8, 0.8, 0.15, 'neutral'], [1.55, 1.75, 0.15, 0.5, 0.5, 0.6, 'webapi'], [2.55, 1.75, 0.15, 0.5, 0.5, 0.6, null, 'ghost']],
     az: {
       title: 'PATH və hansı əmr işləyir',
       summary: 'Alias-lar, funksiyalar və builtin-lər PATH-dən əvvəl gəlir, PATH isə soldan sağa axtarılır. PATH-də daha əvvəl duran təsadüfi node qalib gəlir.',
@@ -94,6 +97,7 @@ const plan: Plan[] = [
     topic: 'Streams',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.5, 1.4, 0, 1, 1, 1, 'neutral'], [1.5, 1.5, 0.6, 1.3, 0.2, 0.15, 'macro'], [1.5, 2.1, 0.15, 1.3, 0.2, 0.15], [2.8, 1.2, 0, 0.9, 0.6, 0.9, 'neutral'], [2.8, 1.9, 0, 0.9, 0.6, 0.5, 'neutral']],
     az: {
       title: 'Stream-lər və yönləndirmə',
       summary: 'stdout və stderr iki ayrı boru-dur. Yönləndirmələr soldan sağa tətbiq olunur, ona görə 2>&1 > file və > file 2>&1 fərqli işlər görür.',
@@ -108,6 +112,7 @@ const plan: Plan[] = [
     topic: 'Exit codes',
     minutes: 10,
     tone: 'neutral',
+    scene: [[0.5, 1, 0, 1, 1.5, 0.8], [1.5, 1.1, 0, 1.2, 0.2, 0.1], [1.5, 2.2, 0, 1.2, 0.2, 0.1], [2.7, 0.8, 0, 0.8, 0.8, 0.6, 'micro'], [2.7, 2, 0, 0.8, 0.8, 0.6, null, 'ghost']],
     az: {
       title: 'Exit code-lar',
       summary: 'Hər əmr bir rəqəm qaytarır, && və || ona görə budaqlanır. set -e düşündüyündən çox halı buraxır, pipe isə yalnız sonuncu əmrinin nəticəsini bildirir.',
@@ -123,6 +128,7 @@ const plan: Plan[] = [
     topic: 'Processes',
     minutes: 10,
     tone: 'stack',
+    scene: [[1.5, 0.6, 0, 1, 1, 0.9], [1.9, 1.6, 0, 0.2, 0.5, 0.1, 'neutral'], [0.8, 2.1, 0, 2.4, 0.2, 0.1, 'neutral'], [0.6, 2.3, 0, 0.8, 0.8, 0.5, 'macro'], [1.6, 2.3, 0, 0.8, 0.8, 0.6, 'macro'], [2.6, 2.3, 0, 0.8, 0.8, 0.6, 'macro']],
     az: {
       title: 'Process-lər və child-lar',
       summary: 'Pipeline-dakı hər əmr ayrıca process-dir və eyni vaxtda işləyir. Subshell-lər, & və wait kimin kimi gözlədiyini həll edir.',
@@ -137,6 +143,7 @@ const plan: Plan[] = [
     topic: 'Signals',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.8, 1.75, 0.3, 0.6, 0.5, 0.4], [1.9, 1.3, 0, 0.15, 1.4, 0.8, 'micro'], [2.2, 1.4, 0, 1.2, 1.2, 1, 'neutral']],
     az: {
       title: 'Signal-lar və təmizlik',
       summary: 'kill SIGTERM göndərir, trap onu tutub təmizlik edə bilər. kill -9 tutula bilməz, ona görə təmizlik heç vaxt işləmir. Exit code 128 + signal olur.',
@@ -151,6 +158,7 @@ const plan: Plan[] = [
     topic: 'Ports',
     minutes: 10,
     tone: 'macro',
+    scene: [[0.6, 0.8, 0, 0.9, 0.9, 0.9, null, 'ghost'], [1, 1.7, 0.1, 0.2, 0.4, 0.1, null, 'ghost'], [1.8, 1.8, 0, 0.8, 0.8, 0.7], [2.6, 2.05, 0.2, 0.4, 0.3, 0.12, 'neutral'], [3, 1.8, 0, 0.8, 0.8, 0.5, 'stack']],
     az: {
       title: 'Orphan-lar və port-lar',
       summary: 'Parent-i öldürmək child-larını öldürmür. Orphan port-u saxlayır, növbəti başlatma isə address already in use ilə fail olur.',
@@ -165,6 +173,7 @@ const plan: Plan[] = [
     topic: 'xargs',
     minutes: 9,
     tone: 'micro',
+    scene: [[0.5, 1, 0, 1, 0.5, 0.2], [0.5, 1.7, 0, 1, 0.5, 0.2], [0.5, 2.4, 0, 0.45, 0.5, 0.2, 'webapi'], [1.05, 2.4, 0, 0.45, 0.5, 0.2, 'webapi'], [2.3, 1.4, 0, 1.2, 1.2, 0.8, 'neutral']],
     az: {
       title: 'xargs və çoxlu fayl',
       summary: 'xargs input-u boşluqlara görə bölür, ona görə boşluqlu fayl adı iki olur. -print0 və -0 bunu düzəldir, -P isə işləri paralel işlədir.',
@@ -179,6 +188,7 @@ const plan: Plan[] = [
     topic: 'Environment',
     minutes: 9,
     tone: 'neutral',
+    scene: [[0.8, 0.8, 0, 2.4, 2.4, 0.12], [0.9, 0.9, 0.12, 0.5, 0.5, 0.5, null, 'ghost'], [2.6, 0.9, 0.12, 0.5, 0.5, 0.5, null, 'ghost'], [0.9, 2.6, 0.12, 0.5, 0.5, 0.5, null, 'ghost'], [1.6, 1.6, 0.12, 0.8, 0.8, 0.8, 'stack'], [2.5, 2.5, 0.12, 0.6, 0.6, 0.15, 'macro']],
     az: {
       title: 'Minimal environment',
       summary: 'cron, CI və systemd script-ini demək olar ki, environment-siz başladır: qısa PATH, profile yox, başqa HOME. Terminalında işləyən şey orada fail olur.',
@@ -194,6 +204,7 @@ const plan: Plan[] = [
     topic: 'Permissions',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.7, 1.5, 0, 0.8, 0.8, 1.2], [1.6, 1.5, 0, 0.8, 0.8, 0.8, 'macro'], [2.5, 1.5, 0, 0.8, 0.8, 0.4, 'neutral'], [2.5, 1.5, 0.4, 0.8, 0.8, 0.4, 'neutral', 'ghost']],
     az: {
       title: 'İcazələr',
       summary: 'Owner, group və others üçün oxuma, yazma və icra, yaradılanda umask ilə təyin olunur. +x olmayan script permission denied alır, 777 isə onu hamıya açır.',
@@ -208,6 +219,7 @@ const plan: Plan[] = [
     topic: 'Links',
     minutes: 10,
     tone: 'macro',
+    scene: [[2.5, 0.6, 0, 0.9, 0.9, 0.8, 'stack', 'ghost'], [0.8, 2.2, 0, 0.8, 0.8, 0.6], [1.6, 2.5, 0.25, 0.9, 0.2, 0.12, 'neutral'], [2.5, 2.2, 0, 0.9, 0.9, 0.8, 'stack']],
     az: {
       title: 'Symlink-lər və hard link-lər',
       summary: 'Symlink path saxlayır, hard link isə eyni fayla ikinci addır. Deploy-lar current symlink-ini bir atomic addımda dəyişir.',
@@ -222,6 +234,7 @@ const plan: Plan[] = [
     topic: 'Encodings',
     minutes: 9,
     tone: 'stack',
+    scene: [[0.6, 1, 0, 2.4, 0.45, 0.2], [3.05, 1.08, 0, 0.3, 0.3, 0.3, 'webapi'], [0.6, 1.6, 0, 2.4, 0.45, 0.2], [3.05, 1.68, 0, 0.3, 0.3, 0.3, 'webapi'], [0.6, 2.2, 0, 2.4, 0.45, 0.2], [3.05, 2.28, 0, 0.3, 0.3, 0.3, 'webapi']],
     az: {
       title: 'Sətir sonları və encoding-lər',
       summary: 'Windows sətir sonları ilə saxlanmış script Linux-da $\'\\r\': command not found ilə fail olur. #!-dən əvvəlki BOM da onu sındırır.',
@@ -236,6 +249,7 @@ const plan: Plan[] = [
     topic: 'Resources',
     minutes: 10,
     tone: 'micro',
+    scene: [[0.5, 1.4, 0, 1, 1, 1], [2.3, 1.2, 0, 1.4, 1.4, 0.12, 'neutral'], [1.5, 1.8, 0.3, 1, 0.2, 0.12], [2.5, 1.4, 0.12, 1, 1, 0.9, 'webapi', 'ghost']],
     az: {
       title: 'Disk yeri və file handle-lar',
       summary: 'Process-in hələ açıq saxladığı log-u silmək, o bağlayana qədər heç nə azad etmir. du və df razılaşmır, açıq fayl limiti isə növbəti divardır.',
@@ -250,6 +264,7 @@ const plan: Plan[] = [
     topic: 'Review',
     minutes: 10,
     tone: 'neutral',
+    scene: [[0.4, 1.4, 0, 0.9, 0.9, 0.7, 'webapi'], [1.3, 1.75, 0.25, 1.4, 0.2, 0.15], [2.7, 1.4, 0, 0.9, 0.9, 1], [2.9, 1.6, 1, 0.5, 0.5, 0.3, 'stack']],
     az: {
       title: 'Yapışdırılmış əmrin review-u',
       summary: 'curl | sh, lazım olmayan sudo, input üzərində eval və ~/.bashrc-yə əlavə olunan sətir: hər biri nə edir və qərarı verən sübut.',

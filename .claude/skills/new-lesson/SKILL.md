@@ -138,6 +138,8 @@ CLAUDE.md (technical terms stay English).
 ## 6. Register it
 In `src/lessons/registry.ts`, add `Component: lazy(() => import('./<slug>'))` and the `az` title/summary/topic to the entry.
 
+Every entry also needs `scene`: the lesson card's picture, a few blocks `[x, y, z, w, d, h, tone?, 'ghost'?]` on a 4 × 4 floor that show the idea at a glance (a tower for a stack, a block and its ghost for a copy, a shelf of plates for a cache). Its format and rules are in `src/components/sceneSpec.ts`; it must differ from every other lesson's scene. Look at it on the course page: in development the console reports a scene that leaves the picture or repeats another.
+
 ## 7. Check
 `npx tsc -b`, `npm run lint`, then step through every step in the browser at 1440 and 375 px:
 no console errors, no horizontal scroll, labels fit and aren't hidden, final console = Node output.

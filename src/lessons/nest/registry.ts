@@ -51,6 +51,7 @@ const plan: Plan[] = [
     topic: 'DI',
     minutes: 10,
     tone: 'stack',
+    scene: [[0.5, 0.5, 0, 3, 3, 0.12, 'neutral'], [0.9, 1, 0.12, 0.7, 0.7, 0.6], [1.6, 1.25, 0.3, 0.8, 0.2, 0.12, 'neutral'], [2.4, 1, 0.12, 0.7, 0.7, 0.6], [2.65, 1.7, 0.3, 0.2, 0.7, 0.12, 'neutral'], [2.4, 2.4, 0.12, 0.7, 0.7, 0.8, 'macro']],
     az: {
       title: 'Module-lar və provider-lər',
       summary: 'Sən heç vaxt new çağırmırsan: Nest hər constructor-u oxuyur, qraf qurur və hər provider-i bir dəfə yaradır. Module-unun görmədiyi provider tətbiqi startup-da dayandırır.',
@@ -65,6 +66,7 @@ const plan: Plan[] = [
     topic: 'Metadata',
     minutes: 10,
     tone: 'macro',
+    scene: [[1, 1.2, 0, 1.8, 1.4, 0.8, 'neutral'], [1, 1.2, 0.95, 1.8, 1.4, 0.12], [2.8, 1.4, 0.2, 0.25, 0.4, 0.4, 'stack'], [2.8, 2, 0.2, 0.25, 0.4, 0.4, 'stack']],
     az: {
       title: 'Decorator-lar və metadata',
       summary: 'Decorator-lar yalnız metadata saxlayır; TypeScript constructor-un parametr tiplərini yanına yazır. Interface heç nə qoyub getmir, ona görə inject oluna bilmir.',
@@ -79,6 +81,7 @@ const plan: Plan[] = [
     topic: 'Scopes',
     minutes: 10,
     tone: 'micro',
+    scene: [[0.5, 1.4, 0, 1, 1, 1], [2.3, 0.8, 0, 0.6, 0.6, 0.5, 'webapi'], [2.3, 1.7, 0, 0.6, 0.6, 0.5, 'webapi', 'ghost'], [2.3, 2.6, 0, 0.6, 0.6, 0.5, 'webapi', 'ghost']],
     az: {
       title: 'Injection scope-lar',
       summary: 'Provider-lər default olaraq singleton-dur. Bir request-scoped provider ondan asılı olan hər şeyi də request-scoped edir, hər request-də yenidən qurulur.',
@@ -93,6 +96,7 @@ const plan: Plan[] = [
     topic: 'DI',
     minutes: 9,
     tone: 'webapi',
+    scene: [[0.6, 1.5, 0, 0.9, 0.9, 0.8], [2.5, 1.5, 0, 0.9, 0.9, 0.8, null, 'ghost'], [0.9, 1.8, 0.8, 2, 0.3, 0.15, 'neutral'], [1.75, 1.8, 0.95, 0.3, 0.3, 0.3, 'stack']],
     az: {
       title: 'Circular dependency-lər',
       summary: 'Bir-birinə ehtiyacı olan iki provider-in hər ikisi əvvəl qurula bilməz. forwardRef bir tərəfi təxirə salır, o vaxta qədər isə o undefined-dır.',
@@ -107,6 +111,7 @@ const plan: Plan[] = [
     topic: 'Config',
     minutes: 10,
     tone: 'neutral',
+    scene: [[0.4, 1.5, 0.2, 0.7, 0.8, 0.12, 'macro'], [0.4, 1.5, 0.45, 0.7, 0.8, 0.12, 'macro'], [0.4, 1.5, 0.7, 0.7, 0.8, 0.12, 'webapi', 'ghost'], [1.4, 1.2, 0, 1.4, 1.4, 0.8]],
     az: {
       title: 'Dinamik module-lar və config',
       summary: 'forRoot və forRootAsync option-lardan module qurur. Config-i factory-də yoxla, itkin dəyişən ilk request-i yox, startup-ı dayandırsın.',
@@ -122,6 +127,7 @@ const plan: Plan[] = [
     topic: 'Pipeline',
     minutes: 10,
     tone: 'stack',
+    scene: [[0.3, 1.7, 0.2, 0.35, 0.4, 0.35, 'webapi'], [0.8, 1.2, 0, 0.12, 1.4, 0.9], [1.4, 1.2, 0, 0.12, 1.4, 0.9], [2, 1.2, 0, 0.12, 1.4, 0.9], [2.6, 1.2, 0, 0.12, 1.4, 0.9], [3.1, 1.5, 0, 0.7, 0.8, 0.7, 'macro']],
     az: {
       title: 'Request lifecycle',
       summary: 'Middleware, guard-lar, interceptor-lar, pipe-lar, handler, yenə interceptor-lar, sonra filter-lər: request keçdikcə hər qat çap olunur.',
@@ -136,6 +142,7 @@ const plan: Plan[] = [
     topic: 'Validation',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.5, 1.3, 0, 0.6, 0.6, 0.5, 'micro'], [0.6, 2.1, 0, 0.5, 0.5, 0.4], [1.6, 1.1, 0, 0.15, 1.8, 0.9, 'neutral'], [2.4, 1.3, 0, 0.6, 0.6, 0.5, 'micro'], [2.5, 2.1, 0, 0.5, 0.5, 0.4, null, 'ghost']],
     az: {
       title: 'Pipe-lar və validation',
       summary: 'DTO class-ı yoxlama deyil. ValidationPipe və whitelist olmadan body-dəki əlavə isAdmin: true birbaşa save-ə gedir.',
@@ -150,6 +157,7 @@ const plan: Plan[] = [
     topic: 'Auth',
     minutes: 10,
     tone: 'macro',
+    scene: [[1.5, 1, 0, 0.3, 0.3, 1.1, 'neutral'], [1.55, 1.3, 0.6, 0.2, 1.3, 0.15], [1.5, 2.6, 0, 0.3, 0.3, 1.1, 'neutral'], [0.5, 1.7, 0, 0.6, 0.6, 0.5, 'webapi'], [2.6, 1.4, 0, 1, 1.2, 0.8, 'stack', 'ghost']],
     az: {
       title: 'Guard-lar və rollar',
       summary: 'Guard handler işləməzdən əvvəl true və ya false qaytarır: default olaraq 403, özün atsan 401. Qlobal guard-a @Public() çıxış yolu lazımdır.',
@@ -164,6 +172,7 @@ const plan: Plan[] = [
     topic: 'Interceptors',
     minutes: 10,
     tone: 'micro',
+    scene: [[1, 0.85, 0, 2, 0.15, 1.15], [1, 1, 0, 2, 2, 0.15], [1.4, 1.4, 0.15, 1.2, 1.2, 0.7, 'macro'], [1, 1, 1, 2, 2, 0.15]],
     az: {
       title: 'Interceptor-lar',
       summary: 'Interceptor handler-i bükür: ondan əvvəl kod, ondan sonra RxJS stream-i. Vaxtını ölç, nəticəni yenidən formalaşdır və ya timeout ilə kəs.',
@@ -178,6 +187,7 @@ const plan: Plan[] = [
     topic: 'Errors',
     minutes: 9,
     tone: 'neutral',
+    scene: [[1.5, 1.5, 0, 1, 1, 0.5, 'webapi'], [0.9, 0.9, 0.8, 2.2, 2.2, 0.15], [1.2, 1.2, 1.3, 0.5, 0.5, 0.4, 'webapi'], [2, 1.6, 1.3, 0.5, 0.5, 0.4, 'stack']],
     az: {
       title: 'Exception filter-lər',
       summary: 'HttpException öz status code-una çevrilir. Hər başqa error adi 500 olur, diqqətsiz filter isə stack trace-i client-ə göndərir.',
@@ -193,6 +203,7 @@ const plan: Plan[] = [
     topic: 'Context',
     minutes: 10,
     tone: 'stack',
+    scene: [[0.8, 0.8, 0, 2.4, 0.4, 0.2, 'neutral'], [0.8, 1.5, 0, 2.4, 0.4, 0.2, 'neutral'], [0.8, 2.2, 0, 2.4, 0.4, 0.2, 'neutral'], [0.9, 0.85, 0.2, 0.3, 0.3, 0.3], [0.9, 1.55, 0.2, 0.3, 0.3, 0.3], [0.9, 2.25, 0.2, 0.3, 0.3, 0.3], [0.95, 0.85, 0.5, 0.2, 1.7, 0.1]],
     az: {
       title: 'Request context',
       summary: 'Tətbiqin yarısını request-scoped etmədən hər log sətrinin oxuya biləcəyi request id: middleware-də bir dəfə qurulan AsyncLocalStorage.',
@@ -207,6 +218,7 @@ const plan: Plan[] = [
     topic: 'Transactions',
     minutes: 11,
     tone: 'webapi',
+    scene: [[1.9, 0.4, 0, 0.8, 0.8, 0.7], [0.4, 1.9, 0, 0.8, 0.8, 0.7], [1.6, 1.6, 0, 1.4, 1.4, 0.5, 'neutral'], [1.7, 1.7, 0.5, 0.55, 1.2, 0.15, 'micro'], [2.35, 1.7, 0.5, 0.55, 1.2, 0.15, null, 'ghost']],
     az: {
       title: 'Service-lər arası transaction-lar',
       summary: 'İki service hər biri öz connection-ını götürür, ona görə biri commit edir, digəri fail olur. Bir transaction ötür, ikisi birlikdə rollback olsun.',
@@ -221,6 +233,7 @@ const plan: Plan[] = [
     topic: 'Lifecycle',
     minutes: 10,
     tone: 'macro',
+    scene: [[0.4, 1.5, 0, 0.7, 1, 0.4, 'micro'], [1.1, 1.5, 0, 1.8, 1, 0.9], [2.9, 1.5, 0, 0.7, 1, 0.4, 'webapi', 'ghost']],
     az: {
       title: 'Startup və shutdown',
       summary: 'onModuleInit tətbiq dinləməzdən əvvəl işləyir, onApplicationShutdown isə yalnız shutdown hook-ları açsan işləyir. Əks halda pool heç vaxt bağlanmır.',
@@ -235,6 +248,7 @@ const plan: Plan[] = [
     topic: 'Testing',
     minutes: 10,
     tone: 'micro',
+    scene: [[0.5, 1.5, 0, 0.9, 0.9, 0.7], [1.4, 1.85, 0.2, 0.8, 0.2, 0.12, 'neutral'], [2.2, 1.5, 0, 0.9, 0.9, 0.7, 'stack'], [2.2, 1.5, 1, 0.9, 0.9, 0.7, null, 'ghost']],
     az: {
       title: 'Testing module-ları',
       summary: 'Test.createTestingModule əvəz etdiyin hissələrlə real qrafı qurur. overrideProvider asılılığı dəyişir; unudulan isə yenə realı çağırır.',
@@ -249,6 +263,7 @@ const plan: Plan[] = [
     topic: 'Events',
     minutes: 10,
     tone: 'neutral',
+    scene: [[1, 0.5, 0.6, 0.5, 0.5, 0.4, 'webapi', 'ghost'], [0.5, 1.8, 0, 3, 0.8, 0.12], [0.7, 1.95, 0.12, 0.5, 0.5, 0.4, 'macro'], [1.4, 1.95, 0.12, 0.5, 0.5, 0.4, 'macro'], [2.1, 1.95, 0.12, 0.5, 0.5, 0.4, 'macro']],
     az: {
       title: 'Event-lər və queue-lar',
       summary: 'Tətbiq listener işləməzdən əvvəl çöksə, process daxili event itir. Queue işi kimsə bitirənə qədər saxlayır və onu iki dəfə də işlədə bilər.',

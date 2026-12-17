@@ -50,6 +50,7 @@ const plan: Plan[] = [
     topic: 'Routing',
     minutes: 10,
     tone: 'stack',
+    scene: [[1.5, 0.3, 0, 1, 1, 1.3], [1.85, 1.3, 0, 0.3, 0.6, 0.12, 'neutral'], [0.3, 1.9, 0, 2.6, 0.5, 0.12, 'neutral'], [0.2, 2.5, 0, 1, 1, 0.8], [2.1, 2.5, 0, 1, 1, 0.8]],
     az: {
       title: 'Fayl əsaslı routing',
       summary: 'pages/ qovluğun route cədvəlinə çevrilir: [id] parametrdir, page-i olan qovluq parent-dir, [...slug] qalanını tutur.',
@@ -64,6 +65,7 @@ const plan: Plan[] = [
     topic: 'Build',
     minutes: 10,
     tone: 'macro',
+    scene: [[0.6, 0.8, 0, 2.8, 2.6, 0.18, 'neutral'], [0.6, 0.8, 0.18, 0.25, 2.6, 0.35, 'neutral'], [1.35, 1.4, 0.18, 1.3, 1.3, 1], [1.35, 1.4, 2, 1.3, 1.3, 1, null, 'ghost']],
     az: {
       title: 'Auto-import-lar',
       summary: 'Komponentlər, composable-lar və util-lər sənin yerinə import olunur. Eyni adı export edən iki fayl toqquşur və yalnız biri qalib gəlir.',
@@ -78,6 +80,7 @@ const plan: Plan[] = [
     topic: 'Rendering',
     minutes: 10,
     tone: 'micro',
+    scene: [[2.1, 0.3, 0, 1.7, 0.25, 1.5, 'neutral'], [2.2, 0.55, 0.2, 1.5, 0.05, 1.1], [0.4, 1.4, 0, 1.1, 1.1, 2.4], [2.6, 1.9, 0, 1, 1, 0.35]],
     az: {
       title: 'Render rejimləri',
       summary: 'routeRules hər route üçün həll edir: hər request-də render, build zamanı prerender, köhnəni verib yeniləmə və ya yalnız brauzerdə render.',
@@ -92,6 +95,7 @@ const plan: Plan[] = [
     topic: 'State',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.9, 0.9, 0, 2.2, 2.2, 1.1], [1.2, 1.2, 1.1, 0.8, 0.8, 0.5, 'macro'], [2.05, 1.25, 1.1, 0.7, 0.7, 0.7, 'stack']],
     az: {
       title: 'State və payload',
       summary: 'Module səviyyəsində ref server-də hər request tərəfindən paylaşılır. useState hər request-ə aiddir və payload-da brauzerə gedir.',
@@ -106,6 +110,7 @@ const plan: Plan[] = [
     topic: 'Server',
     minutes: 10,
     tone: 'neutral',
+    scene: [[0.4, 0.4, 0, 1.4, 1.4, 2.2], [0.55, 1.8, 0.5, 1.1, 0.05, 0.15, 'micro'], [0.55, 1.8, 1, 1.1, 0.05, 0.15, 'micro'], [2.2, 1, 0, 1.6, 0.4, 0.15, 'stack'], [2.2, 2, 0, 1.6, 0.4, 0.15, 'micro']],
     az: {
       title: 'Server route-ları',
       summary: 'server/api-dəki fayllar Nitro-nun işlətdiyi endpoint-lərə çevrilir. Onlar brauzerə getmir və səhifə onları şəbəkəyə çıxmadan çağıra bilir.',
@@ -120,6 +125,7 @@ const plan: Plan[] = [
     topic: 'Data fetching',
     minutes: 10,
     tone: 'stack',
+    scene: [[0.4, 1.3, 0, 1.2, 1.2, 0.5], [1.6, 1.7, 0, 2, 0.4, 0.5], [2.8, 2.1, 0, 0.35, 0.45, 0.5], [3.3, 2.1, 0, 0.35, 0.6, 0.5], [0.7, 1.6, 0.5, 0.6, 0.6, 0.02, 'neutral']],
     az: {
       title: 'useFetch və key-lər',
       summary: 'useFetch server-də işləyir, nəticəni payload-a qoyur, brauzer isə onu təkrar istifadə edir. Eyni key-li iki çağırış bir nəticəni paylaşır.',
@@ -134,6 +140,7 @@ const plan: Plan[] = [
     topic: 'Data fetching',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.5, 0.5, 0, 1.3, 1.3, 1.2, null, 'ghost'], [1.9, 0.9, 0, 0.8, 0.3, 0.12, 'neutral'], [2.3, 2.3, 0, 1.3, 1.3, 1.2]],
     az: {
       title: 'Setup-da $fetch',
       summary: 'Setup-da adi $fetch server-də və yenidən brauzerdə işləyir: iki request, səhifə də iki cavab arasında yanıb-sönə bilər.',
@@ -148,6 +155,7 @@ const plan: Plan[] = [
     topic: 'Data fetching',
     minutes: 10,
     tone: 'macro',
+    scene: [[0.9, 0.3, 0, 0.6, 0.6, 0.5], [1.8, 0.3, 0, 0.6, 0.6, 0.9], [2.7, 0.3, 0, 0.6, 0.6, 1.3], [0.3, 1.7, 0, 3.4, 0.9, 0.3, 'neutral'], [0.3, 1.7, 0.3, 2, 0.9, 0.15]],
     az: {
       title: 'Yüklənmə vəziyyətləri',
       summary: 'Server həmişə data-nı gözləyir. lazy link-ə data gəlməzdən əvvəl səhifəni dəyişməyə imkan verir, server: false fetch-i brauzerə köçürür, refresh və ya izlənən dəyər isə yenidən fetch edir.',
@@ -162,6 +170,7 @@ const plan: Plan[] = [
     topic: 'Errors',
     minutes: 10,
     tone: 'micro',
+    scene: [[0.7, 0.7, 0, 1.4, 2.4, 1.6], [2.5, 0.7, 0, 1, 2.4, 0.9, 'webapi'], [2.6, 1.2, 1.3, 0.6, 0.6, 0.5, 'webapi', 'ghost']],
     az: {
       title: 'Error-lar',
       summary: 'Server-də createError status-u təyin edir və error.vue-nu göstərir. Brauzerdə isə bunu yalnız sən istəsən edir.',
@@ -176,6 +185,7 @@ const plan: Plan[] = [
     topic: 'Config',
     minutes: 10,
     tone: 'neutral',
+    scene: [[0.8, 0.8, 0, 2.4, 2.4, 1.5], [1.4, 1.4, 1.5, 1, 1, 0.25, 'stack'], [1.6, 3.2, 0.45, 0.7, 0.15, 0.6, 'micro']],
     az: {
       title: 'Runtime config',
       summary: 'runtimeConfig key-ləri public altında olmasa server-də qalır. Dəyərlər build zamanı yox, server başlayanda NUXT_ dəyişənlərindən gəlir.',
@@ -190,6 +200,7 @@ const plan: Plan[] = [
     topic: 'Routing',
     minutes: 10,
     tone: 'stack',
+    scene: [[1, 0.5, 0, 0.2, 1.3, 1.2, 'neutral'], [2, 0.5, 0, 0.2, 1.3, 1.2, 'neutral'], [3, 0.5, 0, 0.2, 1.3, 1.2], [0.2, 2.2, 0, 3.6, 0.6, 0.12, 'neutral'], [0.4, 2.25, 0.12, 0.5, 0.5, 0.5]],
     az: {
       title: 'Middleware',
       summary: 'Route middleware səhifədən əvvəl, server-də və hər client naviqasiyasında işləyir. Öz hədəfinə uyğun gələn redirect dövrə girir.',
@@ -204,6 +215,7 @@ const plan: Plan[] = [
     topic: 'App',
     minutes: 10,
     tone: 'macro',
+    scene: [[0.8, 1, 0, 1.8, 1.8, 1.3], [2.6, 1.35, 0.45, 0.9, 0.28, 0.28, 'neutral'], [2.6, 2.15, 0.45, 0.9, 0.28, 0.28, 'neutral']],
     az: {
       title: 'Plugin-lər',
       summary: 'Plugin-lər hər app-də bir dəfə, ardıcıllıqla, səhifədən əvvəl işləyir. .client plugin server-i buraxır, window-a toxunan kod da belə olmalıdır.',
@@ -218,6 +230,7 @@ const plan: Plan[] = [
     topic: 'SEO',
     minutes: 10,
     tone: 'micro',
+    scene: [[0.6, 0.6, 0, 2.8, 2.8, 0.2, 'neutral'], [0.6, 0.6, 0.2, 2.8, 0.8, 0.3], [1, 1.8, 0.2, 1.8, 0.3, 0.08, 'macro'], [1, 2.4, 0.2, 1.3, 0.3, 0.08, 'macro'], [1, 3, 0.2, 2, 0.3, 0.08, 'macro']],
     az: {
       title: 'Head və SEO',
       summary: 'useHead və useSeoMeta title və meta tag-ları server HTML-inə yazır, ona görə crawler-lər və link preview-lar onları JavaScript işlətmədən görür.',
@@ -232,6 +245,7 @@ const plan: Plan[] = [
     topic: 'Caching',
     minutes: 10,
     tone: 'webapi',
+    scene: [[0.9, 0.6, 0, 2.2, 0.2, 2, 'neutral'], [0.9, 0.8, 0.2, 2.2, 2, 0.2, 'macro'], [0.9, 0.8, 0.8, 2.2, 2, 0.2], [0.9, 0.8, 1.4, 2.2, 2, 0.2, null, 'ghost']],
     az: {
       title: 'Route caching',
       summary: 'Cache olunan route hamıya bir render verir. Nitro onu request-in cookie-si olmadan render edir, ona görə key-i dəyişənə qədər şəxsi səhifə guest versiyasını göstərir.',
@@ -246,6 +260,7 @@ const plan: Plan[] = [
     topic: 'Deploy',
     minutes: 10,
     tone: 'neutral',
+    scene: [[0.6, 0.6, 0, 2.8, 2.8, 0.2], [1.4, 1.4, 0.2, 1.2, 1.2, 1, 'micro', 'ghost'], [1.4, 1.4, 1.5, 1.2, 1.2, 1, 'micro']],
     az: {
       title: 'Deploy etmək',
       summary: 'nuxt build özündə hər şeyi saxlayan .output qovluğu yazır. Preset onun formasını, mühit isə başlanğıcda config-ini həll edir.',

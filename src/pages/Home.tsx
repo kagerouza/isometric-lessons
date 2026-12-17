@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { LangLink, useLang, useT } from '../i18n'
 import { ui } from '../i18n/ui'
-import { LessonThumb } from '../components/LessonThumb'
+import { LessonScene } from '../components/LessonScene'
+import { CourseIcon } from '../components/CourseIcon'
 import { courseInfo, coursePath, type CourseId } from '../courses'
 import { lessonsFor, lessonText, trackText, tracksFor, type LessonMeta } from '../lessons/registry'
 import { builtLessons, doneCount } from '../learn/lessonRef'
@@ -150,8 +151,12 @@ function LessonCard({ lesson: l, index, course }: { lesson: LessonMeta; index: n
   const ready = !!l.Component
   const body = (
     <>
-      <div className="aspect-[16/9] w-full border-b border-line bg-[radial-gradient(100%_100%_at_50%_0%,#142033_0%,var(--surface)_75%)] p-6">
-        <LessonThumb tone={l.tone} playing={hover && ready} />
+      <div className="relative aspect-[16/9] w-full border-b border-line bg-[radial-gradient(100%_100%_at_50%_0%,#142033_0%,var(--surface)_75%)] p-3">
+        <LessonScene scene={l.scene} tone={l.tone} playing={hover && ready} />
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-bg/75 py-1 pl-2 pr-2.5 font-mono text-xs text-ink">
+          <CourseIcon course={course} className="size-3.5" />
+          {courseInfo[course].label}
+        </span>
       </div>
       <div className="flex flex-1 flex-col p-6">
         <p className="flex items-center gap-3 font-mono text-xs text-muted">
